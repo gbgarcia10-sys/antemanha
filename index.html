@@ -5,7 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Antemanhã — Gabriel Bossi</title>
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
-<meta name="description" content="Antemanhã — A hora mais escura, romance de Gabriel Bossi. Leia online em português ou em inglês.">
+<meta name="description" content="Quanto vale uma hora do seu tempo? Antemanhã — A hora mais escura, romance de Gabriel Bossi. Leia online em português ou em inglês.">
+<link rel="canonical" href="https://antemanha.pages.dev/">
+<meta name="theme-color" content="#0e1520">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Antemanhã">
+<meta property="og:title" content="Antemanhã — A hora mais escura">
+<meta property="og:description" content="“Quanto vale uma hora do seu tempo?” Romance de Gabriel Bossi. Leia online, de graça, em português ou em inglês.">
+<meta property="og:url" content="https://antemanha.pages.dev/">
+<meta property="og:image" content="https://antemanha.pages.dev/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa de Antemanhã: uma jovem caminha sozinha por uma avenida de São Paulo antes do amanhecer.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="book:author" content="Gabriel Bossi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Antemanhã — A hora mais escura">
+<meta name="twitter:description" content="“Quanto vale uma hora do seu tempo?” Romance de Gabriel Bossi. Leia online em português ou em inglês.">
+<meta name="twitter:image" content="https://antemanha.pages.dev/img/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Antemanhã">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
@@ -116,6 +139,41 @@ button,select{font:inherit;color:inherit}
 .status.err{background:#f6dfd6;color:#6b2412}
 .form .note{font:13px/1.5 var(--ui);color:#5c6470;margin:0}
 @media (max-width:760px){.author .in,.write .in{grid-template-columns:1fr}.form .row2{grid-template-columns:1fr}}
+.cont{display:flex;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border-radius:14px;background:rgba(242,167,126,.12);border:1px solid rgba(242,167,126,.35);color:#f6efe6;text-decoration:none;max-width:34em}
+.cont:hover{background:rgba(242,167,126,.2)}
+.cont .k{font:600 12px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--dawn2)}
+.cont .v{display:block;font:500 19px/1.25 var(--display);margin-top:3px}
+.cont .pc{margin-left:auto;font:13px var(--ui);color:var(--mist2);white-space:nowrap}
+.dl{background:#e6dfd3;color:#1d2430;padding:clamp(36px,5vw,64px) max(5vw,18px)}
+.dl .in{max-width:1240px;margin:0 auto}
+.dl h2{font:500 clamp(28px,3.4vw,40px)/1.1 var(--display);margin:0 0 6px}
+.dl .lede{margin:0 0 22px;color:#4a5260;font:15px/1.5 var(--ui)}
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.dlcard{background:#f6f2ea;border:1px solid #cfc6b8;border-radius:14px;padding:16px 18px}
+.dlcard h3{font:500 21px/1.2 var(--display);margin:0 0 10px}
+.dlcard .row{display:flex;flex-wrap:wrap;gap:8px}
+.dlcard a,.dlcard button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #1d2430;color:#1d2430;background:transparent;text-decoration:none;font:500 14.5px/1 var(--ui);cursor:pointer}
+.dlcard a:hover,.dlcard button:hover{background:#1d2430;color:#f6efe6}
+.dlcard small{display:block;margin-top:10px;font:13px/1.45 var(--ui);color:#5c6470}
+.shareb{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:12;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--paper);font:600 14px/1 var(--ui);white-space:nowrap;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.shareb svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);z-index:60;background:#1d2430;color:#f6efe6;font:14px/1.4 var(--ui);padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);max-width:calc(100vw - 32px)}
+dialog#search{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100vw);background:var(--paper);color:var(--ink)}
+dialog#search::backdrop{background:rgba(0,0,0,.45)}
+#search .sh{position:sticky;top:0;background:var(--paper);padding:12px 12px 12px 20px;border-bottom:1px solid var(--edge);display:grid;gap:10px}
+#search .sh .r1{display:flex;align-items:center;justify-content:space-between}
+#search .sh h2{font:500 26px/1 var(--display);margin:0}
+#search input{font:16px/1.4 var(--ui);color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;width:100%}
+#search .cnt{font:13px var(--ui);color:var(--soft)}
+#search ol{list-style:none;margin:0;padding:6px 0 30px}
+#search li button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;cursor:pointer;padding:12px 20px;border-bottom:1px solid var(--edge)}
+#search li button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#search li .w{display:block;font:600 12.5px/1.3 var(--ui);color:var(--soft);margin-bottom:4px}
+#search li .t{font:15.5px/1.5 var(--read)}
+#search mark,.flow mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:2px}
+::highlight(hit){background-color:rgba(242,167,126,.55)}
+.flow p.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
 .foot{padding:28px max(5vw,18px) max(28px,env(safe-area-inset-bottom));font:13px/1.5 var(--ui);color:var(--mist2);max-width:1240px;margin:0 auto}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:28px}
@@ -241,6 +299,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
     <nav class="topnav" data-i18n-aria="siteNav" aria-label="Seções">
       <a href="#sumario" data-i18n="contents">Sumário</a>
       <a href="#autor" data-i18n="aboutShort">O autor</a>
+      <a href="#baixar" data-i18n="dlShort">Baixar</a>
       <a href="#escreva" data-i18n="writeShort">Escreva</a>
     </nav>
     <div class="seg" role="group" data-i18n-aria="langGroup" aria-label="Idioma">
@@ -264,6 +323,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
           <a class="btn ghost" href="#en" lang="en" data-open="en">Read in English
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
+        <a class="cont" id="cont" href="#pt" hidden><span><span class="k" data-i18n="cont">Continuar leitura</span><span class="v" id="cont-v"></span></span><span class="pc" id="cont-p"></span></a>
         <p class="edition" id="bk-ed"></p>
       </div>
       <div class="vol">
@@ -279,6 +339,24 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
         <h2 id="toc-title" data-i18n="contents">Sumário</h2>
         <p class="lede" data-i18n="contentsLede">Quatro partes. Escolha onde começar ou continue de onde parou.</p>
         <div class="parts" id="home-parts"><p data-i18n="loading">Carregando…</p></div>
+      </div>
+    </section>
+
+    <section class="dl" id="baixar" aria-labelledby="dl-title">
+      <div class="in">
+        <h2 id="dl-title" data-i18n="dlTitle">Leve o livro com você</h2>
+        <p class="lede" data-i18n="dlLede">Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.</p>
+        <div class="dlgrid">
+          <div class="dlcard" lang="pt"><h3>Português</h3><div class="row">
+            <a href="baixar/antemanha-pt.epub" download>ePub <span aria-hidden="true">·</span> 3,4 MB</a>
+            <a href="baixar/antemanha-pt.pdf" download>PDF <span aria-hidden="true">·</span> 4,2 MB</a></div></div>
+          <div class="dlcard" lang="en"><h3>English</h3><div class="row">
+            <a href="baixar/antemanha-en.epub" download>ePub <span aria-hidden="true">·</span> 1.8 MB</a>
+            <a href="baixar/antemanha-en.pdf" download>PDF <span aria-hidden="true">·</span> 2.6 MB</a></div></div>
+          <div class="dlcard"><h3 data-i18n="appTitle">Aplicativo</h3><div class="row">
+            <button type="button" id="install" hidden data-i18n="install">Instalar no aparelho</button></div>
+            <small id="install-hint" data-i18n="installHint">No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.</small></div>
+        </div>
       </div>
     </section>
 
@@ -337,6 +415,10 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span class="lbl" data-i18n="contents">Sumário</span><span class="sr" data-i18n="contents">Sumário</span>
     </button>
+    <button class="ibtn" type="button" id="btn-search" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span class="sr" data-i18n="search">Buscar no livro</span>
+    </button>
     <div class="grow" id="r-where" aria-live="off"></div>
     <div class="seg" role="group" data-i18n-aria="langGroup" aria-label="Idioma">
       <button type="button" data-lang="pt" aria-pressed="true" lang="pt"><span>PT</span></button>
@@ -377,6 +459,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <div class="vp" id="vp"><div class="flow" id="flow" role="document" tabindex="-1"></div></div>
     </div>
     <div class="loading" id="loading" data-i18n="loading">Carregando…</div>
+    <button class="shareb" type="button" id="share-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg><span data-i18n="shareQuote">Compartilhar trecho</span></button>
     <button class="nav prev" type="button" id="nav-prev" data-i18n-aria="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="nav next" type="button" id="nav-next" data-i18n-aria="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -390,6 +473,17 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
     <button class="ibtn" type="button" id="b-next" data-i18n-aria="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </footer>
   <p class="sr" id="r-live" aria-live="polite"></p>
+
+  <dialog id="search" aria-labelledby="search-h">
+    <div class="sh">
+      <div class="r1"><h2 id="search-h" data-i18n="search">Buscar no livro</h2>
+        <button class="ibtn" type="button" id="search-close" data-i18n-aria="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <input type="search" id="search-q" autocomplete="off" enterkeyhint="search" data-i18n-aria="searchPh" aria-label="Palavra ou trecho" aria-describedby="search-cnt">
+      <span class="cnt" id="search-cnt" aria-live="polite"></span>
+    </div>
+    <ol id="search-list"></ol>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
 
   <dialog id="toc" aria-labelledby="toc-h">
     <div class="tochead"><h2 id="toc-h" data-i18n="contents">Sumário</h2>
@@ -414,6 +508,12 @@ const UI = {
     needName:"Escreva seu nome.", needMsg:"Escreva uma mensagem.", badEmail:"Confira o e-mail ou deixe o campo em branco.",
     sent:"Mensagem enviada. Obrigado por escrever!", failed:"Não foi possível enviar agora. Tente de novo em alguns minutos.",
     noRoute:"O envio de mensagens ainda não está disponível nesta versão do site.", orEmail:e=>` Se preferir, escreva para ${e}.`,
+    dlShort:"Baixar", dlTitle:"Leve o livro com você", dlLede:"Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.",
+    appTitle:"Aplicativo", install:"Instalar no aparelho", installHint:"No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.",
+    installed:"Já instalado neste aparelho.", search:"Buscar no livro", searchPh:"Palavra ou trecho", searchMin:"Digite pelo menos 3 letras.",
+    found:n=>n===0?"Nada encontrado.":n===1?"1 resultado":`${n} resultados`, foundMany:n=>`Mais de ${n} resultados; mostrando os ${n} primeiros.`,
+    shareQuote:"Compartilhar trecho", copiedQuote:"Trecho copiado com o crédito. É só colar onde quiser.", copyLimit:"Para cópias maiores, use os arquivos para baixar.",
+    credit:(t,a)=>`— ${t}, de ${a}`, partShort:"Parte", contAt:p=>`${p}% lido`,
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -427,6 +527,12 @@ const UI = {
     needName:"Please write your name.", needMsg:"Please write a message.", badEmail:"Check the email address or leave it blank.",
     sent:"Message sent. Thank you for writing!", failed:"The message could not be sent right now. Please try again in a few minutes.",
     noRoute:"Messaging is not available in this version of the site yet.", orEmail:e=>` If you prefer, write to ${e}.`,
+    dlShort:"Download", dlTitle:"Take the book with you", dlLede:"Download it for your phone, Kindle or any e-reader, or install the site as an app.",
+    appTitle:"App", install:"Install on this device", installHint:"On a phone, open the browser menu and choose “Add to Home screen”. On iPhone: Share button → “Add to Home Screen”.",
+    installed:"Already installed on this device.", search:"Search the book", searchPh:"Word or phrase", searchMin:"Type at least 3 letters.",
+    found:n=>n===0?"Nothing found.":n===1?"1 result":`${n} results`, foundMany:n=>`More than ${n} results; showing the first ${n}.`,
+    shareQuote:"Share passage", copiedQuote:"Passage copied with the credit. Paste it anywhere.", copyLimit:"For longer copies, use the download files.",
+    credit:(t,a)=>`— ${t}, by ${a}`, partShort:"Part", contAt:p=>`${p}% read`,
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -494,6 +600,7 @@ function renderHome(){
   $('#bk-tag').textContent = `“${b.tagline}”`;
   $('#bk-syn').innerHTML = b.synopsis.map(p=>`<p>${esc(p)}</p>`).join('') + `<p class="close">${esc(b.closing)}</p>`;
   $('#bk-ed').textContent = b.edition;
+  renderContinue(ed, b);
   $('#about-title').textContent = b.aboutTitle || '';
   $('#about-name').textContent = b.author;
   $('#about-photo').alt = (lang==='pt' ? 'Foto de ' : 'Photo of ') + b.author;
@@ -509,6 +616,17 @@ function renderHome(){
   $('#home-parts').innerHTML = groups.map(gr => `<div><h3>${esc(UI[lang].part)} ${esc(gr.s.num)}<b>${esc(cap(gr.s.title))}</b></h3><ol>${
     gr.items.map(({s,i}) => `<li class="${s.type==='interlude'?'inter':''}"><a href="#${ed}" data-go="${i}"><span class="n">${esc(s.num)}</span><span class="t">${esc(s.title)}</span></a></li>`).join('')
   }</ol></div>`).join('');
+}
+function renderContinue(ed, b){
+  const pos = store.get('pos.'+ed, null), el = $('#cont');
+  if (!pos || !b.sections[pos.sec] || (pos.sec===0 && !pos.f)) { el.hidden = true; return; }
+  const s = b.sections[pos.sec];
+  const total = b.sections.reduce((a,x)=>a+(x.chars||0),0);
+  const before = b.sections.slice(0,pos.sec).reduce((a,x)=>a+(x.chars||0),0);
+  const pct = Math.max(1, Math.min(99, Math.round((before + (s.chars||0)*(pos.f||0)) / total * 100)));
+  $('#cont-v').textContent = s.type==='part' ? `${UI[lang].partShort} ${s.num} · ${cap(s.title, ed)}` : (s.type==='chapter' ? `${s.num}. ${s.title}` : s.title);
+  $('#cont-p').textContent = UI[lang].contAt(pct);
+  el.href = '#'+ed; el.lang = ed; el.hidden = false;
 }
 const cap = (s, l=lang) => { const w = s.toLowerCase().split(' ');
   return w.map((x,i) => (i===0 || (l==='en' && !['of','the','and','a','in'].includes(x))) ? x.charAt(0).toUpperCase()+x.slice(1) : x).join(' '); };
@@ -549,10 +667,10 @@ function styleFlow(el, d){
 function sectionHTML(s){
   if (s.type==='part') return `<div class="part-open" style="height:${R.dims.ph}px"><span class="pn">${esc(UI[R.ed].part.toUpperCase())} ${esc(s.num)}</span><h2>${esc(s.title)}</h2></div>`;
   let ni = true;
-  const body = s.blocks.map(b => {
+  const body = s.blocks.map((b, bi) => {
     if (b.k==='sb'){ ni = true; return `<p class="sb" aria-hidden="true">* * *</p>`; }
     if (b.k==='sn'){ ni = true; return `<p class="sn">${esc(b.x)}.</p>`; }
-    const h = `<p${ni?' class="ni"':''}>${inline(b.x)}</p>`; ni = false; return h;
+    const h = `<p data-b="${bi}"${ni?' class="ni"':''}>${inline(b.x)}</p>`; ni = false; return h;
   }).join('');
   const head = s.type==='chapter'
     ? `<header class="ch-head"><span class="num" aria-hidden="true">${esc(s.num)}</span><h2><span class="sr">${esc(UI[R.ed].chapter)} ${esc(s.num)}. </span>${esc(s.title)}</h2></header>`
@@ -726,9 +844,10 @@ async function openReader(ed, goSec){
   flow.focus({preventScroll:true});
 }
 function closeReader(){
-  finishTurn();
+  finishTurn(); $('#share-btn').hidden = true;
   $('#reader').hidden = true; $('#home').hidden = false; R.ed = null;
   $('#settings').hidden = true; $('#btn-set').setAttribute('aria-expanded','false');
+  renderHome();
 }
 let pendingSec = null, pendingPos = null;
 function route(){
@@ -780,7 +899,7 @@ $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
 ['#nav-next','#b-next'].forEach(q => $(q).addEventListener('click', next));
 ['#nav-prev','#b-prev'].forEach(q => $(q).addEventListener('click', prev));
 document.addEventListener('keydown', e => {
-  if ($('#reader').hidden || $('#toc').open) return;
+  if ($('#reader').hidden || $('#toc').open || $('#search').open) return;
   if (e.key==='Escape' && !$('#settings').hidden){ $('#settings').hidden = true; $('#btn-set').setAttribute('aria-expanded','false'); $('#btn-set').focus(); return; }
   if (e.target.closest('.panel, input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (['ArrowRight','PageDown'].includes(e.key) || (e.key===' ' && !e.shiftKey)){ e.preventDefault(); next(); }
@@ -850,6 +969,107 @@ form.addEventListener('submit', async e => {
   if (ok){ say('ok', t.sent); form.reset(); $('#f-count').textContent = '0 / 4000'; }
   else say('err', (tried ? t.failed : t.noRoute) + (CONTACT.email ? t.orEmail(CONTACT.email) : ''));
 });
+
+/* ---------- busca (sem diferenciar acentos e maiúsculas) ---------- */
+const nchar = c => { if (c==='\u00a0') return ' '; const r = c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(); return r.length===1 ? r : c; };
+const norm = s => { let o=''; for (let i=0;i<s.length;i++) o += nchar(s[i]); return o; };
+const plain = x => x.replace(/\*\*|\*/g,'').replace(/\n/g,' ');
+function sectionLabel(s, ed){ return s.type==='part' ? `${UI[ed].partShort} ${s.num}` : (s.type==='chapter' ? `${s.num}. ${s.title}` : s.title); }
+let sT;
+function runSearch(){
+  const b = books[R.ed], t = UI[R.ed], q = $('#search-q').value.trim();
+  const list = $('#search-list'), cnt = $('#search-cnt');
+  if (q.length < 3){ list.innerHTML=''; cnt.textContent = q ? t.searchMin : ''; return; }
+  const nq = norm(q), out = [], MAX = 120;
+  outer: for (let i=0;i<b.sections.length;i++){
+    const s = b.sections[i]; if (!s.blocks) continue;
+    for (let j=0;j<s.blocks.length;j++){
+      const bl = s.blocks[j]; if (bl.k!=='p') continue;
+      const txt = plain(bl.x), nt = norm(txt);
+      let at = nt.indexOf(nq);
+      while (at !== -1){ out.push({i,j,at,txt}); if (out.length > MAX) break outer; at = nt.indexOf(nq, at + nq.length); }
+    }
+  }
+  const shown = out.slice(0, MAX);
+  cnt.textContent = out.length > MAX ? t.foundMany(MAX) : t.found(out.length);
+  list.innerHTML = shown.map((r,k) => {
+    const a = Math.max(0, r.at-70), z = Math.min(r.txt.length, r.at+q.length+90);
+    const snip = (a>0?'…':'') + esc(r.txt.slice(a, r.at)) + '<mark>' + esc(r.txt.slice(r.at, r.at+q.length)) + '</mark>' + esc(r.txt.slice(r.at+q.length, z)) + (z<r.txt.length?'…':'');
+    return `<li><button type="button" data-k="${k}"><span class="w">${esc(sectionLabel(b.sections[r.i], R.ed))}</span><span class="t">${snip}</span></button></li>`;
+  }).join('');
+  list._results = shown; list._q = nq;
+}
+$('#search-q').addEventListener('input', () => { clearTimeout(sT); sT = setTimeout(runSearch, 180); });
+$('#btn-search').addEventListener('click', () => { $('#search').showModal(); $('#search-q').focus(); $('#search-q').select(); });
+$('#search-close').addEventListener('click', () => $('#search').close());
+$('#search').addEventListener('click', e => { if (e.target === $('#search')) $('#search').close(); });
+$('#search-list').addEventListener('click', e => {
+  const btn = e.target.closest('[data-k]'); if (!btn) return;
+  const list = $('#search-list'), r = list._results[+btn.dataset.k];
+  $('#search').close();
+  go(r.i, 0, 0);
+  showHit(r.j, list._q);
+});
+function showHit(blockIdx, nq){
+  const p = flow.querySelector(`p[data-b="${blockIdx}"]`); if (!p) return;
+  // monta o texto do parágrafo nó a nó para achar a posição exata
+  const nodes = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n, acc = '';
+  while ((n = w.nextNode())){ nodes.push([n, acc.length]); acc += n.nodeValue; }
+  const at = norm(acc).indexOf(nq);
+  let range = null;
+  if (at !== -1){
+    const pos = k => { for (let i=nodes.length-1;i>=0;i--) if (k >= nodes[i][1]) return [nodes[i][0], k - nodes[i][1]]; return [nodes[0][0], 0]; };
+    range = document.createRange(); const [sn,so] = pos(at), [en,eo] = pos(at + nq.length);
+    range.setStart(sn, so); range.setEnd(en, Math.min(eo, en.nodeValue.length));
+  }
+  const fr = flow.getBoundingClientRect();
+  const rect = (range && range.getClientRects()[0]) || p.getClientRects()[0] || p.getBoundingClientRect();
+  setPage(Math.floor((rect.left - fr.left + 1) / (R.dims.pw + R.dims.gap)));
+  if (range && window.CSS && CSS.highlights && window.Highlight){ CSS.highlights.set('hit', new Highlight(range)); setTimeout(()=>CSS.highlights.delete('hit'), 6000); }
+  else { p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }
+}
+
+/* ---------- compartilhar trecho e limite de cópia ---------- */
+const COPY_MAX = 1000, SHARE_MAX = 600;
+const siteURL = () => location.origin + location.pathname;
+const creditFor = ed => { const b = books[ed] || metas[ed]; return `${UI[ed].credit(b ? `${b.title} — ${b.subtitle}` : 'Antemanhã', b ? b.author : 'Gabriel Bossi')}\n${siteURL()}#${ed}`; };
+function selInFlow(){
+  const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
+  const r = sel.getRangeAt(0); if (!flow.contains(r.commonAncestorContainer)) return '';
+  return sel.toString().replace(/\s+\n/g,'\n').trim();
+}
+let picked = '', selT;
+document.addEventListener('selectionchange', () => {
+  if ($('#reader').hidden) return;
+  clearTimeout(selT);
+  selT = setTimeout(() => { const t = selInFlow(); if (t.length >= 3) picked = t; $('#share-btn').hidden = t.length < 3; }, 220);
+});
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(()=>{ t.hidden = true; }, 3800); }
+$('#share-btn').addEventListener('click', async () => {
+  const ed = R.ed; let q = picked; if (!q) return;
+  if (q.length > SHARE_MAX) q = q.slice(0, SHARE_MAX).replace(/\s+\S*$/,'') + '…';
+  const text = `“${q}”\n${creditFor(ed)}`;
+  try { if (navigator.share){ await navigator.share({text}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast(UI[ed].copiedQuote); } catch(e){ toast(text.slice(0,140)); }
+});
+document.addEventListener('copy', e => {
+  if ($('#reader').hidden) return;
+  const t = selInFlow(); if (!t || !e.clipboardData) return;
+  let q = t, cut = false;
+  if (q.length > COPY_MAX){ q = q.slice(0, COPY_MAX).replace(/\s+\S*$/,'') + '…'; cut = true; }
+  e.clipboardData.setData('text/plain', `${q}\n\n${creditFor(R.ed)}`);
+  e.preventDefault();
+  if (cut) toast(UI[R.ed].copyLimit);
+});
+
+/* ---------- aplicativo (PWA) ---------- */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#install').hidden = false; });
+$('#install').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; $('#install').hidden = true; });
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { $('#install-hint').dataset.i18n = 'installed'; }
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
 
 applyPrefs();
 applyUI();

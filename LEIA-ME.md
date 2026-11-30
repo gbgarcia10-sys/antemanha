@@ -55,6 +55,22 @@ Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. H�
 - Título, subtítulo, autoria, frase de destaque, sinopse, linha de edição e texto alternativo da capa: `content/pt/livro.json` e `content/en/book.json`. Depois rode o script.
 - Capa: substitua os arquivos em `img/` mantendo os nomes (560 e 1000 px de largura, JPEG). A proporção esperada é 3:4 (1792×2400); outra proporção funciona, mas mude `width`/`height` da tag `<img id="bk-cover">` em `index.html`.
 
+## Endereço e publicação
+
+- Site: https://antemanha.pages.dev (Cloudflare Pages). Também em https://gbgarcia10-sys.github.io/antemanha/ enquanto o repositório for público.
+- Cada envio para o GitHub (branch `main`) é publicado sozinho pela Cloudflare em cerca de um minuto.
+
+## Recursos
+
+- **Prévia de link** (WhatsApp, redes sociais): meta tags no início do `index.html`, imagem `img/og.jpg` (1200×630).
+- **Continuar de onde parou**: aparece na página inicial quando a pessoa já leu algo (guardado no navegador dela).
+- **Busca no livro**: ícone de lupa no leitor; ignora acentos e maiúsculas.
+- **Compartilhar trecho**: ao selecionar texto no leitor aparece o botão; o trecho (até 600 caracteres) vai com o crédito e o link.
+- **Limite de cópia**: copiar mais de 1.000 caracteres do leitor leva só o começo; toda cópia leva a linha de crédito. Não impede quem tem conhecimento técnico.
+- **Baixar**: arquivos em `baixar/` (PDF e ePub de cada edição). Ao atualizar o livro, gere e troque esses arquivos também.
+- **Aplicativo (PWA)**: `manifest.webmanifest`, ícones em `img/icon-*.png` e `sw.js` (funciona sem internet depois da primeira visita). **Ao mudar o site, aumente `VERSION` em `sw.js`** (ex.: `antemanha-v2`) para que quem instalou receba a versão nova.
+- **Estatística de visitas**: Cloudflare Web Analytics, ativada no painel do projeto (Workers & Pages → antemanha → Metrics). Não usa cookies.
+
 ## Rodar localmente
 
 ```
