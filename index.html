@@ -549,6 +549,10 @@ const can3d = CSS.supports('transform-style','preserve-3d') && CSS.supports('bac
 
 /* ---------- estado ---------- */
 let lang = store.get('lang', (navigator.language||'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+{ // endereço com idioma fixo: /en (ou ?lang=en / ?lang=pt)
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'pt') { lang = q; store.set('lang', q); history.replaceState(null, '', location.pathname + location.hash); }
+}
 let theme = store.get('theme', 'sepia');
 let fs = store.get('fs', 18);
 let anim = store.get('anim', (reduced.matches || !can3d) ? 'fade' : 'flip');

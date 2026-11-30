@@ -58,6 +58,7 @@ Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. H�
 ## Endereço e publicação
 
 - Site: https://antemanha.pages.dev (Cloudflare Pages). Também em https://gbgarcia10-sys.github.io/antemanha/ enquanto o repositório for público.
+- Endereços com idioma fixo: https://antemanha.pages.dev/en (abre em inglês) e https://antemanha.pages.dev/pt (abre em português). Ficam em `en/index.html` e `pt/index.html`, com prévia de link no idioma certo.
 - Cada envio para o GitHub (branch `main`) é publicado sozinho pela Cloudflare em cerca de um minuto.
 
 ## Recursos
