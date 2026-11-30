@@ -89,6 +89,8 @@ button,select{font:inherit;color:inherit}
 .author{background:#121b28;padding:clamp(48px,7vw,104px) max(5vw,18px);position:relative;overflow:hidden}
 .author::before{content:"";position:absolute;inset:auto -10% -55% -10%;height:90%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,167,126,.18),transparent 70%);pointer-events:none}
 .author .in{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.author .photo{display:block;width:clamp(150px,18vw,200px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;object-position:50% 30%;margin:0 0 26px;
+  border:3px solid rgba(242,167,126,.55);box-shadow:0 0 0 8px rgba(242,167,126,.08),0 24px 50px -18px rgba(0,0,0,.7)}
 .author h2{font:500 clamp(34px,4.4vw,52px)/1.05 var(--display);margin:0;color:#f6efe6;text-wrap:balance}
 .author .sig{margin-top:22px;font:italic 500 clamp(26px,3vw,34px)/1 var(--display);color:var(--dawn2)}
 .author .role{margin-top:8px;font:14px/1.4 var(--ui);color:var(--mist2)}
@@ -282,6 +284,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
     <section class="author" id="autor" aria-labelledby="about-title">
       <div class="in">
         <div>
+          <img class="photo" id="about-photo" src="img/autor-240.jpg" srcset="img/autor-240.jpg 240w, img/autor-480.jpg 480w" sizes="200px" width="480" height="480" alt="Foto de Gabriel Bossi" loading="lazy">
           <h2 id="about-title">Conheça o autor</h2>
           <p class="sig" id="about-name">Gabriel Bossi</p>
           <p class="role" data-i18n="role">Arquiteto · autor de Antemanhã</p>
@@ -492,6 +495,7 @@ function renderHome(){
   $('#bk-ed').textContent = b.edition;
   $('#about-title').textContent = b.aboutTitle || '';
   $('#about-name').textContent = b.author;
+  $('#about-photo').alt = (lang==='pt' ? 'Foto de ' : 'Photo of ') + b.author;
   $('#about-bio').innerHTML = (b.bio||[]).map(p=>`<p>${esc(p)}</p>`).join('');
   $('#bk-cover').alt = b.coverAlt;
   document.title = `${b.title} — ${b.subtitle} · ${b.author}`;
