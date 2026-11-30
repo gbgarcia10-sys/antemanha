@@ -1,0 +1,83 @@
+# Site de leitura — ANTEMANHÃ
+
+Site estático, sem dependências: um `index.html` (HTML, CSS e JavaScript juntos), os textos das duas edições em `data/` e as capas em `img/`. Não precisa de servidor especial nem de banco de dados.
+
+## Estrutura
+
+```
+index.html              página inicial + leitor
+data/pt.json            edição em português (gerado)
+data/en.json            edição em inglês (gerado)
+data/*.meta.json        resumo leve para a página inicial (gerado)
+img/thumb.jpg           imagem de compartilhamento do link
+img/capa-pt-560.jpg     capa PT (versão leve)
+img/capa-pt-1000.jpg    capa PT (telas grandes)
+img/capa-en-*.jpg       capa EN
+content/pt/livro.json   título, autoria, sinopse, edição, texto alternativo da capa (PT)
+content/pt/capitulos/   capítulos em português (.md)
+content/en/book.json    o mesmo para a edição em inglês
+content/en/chapters/    capítulos em inglês (.md)
+tools/build_content.py  transforma content/ em data/*.json
+```
+
+## Atualizar o texto do livro
+
+1. Substitua ou edite os arquivos `.md` em `content/pt/capitulos/` e `content/en/chapters/`. A ordem é a alfabética dos nomes (`cap_01…`, `cap_24b…`).
+2. Rode `python3 tools/build_content.py` (Python 3, nada a instalar).
+3. Publique de novo a pasta `data/`.
+
+Marcação aceita: `# PARTE I — TÍTULO` (abertura de parte), `## 12. Título` (capítulo), `## Título` (interlúdio sem número), `---` (quebra de cena), `**3.**` (número de seção), `*itálico*`, `**negrito**`.
+
+Observação: nos capítulos do projeto, a Parte III não tem cabeçalho. Nas cópias daqui, acrescentei `# PARTE III — O REGISTRO` no início de `cap_19_a_clinica.md` e `# PART III — THE RECORD` em `ch_19_the_clinic.md`. Ao copiar versões novas desses arquivos, mantenha essa linha.
+
+## Biografia do autor
+
+Fica em `content/pt/livro.json` (`aboutTitle`, `bio`) e `content/en/book.json`. Cada parágrafo é um item da lista `bio`. O site em português mostra a versão em português, e o site em inglês a versão em inglês. Depois de editar, rode o script.
+
+## Mensagens dos leitores (seção "Escreva para o autor")
+
+No `index.html`, procure `const CONTACT`:
+
+```
+const CONTACT = { endpoint: "", email: "" };
+```
+
+O site tenta, nesta ordem:
+
+1. **`endpoint`**: um serviço de formulários que repassa cada mensagem para o seu e-mail. Recomendo o Formspree (plano gratuito): crie a conta, crie um formulário e copie o endereço, algo como `https://formspree.io/f/abcdwxyz`. Serviços parecidos: Web3Forms, Getform. Use isso no site hospedado fora do claude.ai.
+2. **Base de dados do site no claude.ai**: na versão publicada como artefato, as mensagens ficam guardadas na coleção `mensagens`, que só você lê. Ela só aceita mensagens de quem entrou no Claude e tem permissão de Colaborador ou acima no artefato. Leitores de fora, por um link público, não conseguem gravar.
+3. **Nenhum dos dois**: o formulário avisa que o envio não está disponível. Se você preencher `email`, o aviso mostra esse endereço como alternativa.
+
+Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. Há um campo invisível contra robôs.
+
+## Trocar capa, título, autoria e sinopse
+
+- Título, subtítulo, autoria, frase de destaque, sinopse, linha de edição e texto alternativo da capa: `content/pt/livro.json` e `content/en/book.json`. Depois rode o script.
+- Capa: substitua os arquivos em `img/` mantendo os nomes (560 e 1000 px de largura, JPEG). A proporção esperada é 3:4 (1792×2400); outra proporção funciona, mas mude `width`/`height` da tag `<img id="bk-cover">` em `index.html`.
+
+## Rodar localmente
+
+```
+cd site
+python3 -m http.server 8000
+```
+Abra http://localhost:8000. (Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia a leitura de `data/*.json` fora de um servidor.)
+
+## Publicar
+
+Qualquer hospedagem estática serve (GitHub Pages, Netlify, Cloudflare Pages, um servidor comum). Se puder configurar cabeçalhos, este é um bom ponto de partida:
+
+```
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'
+```
+
+## Decisões e limites
+
+- **Paginação:** o texto é paginado pelo próprio navegador (colunas CSS), por capítulo. O número de páginas muda com o tamanho da tela e da letra; por isso o progresso no livro é mostrado em porcentagem.
+- **Texto real, não imagens:** dá para selecionar, copiar e usar leitor de tela.
+- **Público é público:** o site não protege contra cópia. Quem tiver o endereço lê e pode baixar o texto. Acesso restrito exigiria login (e um servidor que confira quem entra), o que este site não tem.
+- **Memória:** idioma, tema, tamanho da letra, tipo de virada e o ponto de leitura de cada edição ficam no navegador da pessoa (localStorage). Não vão para nenhum servidor e não passam de um aparelho para outro.
+- **Virada de página:** animação 3D em CSS. Com "movimento reduzido" ligado no sistema, ou se o navegador não suportar 3D, a troca vira um esmaecimento simples. A pessoa também pode escolher "Simples" nos ajustes.
+- **Gestos:** deslizar o dedo vira a página. Com mouse, o arraste fica livre para selecionar texto; use as setas da tela ou do teclado (← → PageUp PageDown espaço).
+- **Fontes:** Cormorant Garamond (títulos) e Literata (texto), do Google Fonts. Claro, Escuro, Sépia e Matrix usam a mesma fonte (Literata) e mudam só as cores. O tema Terminal tem as cores do Matrix com a fonte IBM Plex Mono. Sem internet, o site usa fontes do sistema.
+- **Hifenização:** depende do navegador. Em telas muito estreitas o texto fica alinhado à esquerda para evitar espaços grandes.

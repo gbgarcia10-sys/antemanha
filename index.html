@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antemanhã — Gabriel Bossi</title>
+<link rel="artifact-thumbnail" href="img/thumb.jpg">
+<meta name="description" content="Antemanhã — A hora mais escura, romance de Gabriel Bossi. Leia online em português ou em inglês.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* VOICE: sóbria, editorial, de madrugada — um livro, não um painel.
+   IDEA: a avenida antes do amanhecer; o site se comporta como o objeto livro (capa, folha de rosto, páginas que viram).
+   PICTURE: a própria capa, grande, como volume físico com lombada e brilho de aurora atrás.
+   COLOUR and TYPE: azul-ardósia da noite, aurora coral, névoa clara; Cormorant Garamond nos títulos, Literata na leitura.
+   LAYOUT: primeira tela = capa + folha de rosto lado a lado; depois o sumário; o leitor ocupa a tela inteira. */
+:root{
+  --night:#0e1520; --night2:#16202e; --mist:#e9e4dc; --mist2:#b9c0ca; --dawn:#f2a77e; --dawn2:#ffd2b4;
+  --display:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --read:Literata,Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--mist);font:16px/1.6 var(--read);overflow-x:clip;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--dawn);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* ---------- controles comuns ---------- */
+.seg{display:inline-flex;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;min-width:44px;border-radius:999px;cursor:pointer;font:500 14px/1 var(--ui);letter-spacing:.02em}
+.seg button[aria-pressed=true]{background:currentColor}
+.seg button[aria-pressed=true] span{color:var(--seg-on,var(--night))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--dawn);font:500 16px/1.1 var(--ui);cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn.primary{background:var(--dawn);color:#1a1410}
+.btn.primary:hover{background:var(--dawn2)}
+.btn.ghost{background:transparent;color:var(--dawn2)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--dawn) 14%,transparent)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- página inicial ---------- */
+#home{min-height:100%;position:relative;isolation:isolate}
+#home::before{content:"";position:absolute;inset:0 0 auto 0;height:min(100vh,980px);z-index:-1;
+  background:radial-gradient(70% 45% at 72% 92%,rgba(242,167,126,.30),transparent 70%),
+             radial-gradient(40% 30% at 70% 100%,rgba(255,210,180,.22),transparent 70%),
+             linear-gradient(180deg,#0b111a 0%,#121b28 55%,#1b2230 100%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,18px);padding-top:max(18px,env(safe-area-inset-top))}
+.mark{font:600 20px/1 var(--display);letter-spacing:.18em;color:var(--mist)}
+.top .seg{color:var(--mist)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,40px) max(5vw,18px) clamp(40px,6vw,90px)}
+.title-page h1{font:500 clamp(54px,8.4vw,112px)/.95 var(--display);letter-spacing:.06em;margin:0;color:#f6efe6;text-wrap:balance}
+.title-page .sub{font:italic 500 clamp(24px,3vw,36px)/1.15 var(--display);color:var(--dawn2);margin:.35em 0 0}
+.title-page .by{font:500 15px/1 var(--ui);letter-spacing:.08em;color:var(--mist2);margin:22px 0 0}
+.title-page blockquote{margin:34px 0 0;padding:0;font:italic 500 clamp(22px,2.3vw,28px)/1.3 var(--display);color:#f6efe6}
+.syn{margin-top:18px;max-width:36em;color:#d8d3cc;font-size:16.5px}
+.syn p{margin:0 0 .8em}
+.syn .close{color:var(--dawn2);font-style:italic}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.edition{margin-top:16px;font:13px/1.4 var(--ui);color:var(--mist2)}
+.vol{justify-self:center;width:min(100%,430px);perspective:1600px}
+.vol .book3d{position:relative;transform:rotateY(-14deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);border-radius:3px 8px 8px 3px;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 120px -30px rgba(242,167,126,.45)}
+.vol .book3d:hover{transform:rotateY(-6deg)}
+.vol img{display:block;width:100%;height:auto;aspect-ratio:1792/2400;border-radius:3px 8px 8px 3px;background:#1a2230}
+.vol .book3d::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(255,255,255,.12) 1.4%,rgba(0,0,0,.18) 3%,transparent 7%)}
+.toc-band{background:#f1ece4;color:#1d2430;padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.toc-band .in{max-width:1240px;margin:0 auto}
+.toc-band h2{font:500 clamp(32px,4vw,48px)/1.05 var(--display);margin:0 0 6px}
+.toc-band .lede{margin:0 0 28px;color:#4a5260;font-family:var(--ui);font-size:15px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 36px}
+.parts h3{font:600 13px/1.3 var(--ui);letter-spacing:.06em;color:#8a4a2a;margin:0 0 4px}
+.parts h3 b{display:block;font:500 24px/1.2 var(--display);letter-spacing:0;color:#1d2430}
+.parts ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #d6cfc4}
+.parts li a{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid #e1dacf;color:inherit;text-decoration:none;min-height:44px;align-items:center}
+.parts li a:hover{background:#e8e1d6}
+.parts li .n{flex:0 0 2.2em;font:500 13px var(--ui);color:#8a4a2a;font-variant-numeric:tabular-nums}
+.parts li .t{font-size:16px}
+.parts li.inter .t{font-style:italic}
+.topnav{display:flex;gap:4px;margin-left:auto;margin-right:12px}
+.topnav a{color:var(--mist2);text-decoration:none;font:500 14px/1 var(--ui);padding:12px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{color:var(--mist);background:rgba(255,255,255,.06)}
+@media (max-width:560px){.topnav{display:none}}
+.author{background:#121b28;padding:clamp(48px,7vw,104px) max(5vw,18px);position:relative;overflow:hidden}
+.author::before{content:"";position:absolute;inset:auto -10% -55% -10%;height:90%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,167,126,.18),transparent 70%);pointer-events:none}
+.author .in{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.author h2{font:500 clamp(34px,4.4vw,52px)/1.05 var(--display);margin:0;color:#f6efe6;text-wrap:balance}
+.author .sig{margin-top:22px;font:italic 500 clamp(26px,3vw,34px)/1 var(--display);color:var(--dawn2)}
+.author .role{margin-top:8px;font:14px/1.4 var(--ui);color:var(--mist2)}
+.author .bio p{margin:0 0 1em;font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:#e3ddd5;max-width:38em}
+.write{background:#f1ece4;color:#1d2430;padding:clamp(44px,6vw,90px) max(5vw,18px)}
+.write .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.write h2{font:500 clamp(32px,4vw,48px)/1.05 var(--display);margin:0 0 12px}
+.write .lede{font:15.5px/1.55 var(--ui);color:#4a5260;margin:0;max-width:30em}
+.form{display:grid;gap:16px;font-family:var(--ui)}
+.form .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.form label{display:grid;gap:6px;font:600 14px/1.3 var(--ui);color:#2c3440}
+.form label small{font-weight:400;color:#5c6470}
+.form input,.form textarea{font:16px/1.5 var(--ui);color:#1d2430;background:#fffdf9;border:1px solid #bdb4a6;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+.form textarea{min-height:170px;resize:vertical;font-family:var(--read)}
+.form input:focus-visible,.form textarea:focus-visible{outline:2px solid #8a4a2a;outline-offset:1px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.form .btn.primary{background:#1d2430;color:#f6efe6;border-color:#1d2430}
+.form .btn.primary:hover{background:#2c3646}
+.form .btn[disabled]{opacity:.6;cursor:progress}
+.form .count{font:13px var(--ui);color:#5c6470;margin-left:auto;font-variant-numeric:tabular-nums}
+.status{font:15px/1.45 var(--ui);margin:0;padding:12px 14px;border-radius:10px}
+.status.ok{background:#e1eddc;color:#21431a}
+.status.err{background:#f6dfd6;color:#6b2412}
+.form .note{font:13px/1.5 var(--ui);color:#5c6470;margin:0}
+@media (max-width:760px){.author .in,.write .in{grid-template-columns:1fr}.form .row2{grid-template-columns:1fr}}
+.foot{padding:28px max(5vw,18px) max(28px,env(safe-area-inset-bottom));font:13px/1.5 var(--ui);color:var(--mist2);max-width:1240px;margin:0 auto}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .vol{order:-1;width:min(62vw,300px)}
+  .vol .book3d{transform:none}
+  .ctas .btn{flex:1 1 220px}
+}
+
+/* ---------- leitor ---------- */
+#reader{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--r-bg);color:var(--r-ui);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#reader[data-theme=light]{--r-bg:#e9e7e3;--r-ui:#1c1c1c;--paper:#ffffff;--ink:#111111;--soft:#666;--edge:#d7d4cf;--accent:#8a3d1c}
+#reader[data-theme=dark]{--r-bg:#050505;--r-ui:#e6e6e6;--paper:#000000;--ink:#f2f2f2;--soft:#9a9a9a;--edge:#262626;--accent:#f2a77e}
+#reader[data-theme=sepia]{--r-bg:#e3d6bd;--r-ui:#3b2a18;--paper:#f4ecd8;--ink:#3e2c17;--soft:#7d6648;--edge:#d6c6a5;--accent:#8a4a20}
+#reader[data-theme=matrix],#reader[data-theme=terminal]{--r-bg:#000;--r-ui:#4dff7a;--paper:#000000;--ink:#3dff6e;--soft:#22b84a;--edge:#0d3318;--accent:#9dffb5}
+.flow.narrow{text-align:left}
+#reader[data-theme=terminal] .flow{font-family:var(--mono);font-size:calc(var(--fs)*.9);text-align:left;hyphens:manual}
+#reader[data-theme=terminal] .ch-head .num,#reader[data-theme=terminal] .ch-head h2,#reader[data-theme=terminal] .part-open h2{font-family:var(--mono);font-style:normal}
+.bar{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:56px}
+.bar .grow{flex:1;min-width:0;text-align:center;font:500 14px/1.25 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.ibtn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;cursor:pointer;font:500 14px/1 var(--ui)}
+.ibtn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.ibtn svg{width:22px;height:22px;flex:none}
+.ibtn .lbl{display:none}
+@media (min-width:820px){.ibtn .lbl{display:inline}}
+#reader .seg{--seg-on:var(--r-bg)}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.book{position:relative;perspective:2400px;transform-style:preserve-3d}
+.sheet{position:absolute;top:0;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 30px -12px rgba(0,0,0,.35)}
+.spread .sheet.l{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.22),0 10px 30px -12px rgba(0,0,0,.35)}
+.spread .sheet.r{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.22),0 10px 30px -12px rgba(0,0,0,.35)}
+#reader[data-theme=dark] .sheet,#reader[data-theme=matrix] .sheet,#reader[data-theme=terminal] .sheet{box-shadow:0 0 0 1px var(--edge)}
+.head,.folio{position:absolute;left:0;right:0;text-align:center;font:italic 12.5px/1 var(--read);color:var(--soft);pointer-events:none;user-select:none}
+.folio{font-style:normal;font-family:var(--ui);font-variant-numeric:tabular-nums}
+.vp{position:absolute;overflow:hidden}
+.flow{font-family:var(--read);color:var(--ink);font-size:var(--fs);line-height:1.62;column-fill:auto;
+  hyphens:auto;-webkit-hyphens:auto;text-align:justify;text-rendering:optimizeLegibility;font-variant-numeric:oldstyle-nums;orphans:2;widows:2;will-change:transform}
+.flow p{margin:0;text-indent:1.4em}
+.flow p.ni{text-indent:0}
+.flow .sb{text-align:center;margin:1em 0;color:var(--soft);letter-spacing:.8em;text-indent:.8em;break-inside:avoid}
+.flow .sn{text-align:center;margin:1.2em 0 .6em;font:600 .9em/1 var(--ui);letter-spacing:.1em;color:var(--soft)}
+.flow strong{font-weight:600}
+.ch-head{text-align:center;padding-top:2.2em;margin-bottom:2.4em;break-inside:avoid;hyphens:none}
+.ch-head .num{display:block;font:500 3.1em/1 var(--display);color:var(--accent);font-variant-numeric:lining-nums}
+.ch-head h2{font:italic 500 1.65em/1.2 var(--display);margin:.35em 0 0;text-wrap:balance}
+.ch-head.inter h2{font-size:1.5em}
+.ch-head::after{content:"";display:block;width:2.6em;height:1px;background:currentColor;opacity:.35;margin:1.1em auto 0}
+.part-open{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;break-after:column;hyphens:none}
+.part-open .pn{font:600 .8em/1 var(--ui);letter-spacing:.32em;color:var(--soft)}
+.part-open h2{font:500 2.1em/1.15 var(--display);letter-spacing:.06em;margin:.6em 0 0;text-transform:uppercase;text-wrap:balance}
+.part-open h2::before{content:"";display:block;width:3em;height:1px;background:currentColor;opacity:.3;margin:0 auto .9em}
+.end-mark{display:inline-block;width:0;height:0}
+.leaf{position:absolute;top:0;transform-style:preserve-3d;transform-origin:left center;z-index:5;pointer-events:none;will-change:transform}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}
+.face{position:relative;background:var(--paper);overflow:hidden}
+.face .shade{position:absolute;inset:0;pointer-events:none;opacity:0}
+.leaf .front .shade{background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.28))}
+.leaf .back .shade{background:linear-gradient(270deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.28))}
+.turning .leaf .shade{animation:shade var(--dur) ease-in-out}
+@keyframes shade{50%{opacity:1}}
+.cover-sheet{position:absolute;top:0;z-index:4;pointer-events:none}
+.single .leaf.fwd{animation:leaffade var(--dur) ease-in forwards}
+@keyframes leaffade{0%,55%{opacity:1}100%{opacity:0}}
+.fade{animation:fadein .22s ease-out}
+@keyframes fadein{from{opacity:.25}}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:48px;height:88px;border:0;border-radius:12px;background:color-mix(in srgb,var(--r-bg) 70%,transparent);cursor:pointer;display:grid;place-items:center;opacity:.75}
+.nav:hover{opacity:1}
+.nav svg{width:26px;height:26px}
+.nav.prev{left:6px}.nav.next{right:6px}
+@media (max-width:700px){.nav{display:none}}
+.foot-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px 8px}
+.prog{display:grid;gap:6px}
+.prog .track{height:3px;border-radius:3px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog .txt{font:12.5px/1.2 var(--ui);text-align:center;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel{position:absolute;right:10px;top:58px;z-index:20;width:min(340px,calc(100vw - 20px));background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);font-family:var(--ui)}
+.panel h3{font:600 13px/1.2 var(--ui);margin:14px 0 8px;color:var(--soft)}
+.panel h3:first-child{margin-top:0}
+.fsrow{display:flex;align-items:center;gap:8px}
+.fsrow output{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.fsrow button{min-width:56px;min-height:44px;border:1px solid var(--edge);border-radius:10px;background:transparent;cursor:pointer}
+.themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.themes button{min-height:64px;border-radius:10px;border:2px solid var(--edge);cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px 2px;font:12px/1.1 var(--ui)}
+.themes button b{font:600 20px/1 var(--read)}
+.themes button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.themes [data-t=light]{background:#fff;color:#111}
+.themes [data-t=dark]{background:#000;color:#f2f2f2}
+.themes [data-t=sepia]{background:#f4ecd8;color:#3e2c17}
+.themes [data-t=matrix]{background:#000;color:#3dff6e}
+.themes [data-t=terminal]{background:#000;color:#3dff6e}
+.themes [data-t=terminal] b{font-family:var(--mono);font-weight:500}
+.panel .seg{color:var(--ink);--seg-on:var(--paper)}
+dialog#toc{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100vw);background:var(--paper);color:var(--ink)}
+dialog#toc::backdrop{background:rgba(0,0,0,.45)}
+#toc .tochead{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-bottom:1px solid var(--edge);position:sticky;top:0;background:var(--paper)}
+#toc .tochead h2{font:500 26px/1 var(--display);margin:0}
+#toc ol{list-style:none;margin:0;padding:6px 0 30px}
+#toc li.pt button{padding-top:20px;font:600 12.5px/1.3 var(--ui);letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+#toc li button{display:flex;gap:12px;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:10px 20px;min-height:44px;font:16px/1.3 var(--read);color:inherit;align-items:baseline}
+#toc li button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#toc li button[aria-current=true]{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:600}
+#toc li .n{flex:0 0 2.4em;font:500 13px var(--ui);color:var(--soft)}
+#toc li.inter button{font-style:italic}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:15px var(--ui);opacity:.7}
+
+/* transição capa -> leitor */
+.opening .vol .book3d{transform:rotateY(0) scale(1.06);transition:transform .45s ease-in}
+.opening #home{opacity:0;transition:opacity .45s ease-in .1s}
+#reader.enter{animation:enter .5s ease-out}
+@keyframes enter{from{opacity:0;transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= PÁGINA INICIAL ================= -->
+<div id="home">
+  <header class="top">
+    <span class="mark" aria-hidden="true">ANTEMANHÃ</span>
+    <nav class="topnav" data-i18n-aria="siteNav" aria-label="Seções">
+      <a href="#sumario" data-i18n="contents">Sumário</a>
+      <a href="#autor" data-i18n="aboutShort">O autor</a>
+      <a href="#escreva" data-i18n="writeShort">Escreva</a>
+    </nav>
+    <div class="seg" role="group" data-i18n-aria="langGroup" aria-label="Idioma">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt"><span>PT</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en"><span>EN</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="bk-title">
+      <div class="title-page">
+        <h1 id="bk-title">Antemanhã</h1>
+        <p class="sub" id="bk-sub">A hora mais escura</p>
+        <p class="by" id="bk-by">Gabriel Bossi</p>
+        <blockquote id="bk-tag">“Quanto vale uma hora do seu tempo?”</blockquote>
+        <div class="syn" id="bk-syn"></div>
+        <div class="ctas">
+          <a class="btn primary" href="#pt" lang="pt" data-open="pt">Ler em português
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#en" lang="en" data-open="en">Read in English
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="edition" id="bk-ed"></p>
+      </div>
+      <div class="vol">
+        <div class="book3d">
+          <img id="bk-cover" src="img/capa-pt-560.jpg" srcset="img/capa-pt-560.jpg 560w, img/capa-pt-1000.jpg 1000w" sizes="(max-width:760px) 62vw, 430px" width="1792" height="2400" alt="" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="toc-band" id="sumario" aria-labelledby="toc-title">
+      <div class="in">
+        <h2 id="toc-title" data-i18n="contents">Sumário</h2>
+        <p class="lede" data-i18n="contentsLede">Quatro partes. Escolha onde começar ou continue de onde parou.</p>
+        <div class="parts" id="home-parts"><p data-i18n="loading">Carregando…</p></div>
+      </div>
+    </section>
+
+    <section class="author" id="autor" aria-labelledby="about-title">
+      <div class="in">
+        <div>
+          <h2 id="about-title">Conheça o autor</h2>
+          <p class="sig" id="about-name">Gabriel Bossi</p>
+          <p class="role" data-i18n="role">Arquiteto · autor de Antemanhã</p>
+        </div>
+        <div class="bio" id="about-bio"></div>
+      </div>
+    </section>
+
+    <section class="write" id="escreva" aria-labelledby="write-title">
+      <div class="in">
+        <div>
+          <h2 id="write-title" data-i18n="writeTitle">Escreva para o autor</h2>
+          <p class="lede" data-i18n="writeLede">Comentários, impressões de leitura, erros encontrados ou perguntas: a mensagem vai direto para Gabriel Bossi.</p>
+        </div>
+        <form class="form" id="msg-form" novalidate>
+          <div class="row2">
+            <label><span data-i18n="fName">Seu nome</span>
+              <input name="nome" id="f-name" autocomplete="name" maxlength="120" required></label>
+            <label><span><span data-i18n="fEmail">Seu e-mail</span> <small data-i18n="optional">(opcional, para receber resposta)</small></span>
+              <input name="email" id="f-email" type="email" autocomplete="email" maxlength="200"></label>
+          </div>
+          <label><span data-i18n="fMsg">Mensagem</span>
+            <textarea name="mensagem" id="f-msg" maxlength="4000" required aria-describedby="f-count"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Site <input name="site" id="f-hp" tabindex="-1" autocomplete="off"></label></div>
+          <div class="actions">
+            <button class="btn primary" type="submit" id="f-send" data-i18n="send">Enviar mensagem</button>
+            <span class="count" id="f-count" aria-live="off">0 / 4000</span>
+          </div>
+          <p class="status" id="f-status" role="status" hidden></p>
+          <p class="note" data-i18n="privacy">Sua mensagem é lida só pelo autor. O e-mail é usado apenas para responder e nunca aparece no site.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Gabriel Bossi. <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
+  </footer>
+</div>
+
+<!-- ================= LEITOR ================= -->
+<div id="reader" hidden data-theme="sepia">
+  <header class="bar">
+    <a class="ibtn" href="#" data-i18n-aria="backHome" aria-label="Voltar à capa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      <span class="lbl" data-i18n="cover">Capa</span>
+    </a>
+    <button class="ibtn" type="button" id="btn-toc" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span class="lbl" data-i18n="contents">Sumário</span><span class="sr" data-i18n="contents">Sumário</span>
+    </button>
+    <div class="grow" id="r-where" aria-live="off"></div>
+    <div class="seg" role="group" data-i18n-aria="langGroup" aria-label="Idioma">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt"><span>PT</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en"><span>EN</span></button>
+    </div>
+    <button class="ibtn" type="button" id="btn-set" aria-expanded="false" aria-controls="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19l5-14h2l5 14M6.5 13h7"/><path d="M17 19l2.5-7 2.5 7M17.8 17h3.4"/></svg>
+      <span class="sr" data-i18n="settings">Texto e tema</span>
+    </button>
+  </header>
+
+  <div class="panel" id="settings" hidden role="region" data-i18n-aria="settings" aria-label="Texto e tema">
+    <h3 data-i18n="fontSize">Tamanho do texto</h3>
+    <div class="fsrow">
+      <button type="button" id="fs-dn" data-i18n-aria="smaller" aria-label="Diminuir texto"><span aria-hidden="true">A−</span></button>
+      <output id="fs-val" aria-live="polite">18</output>
+      <button type="button" id="fs-up" data-i18n-aria="bigger" aria-label="Aumentar texto"><span aria-hidden="true" style="font-size:1.25em">A+</span></button>
+    </div>
+    <h3 data-i18n="theme">Tema</h3>
+    <div class="themes" role="group" data-i18n-aria="theme" aria-label="Tema">
+      <button type="button" data-t="light" aria-pressed="false"><b aria-hidden="true">Aa</b><span data-i18n="tLight">Claro</span></button>
+      <button type="button" data-t="dark" aria-pressed="false"><b aria-hidden="true">Aa</b><span data-i18n="tDark">Escuro</span></button>
+      <button type="button" data-t="sepia" aria-pressed="true"><b aria-hidden="true">Aa</b><span data-i18n="tSepia">Sépia</span></button>
+      <button type="button" data-t="matrix" aria-pressed="false"><b aria-hidden="true">Aa</b><span>Matrix</span></button>
+      <button type="button" data-t="terminal" aria-pressed="false"><b aria-hidden="true">Aa</b><span>Terminal</span></button>
+    </div>
+    <h3 data-i18n="turn">Mudança de página</h3>
+    <div class="seg" role="group" data-i18n-aria="turn" aria-label="Mudança de página">
+      <button type="button" data-anim="flip" aria-pressed="true"><span data-i18n="aFlip">Virar</span></button>
+      <button type="button" data-anim="fade" aria-pressed="false"><span data-i18n="aFade">Simples</span></button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="book" id="book" aria-hidden="false">
+      <div class="sheet l" id="sheet0"><div class="head"></div><div class="folio"></div></div>
+      <div class="sheet r" id="sheet1"><div class="head"></div><div class="folio"></div></div>
+      <div class="vp" id="vp"><div class="flow" id="flow" role="document" tabindex="-1"></div></div>
+    </div>
+    <div class="loading" id="loading" data-i18n="loading">Carregando…</div>
+    <button class="nav prev" type="button" id="nav-prev" data-i18n-aria="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nav next" type="button" id="nav-next" data-i18n-aria="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <footer class="foot-bar">
+    <button class="ibtn" type="button" id="b-prev" data-i18n-aria="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="prog">
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="r-bar" data-i18n-aria="progress" aria-label="Progresso no livro"><div class="fill" id="r-fill"></div></div>
+      <div class="txt" id="r-txt"></div>
+    </div>
+    <button class="ibtn" type="button" id="b-next" data-i18n-aria="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </footer>
+  <p class="sr" id="r-live" aria-live="polite"></p>
+
+  <dialog id="toc" aria-labelledby="toc-h">
+    <div class="tochead"><h2 id="toc-h" data-i18n="contents">Sumário</h2>
+      <button class="ibtn" type="button" id="toc-close" data-i18n-aria="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol id="toc-list"></ol>
+  </dialog>
+</div>
+
+<script>
+{
+/* ---------- textos da interface ---------- */
+const UI = {
+  pt: {contents:"Sumário", contentsLede:"Quatro partes. Escolha onde começar ou continue de onde parou.", loading:"Carregando…",
+    fiction:"Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.",
+    langGroup:"Idioma", backHome:"Voltar à capa", cover:"Capa", settings:"Texto e tema", fontSize:"Tamanho do texto", smaller:"Diminuir texto", bigger:"Aumentar texto",
+    theme:"Tema", tLight:"Claro", tDark:"Escuro", tSepia:"Sépia", turn:"Mudança de página", aFlip:"Virar", aFade:"Simples",
+    prev:"Página anterior", next:"Próxima página", progress:"Progresso no livro", close:"Fechar", part:"Parte", chapter:"Capítulo",
+    siteNav:"Seções", aboutShort:"O autor", writeShort:"Escreva", role:"Arquiteto · autor de Antemanhã",
+    writeTitle:"Escreva para o autor", writeLede:"Comentários, impressões de leitura, erros encontrados ou perguntas: a mensagem vai direto para Gabriel Bossi.",
+    fName:"Seu nome", fEmail:"Seu e-mail", optional:"(opcional, para receber resposta)", fMsg:"Mensagem", send:"Enviar mensagem", sending:"Enviando…",
+    privacy:"Sua mensagem é lida só pelo autor. O e-mail é usado apenas para responder e nunca aparece no site.",
+    needName:"Escreva seu nome.", needMsg:"Escreva uma mensagem.", badEmail:"Confira o e-mail ou deixe o campo em branco.",
+    sent:"Mensagem enviada. Obrigado por escrever!", failed:"Não foi possível enviar agora. Tente de novo em alguns minutos.",
+    noRoute:"O envio de mensagens ainda não está disponível nesta versão do site.", orEmail:e=>` Se preferir, escreva para ${e}.`,
+    page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
+  en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
+    fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
+    langGroup:"Language", backHome:"Back to the cover", cover:"Cover", settings:"Text and theme", fontSize:"Text size", smaller:"Smaller text", bigger:"Larger text",
+    theme:"Theme", tLight:"Light", tDark:"Dark", tSepia:"Sepia", turn:"Page change", aFlip:"Turn", aFade:"Simple",
+    prev:"Previous page", next:"Next page", progress:"Progress through the book", close:"Close", part:"Part", chapter:"Chapter",
+    siteNav:"Sections", aboutShort:"The author", writeShort:"Write", role:"Architect · author of Antemanhã",
+    writeTitle:"Write to the author", writeLede:"Comments, reading impressions, typos you spotted or questions: your message goes straight to Gabriel Bossi.",
+    fName:"Your name", fEmail:"Your email", optional:"(optional, if you'd like a reply)", fMsg:"Message", send:"Send message", sending:"Sending…",
+    privacy:"Only the author reads your message. Your email is used only to reply and never appears on the site.",
+    needName:"Please write your name.", needMsg:"Please write a message.", badEmail:"Check the email address or leave it blank.",
+    sent:"Message sent. Thank you for writing!", failed:"The message could not be sent right now. Please try again in a few minutes.",
+    noRoute:"Messaging is not available in this version of the site yet.", orEmail:e=>` If you prefer, write to ${e}.`,
+    page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
+};
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('antemanha.'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('antemanha.'+k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/ (—|–)/g,'\u00a0$1').replace(/\n/g,'<br>');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const can3d = CSS.supports('transform-style','preserve-3d') && CSS.supports('backface-visibility','hidden');
+
+/* ---------- estado ---------- */
+let lang = store.get('lang', (navigator.language||'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+let theme = store.get('theme', 'sepia');
+let fs = store.get('fs', 18);
+let anim = store.get('anim', (reduced.matches || !can3d) ? 'fade' : 'flip');
+const books = {}, loadingBooks = {};
+const R = {ed:null, sec:0, page:0, pages:1, spread:false, n:1, dims:null, busy:null};
+
+function loadBook(l){
+  if (books[l]) return Promise.resolve(books[l]);
+  if (!loadingBooks[l]) loadingBooks[l] = fetch(`data/${l}.json`).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(b => { b.total = b.sections.reduce((a,s)=>a+(s.chars||0),0); let acc=0; b.sections.forEach(s=>{s.before=acc; acc+=s.chars||0;}); books[l]=b; return b; })
+    .catch(e => { delete loadingBooks[l]; throw e; });
+  return loadingBooks[l];
+}
+
+/* ---------- idioma da interface ---------- */
+function applyUI(){
+  const t = UI[lang];
+  document.documentElement.lang = lang==='pt' ? 'pt-BR' : 'en';
+  $$('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (typeof v==='string') el.textContent = v; });
+  $$('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (typeof v==='string') el.setAttribute('aria-label', v); });
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
+  renderHome();
+}
+function setLang(l, fromReader){
+  if (l===lang && !fromReader) return;
+  lang = l; store.set('lang', l); applyUI();
+  if (fromReader && R.ed && R.ed!==l) location.hash = l;
+}
+
+/* ---------- página inicial ---------- */
+const metas = {}, loadingMetas = {};
+function loadMeta(l){
+  if (books[l]) return Promise.resolve(books[l]);
+  if (metas[l]) return Promise.resolve(metas[l]);
+  if (!loadingMetas[l]) loadingMetas[l] = fetch(`data/${l}.meta.json`).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(m => (metas[l] = m)).catch(e => { delete loadingMetas[l]; throw e; });
+  return loadingMetas[l];
+}
+function renderHome(){
+  const ed = lang;
+  const b = books[ed] || metas[ed];
+  $('#bk-cover').src = `img/capa-${ed}-560.jpg`;
+  $('#bk-cover').srcset = `img/capa-${ed}-560.jpg 560w, img/capa-${ed}-1000.jpg 1000w`;
+  if (!b){ loadMeta(ed).then(renderHome).catch(()=>{ $('#home-parts').textContent = UI[lang].err; }); return; }
+  $('#bk-title').textContent = b.title;
+  $('#bk-sub').textContent = b.subtitle;
+  $('#bk-by').textContent = b.author;
+  $('#bk-tag').textContent = `“${b.tagline}”`;
+  $('#bk-syn').innerHTML = b.synopsis.map(p=>`<p>${esc(p)}</p>`).join('') + `<p class="close">${esc(b.closing)}</p>`;
+  $('#bk-ed').textContent = b.edition;
+  $('#about-title').textContent = b.aboutTitle || '';
+  $('#about-name').textContent = b.author;
+  $('#about-bio').innerHTML = (b.bio||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+  $('#bk-cover').alt = b.coverAlt;
+  document.title = `${b.title} — ${b.subtitle} · ${b.author}`;
+  // sumário em colunas, por parte
+  const groups = []; let g = null;
+  b.sections.forEach((s,i) => {
+    if (s.type==='part'){ g = {s, i, items:[]}; groups.push(g); }
+    else if (g) g.items.push({s,i});
+  });
+  $('#home-parts').innerHTML = groups.map(gr => `<div><h3>${esc(UI[lang].part)} ${esc(gr.s.num)}<b>${esc(cap(gr.s.title))}</b></h3><ol>${
+    gr.items.map(({s,i}) => `<li class="${s.type==='interlude'?'inter':''}"><a href="#${ed}" data-go="${i}"><span class="n">${esc(s.num)}</span><span class="t">${esc(s.title)}</span></a></li>`).join('')
+  }</ol></div>`).join('');
+}
+const cap = (s, l=lang) => { const w = s.toLowerCase().split(' ');
+  return w.map((x,i) => (i===0 || (l==='en' && !['of','the','and','a','in'].includes(x))) ? x.charAt(0).toUpperCase()+x.slice(1) : x).join(' '); };
+
+/* ---------- leitor: medidas ---------- */
+const stage = $('#stage'), book = $('#book'), vp = $('#vp'), flow = $('#flow');
+function measure(){
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const spread = W >= 980 && W/H > 1.2;
+  const n = spread ? 2 : 1;
+  const outerX = W < 700 ? 8 : 64, outerY = W < 700 ? 6 : 18;
+  const sw = Math.floor(Math.min((W - 2*outerX)/n, spread ? 600 : 680));
+  const sh = Math.floor(Math.min(H - 2*outerY, sw*1.62));
+  const m = Math.round(Math.max(18, Math.min(52, sw*0.085)));
+  const mt = Math.round(Math.max(34, sh*0.07)), mb = Math.round(Math.max(38, sh*0.075));
+  const pw = sw - 2*m;
+  const lh = fs*1.62;
+  const ph = Math.floor((sh - mt - mb)/lh)*lh; // altura em linhas inteiras
+  return {W,H,spread,n,sw,sh,m,mt,mb,pw,ph,gap:2*m};
+}
+function applyDims(d){
+  R.dims = d; R.spread = d.spread; R.n = d.n;
+  book.classList.toggle('spread', d.spread); book.classList.toggle('single', !d.spread);
+  book.style.width = d.n*d.sw+'px'; book.style.height = d.sh+'px';
+  $('#sheet1').hidden = !d.spread;
+  ['#sheet0','#sheet1'].forEach((s,i)=>{ const el=$(s); el.style.left=i*d.sw+'px'; el.style.width=d.sw+'px'; el.style.height=d.sh+'px';
+    el.querySelector('.head').style.top = Math.round(d.mt*0.42)+'px'; el.querySelector('.folio').style.bottom = Math.round(d.mb*0.38)+'px'; });
+  Object.assign(vp.style, {left:d.m+'px', top:d.mt+'px', width:(d.n*d.sw - 2*d.m)+'px', height:d.ph+'px'});
+  styleFlow(flow, d);
+}
+function styleFlow(el, d){
+  el.classList.toggle('narrow', d.pw < 380);
+  Object.assign(el.style, {width:d.pw+'px', height:d.ph+'px', columnWidth:d.pw+'px', columnGap:d.gap+'px', '--fs':fs+'px'});
+  el.style.setProperty('--fs', fs+'px');
+}
+
+/* ---------- leitor: conteúdo ---------- */
+function sectionHTML(s){
+  if (s.type==='part') return `<div class="part-open" style="height:${R.dims.ph}px"><span class="pn">${esc(UI[R.ed].part.toUpperCase())} ${esc(s.num)}</span><h2>${esc(s.title)}</h2></div>`;
+  let ni = true;
+  const body = s.blocks.map(b => {
+    if (b.k==='sb'){ ni = true; return `<p class="sb" aria-hidden="true">* * *</p>`; }
+    if (b.k==='sn'){ ni = true; return `<p class="sn">${esc(b.x)}.</p>`; }
+    const h = `<p${ni?' class="ni"':''}>${inline(b.x)}</p>`; ni = false; return h;
+  }).join('');
+  const head = s.type==='chapter'
+    ? `<header class="ch-head"><span class="num" aria-hidden="true">${esc(s.num)}</span><h2><span class="sr">${esc(UI[R.ed].chapter)} ${esc(s.num)}. </span>${esc(s.title)}</h2></header>`
+    : `<header class="ch-head inter"><h2>${esc(s.title)}</h2></header>`;
+  return head + body;
+}
+function countPages(){
+  const d = R.dims, last = flow.lastElementChild;
+  if (!last || last.classList.contains('part-open')) return 1;
+  const rg = document.createRange(); rg.selectNodeContents(last);
+  const rects = [...rg.getClientRects()].filter(r => r.width || r.height);
+  const fr = flow.getBoundingClientRect();
+  const x = (rects.length ? rects[rects.length-1].left : last.getBoundingClientRect().left) - fr.left;
+  return Math.max(1, Math.floor((x + 1) / (d.pw + d.gap)) + 1);
+}
+function renderSection(i){
+  const b = books[R.ed], s = b.sections[i];
+  R.sec = i;
+  flow.lang = R.ed==='pt' ? 'pt-BR' : 'en';
+  flow.style.transform = 'translateX(0)';
+  flow.innerHTML = sectionHTML(s);
+  R.pages = countPages();
+}
+function lastStart(){ return R.spread ? Math.floor((R.pages-1)/2)*2 : R.pages-1; }
+function setPage(p){
+  p = Math.max(0, Math.min(p, lastStart()));
+  if (R.spread) p -= p%2;
+  R.page = p;
+  flow.style.transform = `translateX(${-p*(R.dims.pw+R.dims.gap)}px)`;
+  decorate();
+}
+function headFor(i, side){
+  const b = books[R.ed], s = b.sections[i];
+  if (s.type==='part') return '';
+  if (R.spread && side===0) return b.title.toUpperCase();
+  return s.title;
+}
+function decorate(){
+  const b = books[R.ed], s = b.sections[R.sec];
+  for (let k=0;k<R.n;k++){
+    const el = $('#sheet'+k), pg = R.page+k, exists = pg < R.pages;
+    el.querySelector('.head').textContent = (exists && pg>0) ? headFor(R.sec,k) : '';
+    el.querySelector('.folio').textContent = exists && s.type!=='part' ? String(pg+1) : '';
+  }
+  const t = UI[R.ed];
+  $('#r-where').textContent = s.type==='part' ? `${t.part} ${s.num} · ${cap(s.title, R.ed)}` : (s.type==='chapter' ? `${s.num}. ${s.title}` : s.title);
+  const shown = Math.min(R.pages, R.page+R.n);
+  const pct = Math.min(100, Math.round(((s.before||0) + (s.chars||0)*shown/R.pages) / b.total * 100));
+  $('#r-fill').style.width = pct+'%';
+  $('#r-bar').setAttribute('aria-valuenow', pct);
+  const pageTxt = (R.n===2 && shown>R.page+1) ? t.pages(R.page+1, shown, R.pages) : t.page(R.page+1, R.pages);
+  $('#r-txt').textContent = `${pageTxt} · ${t.read(pct)}`;
+  $('#r-live').textContent = pageTxt;
+  const atStart = R.sec===0 && R.page===0, atEnd = R.sec===b.sections.length-1 && R.page>=lastStart();
+  ['#nav-prev','#b-prev'].forEach(q=>$(q).disabled = atStart);
+  ['#nav-next','#b-next'].forEach(q=>$(q).disabled = atEnd);
+  store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
+  $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
+}
+
+/* ---------- virada de página ---------- */
+function makeFace(page, extra){
+  const d = R.dims, f = document.createElement('div');
+  f.className = 'face'; f.style.width = d.sw+'px'; f.style.height = d.sh+'px';
+  if (page !== null && page < R.pages){
+    const s = books[R.ed].sections[R.sec];
+    const side = R.spread ? page%2 : 0;
+    const head = document.createElement('div'); head.className='head'; head.style.top=Math.round(d.mt*0.42)+'px';
+    head.textContent = page>0 ? headFor(R.sec, side) : '';
+    const folio = document.createElement('div'); folio.className='folio'; folio.style.bottom=Math.round(d.mb*0.38)+'px';
+    folio.textContent = s.type!=='part' ? String(page+1) : '';
+    const win = document.createElement('div'); win.className='vp';
+    Object.assign(win.style,{left:d.m+'px',top:d.mt+'px',width:d.pw+'px',height:d.ph+'px'});
+    const c = flow.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('role'); c.removeAttribute('tabindex');
+    c.style.transform = `translateX(${-page*(d.pw+d.gap)}px)`;
+    win.appendChild(c); f.append(head, win, folio);
+  }
+  const sh = document.createElement('div'); sh.className='shade'; f.appendChild(sh);
+  if (extra) f.classList.add(extra);
+  f.setAttribute('aria-hidden','true');
+  return f;
+}
+function finishTurn(){
+  if (!R.busy) return;
+  clearTimeout(R.busy.timer);
+  R.busy.nodes.forEach(n=>n.remove());
+  book.classList.remove('turning');
+  R.busy = null;
+}
+function go(sec, page, dir){
+  finishTurn();
+  const b = books[R.ed]; if (!b) return;
+  const animate = dir && anim==='flip' && can3d && !reduced.matches;
+  const d = R.dims, n = R.n;
+  let old = null;
+  if (animate) old = [makeFace(R.page), n===2 ? makeFace(R.page+1) : null];
+  if (sec !== R.sec) renderSection(sec);
+  setPage(page===-1 ? lastStart() : page);
+  if (!animate){ vp.classList.remove('fade'); void vp.offsetWidth; vp.classList.add('fade'); return; }
+  const neu = [makeFace(R.page), n===2 ? makeFace(R.page+1) : null];
+  const dur = d.spread ? 760 : 620;
+  book.style.setProperty('--dur', dur+'ms');
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf ' + (dir>0 ? 'fwd' : 'bwd');
+  Object.assign(leaf.style, {left:(n===2 ? d.sw : 0)+'px', width:d.sw+'px', height:d.sh+'px'});
+  const nodes = [leaf];
+  const cover = (face, x) => { const c = document.createElement('div'); c.className='cover-sheet'; c.style.left=x+'px'; c.appendChild(face); book.appendChild(c); nodes.push(c); };
+  let front, back, from, to;
+  if (dir > 0){
+    if (n===2){ cover(old[0], 0); front = old[1]; back = neu[0]; }
+    else { front = old[0]; back = makeFace(null); }
+    from = 0; to = -180;
+  } else {
+    if (n===2){ cover(old[1], d.sw); front = neu[1]; back = old[0]; }
+    else { cover(old[0], 0); front = neu[0]; back = makeFace(null); }
+    from = -180; to = 0;
+  }
+  front.classList.add('front'); back.classList.add('back');
+  leaf.append(front, back);
+  leaf.style.transform = `rotateY(${from}deg)`;
+  book.appendChild(leaf);
+  book.classList.add('turning');
+  void leaf.offsetWidth;
+  leaf.style.transition = `transform ${dur}ms cubic-bezier(.45,.05,.25,1)`;
+  requestAnimationFrame(()=>{ leaf.style.transform = `rotateY(${to}deg)`; });
+  R.busy = {nodes, timer:setTimeout(finishTurn, dur+80)};
+  leaf.addEventListener('transitionend', finishTurn, {once:true});
+}
+function next(){
+  const b = books[R.ed]; if (!b || !R.dims) return;
+  if (R.page + R.n < R.pages) go(R.sec, R.page + R.n, 1);
+  else if (R.sec < b.sections.length-1) go(R.sec+1, 0, 1);
+}
+function prev(){
+  const b = books[R.ed]; if (!b || !R.dims) return;
+  if (R.page > 0) go(R.sec, R.page - R.n, -1);
+  else if (R.sec > 0) go(R.sec-1, -1, -1);
+}
+
+/* ---------- reflow (tamanho, fonte, rotação) ---------- */
+function relayout(keep=true){
+  if (!R.ed || !books[R.ed]) return;
+  finishTurn();
+  const f = keep && R.pages ? R.page / R.pages : 0;
+  applyDims(measure());
+  renderSection(R.sec);
+  setPage(Math.round(f * R.pages));
+}
+document.fonts?.addEventListener?.('loadingdone', () => relayout(true));
+let rT; new ResizeObserver(()=>{ clearTimeout(rT); rT = setTimeout(()=>relayout(true), 120); }).observe(stage);
+
+/* ---------- abrir / fechar ---------- */
+async function openReader(ed, goSec){
+  const firstOpen = $('#reader').hidden;
+  if (firstOpen && !reduced.matches){ document.body.classList.add('opening'); await new Promise(r=>setTimeout(r,380)); }
+  $('#home').hidden = true; document.body.classList.remove('opening');
+  const rd = $('#reader'); rd.hidden = false;
+  if (firstOpen){ rd.classList.remove('enter'); void rd.offsetWidth; rd.classList.add('enter'); }
+  if (lang !== ed){ lang = ed; store.set('lang', ed); applyUI(); }
+  $('#loading').hidden = false; book.style.visibility = 'hidden';
+  let b; try { b = await loadBook(ed); } catch(e){ $('#loading').textContent = UI[lang].err; return; }
+  try { await Promise.all([document.fonts.load(`${fs}px Literata`), document.fonts.load(`italic ${fs}px Literata`), document.fonts.load(`${fs}px "IBM Plex Mono"`), document.fonts.load('40px "Cormorant Garamond"')]); await document.fonts.ready; } catch(e){}
+  R.ed = ed;
+  buildTOC();
+  applyDims(measure());
+  const pos = pendingPos || store.get('pos.'+ed, null); pendingPos = null;
+  const sec = goSec!=null ? goSec : (pos && pos.sec < b.sections.length ? pos.sec : 0);
+  renderSection(sec);
+  setPage(goSec!=null ? 0 : Math.round((pos && pos.sec===sec ? pos.f : 0) * R.pages));
+  $('#loading').hidden = true; book.style.visibility = '';
+  flow.focus({preventScroll:true});
+}
+function closeReader(){
+  finishTurn();
+  $('#reader').hidden = true; $('#home').hidden = false; R.ed = null;
+  $('#settings').hidden = true; $('#btn-set').setAttribute('aria-expanded','false');
+}
+let pendingSec = null, pendingPos = null;
+function route(){
+  const h = location.hash.replace('#','');
+  if (h==='pt' || h==='en'){ const s = pendingSec; pendingSec = null; openReader(h, s); }
+  else closeReader();
+}
+addEventListener('hashchange', route);
+
+/* ---------- sumário ---------- */
+function buildTOC(){
+  const b = books[R.ed], t = UI[R.ed];
+  $('#toc-list').innerHTML = b.sections.map((s,i) => s.type==='part'
+    ? `<li class="pt"><button type="button" data-go="${i}"><span>${esc(t.part)} ${esc(s.num)} · ${esc(cap(s.title, R.ed))}</span></button></li>`
+    : `<li class="${s.type==='interlude'?'inter':''}"><button type="button" data-go="${i}"><span class="n">${esc(s.num)}</span><span>${esc(s.title)}</span></button></li>`).join('');
+}
+$('#toc-list').addEventListener('click', e => {
+  const btn = e.target.closest('[data-go]'); if (!btn) return;
+  $('#toc').close(); go(+btn.dataset.go, 0, 0); flow.focus({preventScroll:true});
+});
+$('#btn-toc').addEventListener('click', () => { $('#toc').showModal(); const cur = $('#toc-list [aria-current=true]'); if (cur){ cur.scrollIntoView({block:'center'}); cur.focus(); } });
+$('#toc-close').addEventListener('click', () => $('#toc').close());
+$('#toc').addEventListener('click', e => { if (e.target === $('#toc')) $('#toc').close(); });
+
+/* ---------- ajustes ---------- */
+function applyPrefs(){
+  $('#reader').dataset.theme = theme;
+  $$('.themes [data-t]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t===theme)));
+  $$('[data-anim]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.anim===anim)));
+  $('#fs-val').textContent = fs;
+}
+$$('.themes [data-t]').forEach(b => b.addEventListener('click', () => { theme = b.dataset.t; store.set('theme', theme); applyPrefs(); relayout(true); }));
+$$('[data-anim]').forEach(b => b.addEventListener('click', () => { anim = b.dataset.anim; store.set('anim', anim); applyPrefs(); }));
+function setFs(v){ fs = Math.max(14, Math.min(28, v)); store.set('fs', fs); applyPrefs(); relayout(true); }
+$('#fs-dn').addEventListener('click', () => setFs(fs-1));
+$('#fs-up').addEventListener('click', () => setFs(fs+1));
+$('#btn-set').addEventListener('click', () => { const p = $('#settings'), open = p.hidden; p.hidden = !open; $('#btn-set').setAttribute('aria-expanded', String(open)); if (open) p.querySelector('button').focus(); });
+document.addEventListener('click', e => { const p = $('#settings'); if (!p.hidden && !p.contains(e.target) && !$('#btn-set').contains(e.target)){ p.hidden = true; $('#btn-set').setAttribute('aria-expanded','false'); } });
+
+/* ---------- idioma ---------- */
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  const l = b.dataset.lang;
+  if (!$('#reader').hidden) { if (l !== R.ed){ pendingPos = {sec:R.sec, f:R.page/R.pages}; location.hash = l; } }
+  else setLang(l);
+}));
+
+/* ---------- navegação ---------- */
+['#nav-next','#b-next'].forEach(q => $(q).addEventListener('click', next));
+['#nav-prev','#b-prev'].forEach(q => $(q).addEventListener('click', prev));
+document.addEventListener('keydown', e => {
+  if ($('#reader').hidden || $('#toc').open) return;
+  if (e.key==='Escape' && !$('#settings').hidden){ $('#settings').hidden = true; $('#btn-set').setAttribute('aria-expanded','false'); $('#btn-set').focus(); return; }
+  if (e.target.closest('.panel, input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (['ArrowRight','PageDown'].includes(e.key) || (e.key===' ' && !e.shiftKey)){ e.preventDefault(); next(); }
+  else if (['ArrowLeft','PageUp'].includes(e.key) || (e.key===' ' && e.shiftKey)){ e.preventDefault(); prev(); }
+});
+// gestos: deslizar com o dedo (o mouse fica livre para selecionar texto)
+let sx=null, sy=0, st=0;
+stage.addEventListener('pointerdown', e => { if (e.pointerType==='mouse') return; sx=e.clientX; sy=e.clientY; st=Date.now(); });
+stage.addEventListener('pointerup', e => {
+  if (sx===null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  const sel = getSelection(); if (sel && !sel.isCollapsed) return;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.4 && Date.now()-st < 900) (dx < 0 ? next : prev)();
+});
+stage.addEventListener('pointercancel', () => { sx = null; });
+
+/* ---------- links da página inicial ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-go]'); if (a){ pendingSec = +a.dataset.go; }
+});
+reduced.addEventListener?.('change', () => { if (reduced.matches) { anim = 'fade'; applyPrefs(); } });
+
+/* ---------- mensagens para o autor ----------
+   Para onde vão (o primeiro que funcionar):
+   1. CONTACT.endpoint — serviço de formulários (Formspree, Web3Forms, Getform…) que repassa por e-mail.
+      Use no site hospedado fora do claude.ai. Ex.: "https://formspree.io/f/SEU_ID".
+   2. Base de dados do próprio artefato no claude.ai (coleção "mensagens"), lida só pelo dono.
+   3. Nenhum disponível: o site diz isso com clareza e mostra CONTACT.email, se houver. */
+const CONTACT = { endpoint: "", email: "" };
+const form = $('#msg-form'), fStatus = $('#f-status'), fSend = $('#f-send');
+const say = (cls, msg) => { fStatus.className = 'status ' + cls; fStatus.textContent = msg; fStatus.hidden = false; };
+$('#f-msg').addEventListener('input', e => { $('#f-count').textContent = `${e.target.value.length} / 4000`; });
+async function sendViaDb(payload){
+  if (!window.claude || typeof window.claude.use !== 'function') return false;
+  const db = await window.claude.use('db'); if (!db) return false;
+  const user = await window.claude.use('user'); const id = user ? await user.id() : null; if (!id) return false;
+  const ref = db.doc('mensagens/' + id);
+  const cur = await ref.get();
+  const items = (cur.exists && Array.isArray(cur.data().items)) ? cur.data().items.slice(-40) : [];
+  items.push(payload);
+  await ref.set({items, ultima: payload.enviadaEm});
+  return true;
+}
+async function sendViaEndpoint(payload){
+  if (!/^https:\/\//.test(CONTACT.endpoint)) return false;
+  const r = await fetch(CONTACT.endpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify({...payload, _subject: `Antemanhã — mensagem de ${payload.nome}`})});
+  if (!r.ok) throw new Error('http ' + r.status);
+  return true;
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = UI[lang];
+  if ($('#f-hp').value) { say('ok', t.sent); form.reset(); return; } // robô
+  const nome = $('#f-name').value.trim(), email = $('#f-email').value.trim(), mensagem = $('#f-msg').value.trim();
+  if (!nome){ say('err', t.needName); $('#f-name').focus(); return; }
+  if (!mensagem){ say('err', t.needMsg); $('#f-msg').focus(); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say('err', t.badEmail); $('#f-email').focus(); return; }
+  const payload = {nome, email, mensagem, idioma: lang, enviadaEm: new Date().toISOString()};
+  fSend.disabled = true; fSend.textContent = t.sending;
+  let ok = false, tried = false;
+  try {
+    if (CONTACT.endpoint){ tried = true; ok = await sendViaEndpoint(payload); }
+    if (!ok){ const r = await sendViaDb(payload); tried = tried || r; ok = r; }
+  } catch(err){ ok = false; tried = true; }
+  fSend.disabled = false; fSend.textContent = t.send;
+  if (ok){ say('ok', t.sent); form.reset(); $('#f-count').textContent = '0 / 4000'; }
+  else say('err', (tried ? t.failed : t.noRoute) + (CONTACT.email ? t.orEmail(CONTACT.email) : ''));
+});
+
+applyPrefs();
+applyUI();
+route();
+}
+</script>
+</body>
+</html>
