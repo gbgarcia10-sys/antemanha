@@ -802,7 +802,7 @@ reduced.addEventListener?.('change', () => { if (reduced.matches) { anim = 'fade
       Use no site hospedado fora do claude.ai. Ex.: "https://formspree.io/f/SEU_ID".
    2. Base de dados do próprio artefato no claude.ai (coleção "mensagens"), lida só pelo dono.
    3. Nenhum disponível: o site diz isso com clareza e mostra CONTACT.email, se houver. */
-const CONTACT = { endpoint: "", email: "" };
+const CONTACT = { endpoint: "https://formspree.io/f/xrpqwgww", email: "" };
 const form = $('#msg-form'), fStatus = $('#f-status'), fSend = $('#f-send');
 const say = (cls, msg) => { fStatus.className = 'status ' + cls; fStatus.textContent = msg; fStatus.hidden = false; };
 $('#f-msg').addEventListener('input', e => { $('#f-count').textContent = `${e.target.value.length} / 4000`; });
