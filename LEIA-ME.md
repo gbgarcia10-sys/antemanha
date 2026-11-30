@@ -70,6 +70,7 @@ Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. H�
 - **Limite de cópia**: copiar mais de 1.000 caracteres do leitor leva só o começo; toda cópia leva a linha de crédito. Não impede quem tem conhecimento técnico.
 - **Baixar**: arquivos em `baixar/` (PDF e ePub de cada edição). Ao atualizar o livro, gere e troque esses arquivos também.
 - **Aplicativo (PWA)**: `manifest.webmanifest`, ícones em `img/icon-*.png` e `sw.js` (funciona sem internet depois da primeira visita). **Ao mudar o site, aumente `VERSION` em `sw.js`** (ex.: `antemanha-v2`) para que quem instalou receba a versão nova.
+- **Contador de leitura por capítulo**: o leitor envia, uma vez por navegador e por capítulo, só a edição e o número do capítulo para `functions/api/progresso.js` (Cloudflare Pages Function), que soma no armazenamento KV ligado como `CONTADOR`. Nada pessoal é guardado. Painel em https://antemanha.pages.dev/painel/ (não aparece no Google). Sem o KV ligado, o site funciona normalmente e o painel avisa que o contador está inativo.
 - **Estatística de visitas**: Cloudflare Web Analytics, ativada no painel do projeto (Workers & Pages → antemanha → Metrics). Não usa cookies.
 
 ## Rodar localmente

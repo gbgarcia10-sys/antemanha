@@ -400,7 +400,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
   </main>
 
   <footer class="foot">
-    <p>© 2026 Gabriel Bossi. <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
+    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo. Nenhum dado pessoal é guardado.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
   </footer>
 </div>
 
@@ -508,6 +508,7 @@ const UI = {
     needName:"Escreva seu nome.", needMsg:"Escreva uma mensagem.", badEmail:"Confira o e-mail ou deixe o campo em branco.",
     sent:"Mensagem enviada. Obrigado por escrever!", failed:"Não foi possível enviar agora. Tente de novo em alguns minutos.",
     noRoute:"O envio de mensagens ainda não está disponível nesta versão do site.", orEmail:e=>` Se preferir, escreva para ${e}.`,
+    statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo. Nenhum dado pessoal é guardado.",
     dlShort:"Baixar", dlTitle:"Leve o livro com você", dlLede:"Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.",
     appTitle:"Aplicativo", install:"Instalar no aparelho", installHint:"No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.",
     installed:"Já instalado neste aparelho.", search:"Buscar no livro", searchPh:"Palavra ou trecho", searchMin:"Digite pelo menos 3 letras.",
@@ -527,6 +528,7 @@ const UI = {
     needName:"Please write your name.", needMsg:"Please write a message.", badEmail:"Check the email address or leave it blank.",
     sent:"Message sent. Thank you for writing!", failed:"The message could not be sent right now. Please try again in a few minutes.",
     noRoute:"Messaging is not available in this version of the site yet.", orEmail:e=>` If you prefer, write to ${e}.`,
+    statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter. No personal data is stored.",
     dlShort:"Download", dlTitle:"Take the book with you", dlLede:"Download it for your phone, Kindle or any e-reader, or install the site as an app.",
     appTitle:"App", install:"Install on this device", installHint:"On a phone, open the browser menu and choose “Add to Home screen”. On iPhone: Share button → “Add to Home Screen”.",
     installed:"Already installed on this device.", search:"Search the book", searchPh:"Word or phrase", searchMin:"Type at least 3 letters.",
@@ -697,6 +699,17 @@ function renderSection(i){
   flow.style.transform = 'translateX(0)';
   flow.innerHTML = sectionHTML(s);
   R.pages = countPages();
+  track(R.ed, i);
+}
+/* contador anônimo: cada navegador conta uma vez por capítulo (nada pessoal é enviado) */
+function track(ed, sec){
+  try {
+    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
+    const k = 'vistos.' + ed, seen = store.get(k, []);
+    if (seen.includes(sec)) return;
+    seen.push(sec); store.set(k, seen);
+    navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify({ed, s: sec})], {type: 'application/json'}));
+  } catch(e){}
 }
 function lastStart(){ return R.spread ? Math.floor((R.pages-1)/2)*2 : R.pages-1; }
 function setPage(p){
@@ -731,6 +744,7 @@ function decorate(){
   const atStart = R.sec===0 && R.page===0, atEnd = R.sec===b.sections.length-1 && R.page>=lastStart();
   ['#nav-prev','#b-prev'].forEach(q=>$(q).disabled = atStart);
   ['#nav-next','#b-next'].forEach(q=>$(q).disabled = atEnd);
+  if (atEnd) track(R.ed, 'fim');
   store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
   $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
 }
