@@ -128,7 +128,7 @@ button,select{font:inherit;color:inherit}
 .form input,.form textarea{font:16px/1.5 var(--ui);color:#1d2430;background:#fffdf9;border:1px solid #bdb4a6;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
 .form textarea{min-height:170px;resize:vertical;font-family:var(--read)}
 .form input:focus-visible,.form textarea:focus-visible{outline:2px solid #8a4a2a;outline-offset:1px}
-.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .hp,.subf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .form .btn.primary{background:#1d2430;color:#f6efe6;border-color:#1d2430}
 .form .btn.primary:hover{background:#2c3646}
@@ -174,6 +174,19 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 ::highlight(hit){background-color:rgba(242,167,126,.55)}
 .flow p.flash{animation:flash 2.4s ease-out}
 @keyframes flash{0%,40%{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
+.news{background:linear-gradient(180deg,#16202e,#121b28);padding:clamp(40px,6vw,80px) max(5vw,18px);border-top:1px solid #263244}
+.news .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.news h2{font:500 clamp(30px,3.8vw,44px)/1.08 var(--display);margin:0 0 8px;color:#f6efe6}
+.news p{margin:0;color:#c9c3bb;font:15.5px/1.55 var(--ui);max-width:32em}
+.subf{display:grid;gap:10px;font-family:var(--ui)}
+.subf .line{display:flex;gap:10px;flex-wrap:wrap}
+.subf input[type=email]{flex:1 1 240px;font:16px/1.4 var(--ui);color:#1d2430;background:#fffdf9;border:1px solid #6b7686;border-radius:999px;padding:12px 18px;min-height:52px}
+.subf input[type=email]:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
+.subf .btn{flex:0 0 auto}
+.subf .btn[disabled]{opacity:.6;cursor:progress}
+.subf small{color:#9aa3af;font:13px/1.5 var(--ui)}
+.subf .status{margin:0}
+@media (max-width:760px){.news .in{grid-template-columns:1fr}}
 .foot{padding:28px max(5vw,18px) max(28px,env(safe-area-inset-bottom));font:13px/1.5 var(--ui);color:var(--mist2);max-width:1240px;margin:0 auto}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:28px}
@@ -300,6 +313,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <a href="#sumario" data-i18n="contents">Sumário</a>
       <a href="#autor" data-i18n="aboutShort">O autor</a>
       <a href="#baixar" data-i18n="dlShort">Baixar</a>
+      <a href="#novidades" data-i18n="newsShort">Novidades</a>
       <a href="#escreva" data-i18n="writeShort">Escreva</a>
     </nav>
     <div class="seg" role="group" data-i18n-aria="langGroup" aria-label="Idioma">
@@ -369,6 +383,25 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
           <p class="role" data-i18n="role">Arquiteto · autor de Antemanhã</p>
         </div>
         <div class="bio" id="about-bio"></div>
+      </div>
+    </section>
+
+    <section class="news" id="novidades" aria-labelledby="news-title">
+      <div class="in">
+        <div>
+          <h2 id="news-title" data-i18n="newsTitle">Receba as novidades</h2>
+          <p data-i18n="newsLede">Deixe seu e-mail para saber quando sair uma nova versão de Antemanhã, a edição nas lojas ou o próximo livro de Gabriel Bossi.</p>
+        </div>
+        <form class="subf" id="sub-form" novalidate>
+          <label class="sr" for="sub-email" data-i18n="fEmailOnly">Seu e-mail</label>
+          <div class="line">
+            <input type="email" id="sub-email" autocomplete="email" maxlength="200" required data-i18n-ph="emailPh" placeholder="seu@email.com">
+            <button class="btn primary" type="submit" id="sub-send" data-i18n="subscribe">Quero receber</button>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Site <input id="sub-hp" tabindex="-1" autocomplete="off"></label></div>
+          <p class="status" id="sub-status" role="status" hidden></p>
+          <small data-i18n="newsPrivacy">Só para avisos sobre o livro, poucas vezes por ano. Seu e-mail não é compartilhado com ninguém. Para sair da lista, é só responder a qualquer aviso pedindo.</small>
+        </form>
       </div>
     </section>
 
@@ -508,6 +541,10 @@ const UI = {
     needName:"Escreva seu nome.", needMsg:"Escreva uma mensagem.", badEmail:"Confira o e-mail ou deixe o campo em branco.",
     sent:"Mensagem enviada. Obrigado por escrever!", failed:"Não foi possível enviar agora. Tente de novo em alguns minutos.",
     noRoute:"O envio de mensagens ainda não está disponível nesta versão do site.", orEmail:e=>` Se preferir, escreva para ${e}.`,
+    newsShort:"Novidades", newsTitle:"Receba as novidades", newsLede:"Deixe seu e-mail para saber quando sair uma nova versão de Antemanhã, a edição nas lojas ou o próximo livro de Gabriel Bossi.",
+    fEmailOnly:"Seu e-mail", emailPh:"seu@email.com", subscribe:"Quero receber", subscribing:"Inscrevendo…",
+    newsPrivacy:"Só para avisos sobre o livro, poucas vezes por ano. Seu e-mail não é compartilhado com ninguém. Para sair da lista, é só responder a qualquer aviso pedindo.",
+    subOk:"Pronto! Você vai receber as novidades de Antemanhã.", subBad:"Confira o e-mail digitado.",
     statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo. Nenhum dado pessoal é guardado.",
     dlShort:"Baixar", dlTitle:"Leve o livro com você", dlLede:"Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.",
     appTitle:"Aplicativo", install:"Instalar no aparelho", installHint:"No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.",
@@ -528,6 +565,10 @@ const UI = {
     needName:"Please write your name.", needMsg:"Please write a message.", badEmail:"Check the email address or leave it blank.",
     sent:"Message sent. Thank you for writing!", failed:"The message could not be sent right now. Please try again in a few minutes.",
     noRoute:"Messaging is not available in this version of the site yet.", orEmail:e=>` If you prefer, write to ${e}.`,
+    newsShort:"Updates", newsTitle:"Get the updates", newsLede:"Leave your email to hear when a new version of Antemanhã comes out, when it reaches the stores, or when Gabriel Bossi's next book is ready.",
+    fEmailOnly:"Your email", emailPh:"you@email.com", subscribe:"Sign me up", subscribing:"Signing up…",
+    newsPrivacy:"Only for news about the book, a few times a year. Your email is never shared. To leave the list, just reply to any update and ask.",
+    subOk:"Done! You'll get the news about Antemanhã.", subBad:"Please check the email address.",
     statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter. No personal data is stored.",
     dlShort:"Download", dlTitle:"Take the book with you", dlLede:"Download it for your phone, Kindle or any e-reader, or install the site as an app.",
     appTitle:"App", install:"Install on this device", installHint:"On a phone, open the browser menu and choose “Add to Home screen”. On iPhone: Share button → “Add to Home Screen”.",
@@ -575,6 +616,7 @@ function applyUI(){
   const t = UI[lang];
   document.documentElement.lang = lang==='pt' ? 'pt-BR' : 'en';
   $$('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (typeof v==='string') el.textContent = v; });
+  $$('[data-i18n-ph]').forEach(el => { const v = t[el.dataset.i18nPh]; if (typeof v==='string') el.placeholder = v; });
   $$('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (typeof v==='string') el.setAttribute('aria-label', v); });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
   renderHome();
@@ -986,6 +1028,28 @@ form.addEventListener('submit', async e => {
   fSend.disabled = false; fSend.textContent = t.send;
   if (ok){ say('ok', t.sent); form.reset(); $('#f-count').textContent = '0 / 4000'; }
   else say('err', (tried ? t.failed : t.noRoute) + (CONTACT.email ? t.orEmail(CONTACT.email) : ''));
+});
+
+/* ---------- inscrição para novidades (vai para o mesmo Formspree das mensagens) ---------- */
+$('#sub-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = UI[lang], st = $('#sub-status'), btn = $('#sub-send');
+  const show = (cls, msg) => { st.className = 'status ' + cls; st.textContent = msg; st.hidden = false; };
+  if ($('#sub-hp').value) { show('ok', t.subOk); return; }
+  const email = $('#sub-email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show('err', t.subBad); $('#sub-email').focus(); return; }
+  btn.disabled = true; btn.textContent = t.subscribing;
+  let ok = false;
+  try {
+    if (/^https:\/\//.test(CONTACT.endpoint)) {
+      const r = await fetch(CONTACT.endpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({tipo:'inscricao-novidades', email, idioma: lang, inscritoEm: new Date().toISOString(), _subject:`Antemanhã — nova inscrição (${lang.toUpperCase()})`, _replyto: email})});
+      ok = r.ok;
+    }
+  } catch(err){ ok = false; }
+  btn.disabled = false; btn.textContent = t.subscribe;
+  if (ok) { show('ok', t.subOk); $('#sub-form').reset(); try { store.set('inscrito', true); } catch(e){} }
+  else show('err', (CONTACT.endpoint ? t.failed : t.noRoute));
 });
 
 /* ---------- busca (sem diferenciar acentos e maiúsculas) ---------- */
