@@ -1,2 +1,4 @@
 /data/*
   Access-Control-Allow-Origin: *
+/img/*
+  Access-Control-Allow-Origin: *
