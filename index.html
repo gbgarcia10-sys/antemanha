@@ -105,7 +105,7 @@ button,select{font:inherit;color:inherit}
 .parts li a{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid #e1dacf;color:inherit;text-decoration:none;min-height:44px;align-items:center}
 .parts li a:hover{background:#e8e1d6}
 .parts li .n{flex:0 0 2.2em;font:500 13px var(--ui);color:#8a4a2a;font-variant-numeric:tabular-nums}
-.parts li .t{font-size:16px}
+.parts li .t{font-size:16px;flex:1;min-width:0}
 .parts li.inter .t{font-style:italic}
 .topnav{display:flex;gap:4px;margin-left:auto;margin-right:12px}
 .topnav a{color:var(--mist2);text-decoration:none;font:500 14px/1 var(--ui);padding:12px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
@@ -158,7 +158,9 @@ button,select{font:inherit;color:inherit}
 .dlcard a,.dlcard button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #1d2430;color:#1d2430;background:transparent;text-decoration:none;font:500 14.5px/1 var(--ui);cursor:pointer}
 .dlcard a:hover,.dlcard button:hover{background:#1d2430;color:#f6efe6}
 .dlcard small{display:block;margin-top:10px;font:13px/1.45 var(--ui);color:#5c6470}
-.shareb{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:12;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--paper);font:600 14px/1 var(--ui);white-space:nowrap;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.selbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:12;display:flex;gap:8px;max-width:calc(100% - 16px)}
+.selbar[hidden]{display:none}
+.shareb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--paper);font:600 14px/1 var(--ui);white-space:nowrap;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .shareb svg{width:18px;height:18px}
 .toast{position:fixed;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);z-index:60;background:#1d2430;color:#f6efe6;font:14px/1.4 var(--ui);padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);max-width:calc(100vw - 32px)}
 dialog#search{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100vw);background:var(--paper);color:var(--ink)}
@@ -175,6 +177,26 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 #search li .t{font:15.5px/1.5 var(--read)}
 #search mark,.flow mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:2px}
 ::highlight(hit){background-color:rgba(242,167,126,.55)}
+::highlight(mark){background-color:rgba(245,197,66,.42)}
+.shareb.alt{background:var(--paper);color:var(--ink);border:1px solid var(--edge)}
+@media (max-width:420px){.shareb{padding:0 13px;font-size:13px}}
+.parts li .m,#toc li .m{margin-left:auto;padding-left:10px;font:12.5px var(--ui);color:#8a7f72;white-space:nowrap;font-variant-numeric:tabular-nums}
+#toc li .m{color:var(--soft)}
+.toc-band .ttime{margin:-18px 0 28px;color:#6a6258;font:14px/1.5 var(--ui)}
+#toc .tabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid var(--edge);position:sticky;top:68px;background:var(--paper);z-index:1}
+#toc .tabs button{border:0;background:none;color:var(--soft);font:600 14px var(--ui);padding:10px 12px;min-height:44px;border-bottom:2px solid transparent;cursor:pointer}
+#toc .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+#marks-list li{display:flex;align-items:stretch;border-bottom:1px solid var(--edge)}
+#marks-list li button.go{flex:1;width:auto;min-width:0;display:block;text-align:left;border:0;background:none;color:inherit;cursor:pointer;padding:12px 8px 12px 20px;min-height:44px}
+#marks-list li button.go:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#marks-list .w{display:block;font:600 12.5px/1.3 var(--ui);color:var(--soft);margin-bottom:4px}
+#marks-list .q{display:block;font:15px/1.5 var(--read)}
+#marks-list .q i{font-style:inherit;background:rgba(245,197,66,.42);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#marks-list button.del{flex:0 0 48px;width:48px;padding:0;justify-content:center;align-items:center;border:0;background:none;color:var(--soft);cursor:pointer}
+#marks-list button.del:hover{color:var(--ink)}
+#marks-list button.del svg{width:18px;height:18px}
+#marks-empty{padding:20px;font:15px/1.55 var(--ui);color:var(--soft)}
+#btn-mark[aria-pressed=true] svg path{fill:currentColor}
 .flow p.flash{animation:flash 2.4s ease-out}
 @keyframes flash{0%,40%{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
 .news{background:linear-gradient(180deg,#16202e,#121b28);padding:clamp(40px,6vw,80px) max(5vw,18px);border-top:1px solid #263244}
@@ -268,6 +290,7 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 .prog .txt{font:12.5px/1.2 var(--ui);text-align:center;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .panel{position:absolute;right:10px;top:58px;z-index:20;width:min(340px,calc(100vw - 20px));background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);font-family:var(--ui)}
 .panel{max-height:calc(100% - 66px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:440px){#reader .bar{gap:0;padding:6px 4px}#reader .bar .ibtn{min-width:40px;padding:0 8px}#reader .bar .seg button{padding:0 9px;min-width:34px}#reader .bar .grow{visibility:hidden}}
 #reader.compact .bar{min-height:40px;padding:0 6px}
 #reader.compact .ibtn{min-height:40px;min-width:40px}
 #reader.compact .ibtn .lbl{display:none}
@@ -280,13 +303,13 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 #reader.compact .ch-head .num{font-size:2.2em}
 #reader.compact .ch-head h2{font-size:1.4em}
 #reader.compact .part-open h2{font-size:1.6em}
-#reader.compact .shareb{bottom:4px;min-height:38px}
+#reader.compact .selbar{bottom:4px}#reader.compact .shareb{min-height:38px}
 .ttsbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:13;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:calc(100% - 16px)}
 .ttsbar .tb{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--paper);cursor:pointer;display:grid;place-items:center;flex:none}
 .ttsbar #tts-stop{background:transparent;color:var(--ink);border:1px solid var(--edge)}
 .ttsbar svg{width:20px;height:20px}
 .ttsbar select{font:14px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:0 10px;min-height:40px;min-width:0;max-width:11em}
-#reader.tts-on .shareb{bottom:70px}
+#reader.tts-on .selbar{bottom:70px}
 #reader.compact .ttsbar{bottom:4px;padding:4px 6px}
 #reader.compact .ttsbar .tb{width:38px;height:38px}
 #reader.compact .ttsbar select{min-height:34px}
@@ -386,6 +409,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <div class="in">
         <h2 id="toc-title" data-i18n="contents">Sumário</h2>
         <p class="lede" data-i18n="contentsLede">Quatro partes. Escolha onde começar ou continue de onde parou.</p>
+        <p class="ttime" id="toc-time"></p>
         <div class="parts" id="home-parts"><p data-i18n="loading">Carregando…</p></div>
       </div>
     </section>
@@ -467,7 +491,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
   </main>
 
   <footer class="foot">
-    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados. Nenhum dado pessoal é guardado.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
+    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados ou destacados. Nenhum dado pessoal é guardado. Suas marcações ficam só no seu aparelho.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
   </footer>
 </div>
 
@@ -485,6 +509,10 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
     <button class="ibtn" type="button" id="btn-tts" hidden aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
       <span class="sr" data-i18n="listen">Ouvir o livro</span>
+    </button>
+    <button class="ibtn" type="button" id="btn-mark" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+      <span class="sr" data-i18n="bookmark">Marcar esta página</span>
     </button>
     <button class="ibtn" type="button" id="btn-search" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -548,7 +576,10 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <label class="sr" for="tts-voice" data-i18n="voice">Voz</label>
       <select id="tts-voice"></select>
     </div>
-    <button class="shareb" type="button" id="share-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg><span data-i18n="shareQuote">Compartilhar trecho</span></button>
+    <div class="selbar" id="sel-bar" hidden>
+    <button class="shareb alt" type="button" id="hl-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l-5 5v4h4l5-5M14 4l6 6-7 7-6-6z"/></svg><span data-i18n="highlight">Destacar</span></button>
+    <button class="shareb" type="button" id="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg><span data-i18n="shareQuote">Compartilhar trecho</span></button>
+    </div>
     <button class="nav prev" type="button" id="nav-prev" data-i18n-aria="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="nav next" type="button" id="nav-next" data-i18n-aria="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -577,7 +608,12 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
   <dialog id="toc" aria-labelledby="toc-h">
     <div class="tochead"><h2 id="toc-h" data-i18n="contents">Sumário</h2>
       <button class="ibtn" type="button" id="toc-close" data-i18n-aria="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <ol id="toc-list"></ol>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-toc" aria-selected="true" aria-controls="toc-list" data-i18n="contents">Sumário</button>
+      <button type="button" role="tab" id="tab-marks" aria-selected="false" aria-controls="marks-pane" data-i18n="marks">Marcações</button>
+    </div>
+    <ol id="toc-list" role="tabpanel" aria-labelledby="tab-toc"></ol>
+    <div id="marks-pane" role="tabpanel" aria-labelledby="tab-marks" hidden><ol id="marks-list"></ol><p id="marks-empty" hidden data-i18n="marksEmpty"></p></div>
   </dialog>
 </div>
 
@@ -605,13 +641,19 @@ const UI = {
     fEmailOnly:"Seu e-mail", emailPh:"seu@email.com", subscribe:"Quero receber", subscribing:"Inscrevendo…",
     newsPrivacy:"Só para avisos sobre o livro, poucas vezes por ano. Seu e-mail não é compartilhado com ninguém. Para sair da lista, é só responder a qualquer aviso pedindo.",
     subOk:"Pronto! Você vai receber as novidades de Antemanhã.", subBad:"Confira o e-mail digitado.",
-    statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados. Nenhum dado pessoal é guardado.",
+    statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados ou destacados. Nenhum dado pessoal é guardado. Suas marcações ficam só no seu aparelho.",
     dlShort:"Baixar", dlTitle:"Leve o livro com você", dlLede:"Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.",
     appTitle:"Aplicativo", install:"Instalar no aparelho", installHint:"No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.",
     installed:"Já instalado neste aparelho.", search:"Buscar no livro", searchPh:"Palavra ou trecho", searchMin:"Digite pelo menos 3 letras.",
     found:n=>n===0?"Nada encontrado.":n===1?"1 resultado":`${n} resultados`, foundMany:n=>`Mais de ${n} resultados; mostrando os ${n} primeiros.`,
     shareQuote:"Compartilhar trecho", copiedQuote:"Trecho copiado com o crédito. É só colar onde quiser.", copyLimit:"Para cópias maiores, use os arquivos para baixar.",
     credit:(t,a)=>`— ${t}, de ${a}`, partShort:"Parte", contAt:p=>`${p}% lido`,
+    mins:m=>`${m} min`, left:m=>m<1?"menos de 1 min para o fim do capítulo":`faltam ${m} min neste capítulo`, leftShort:m=>m<1?"falta <1 min":`faltam ${m} min`,
+    bookTime:(h,a,z)=>`Leitura completa: cerca de ${h} horas, em capítulos de ${a} a ${z} minutos.`,
+    highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
+    marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
+    bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -633,13 +675,19 @@ const UI = {
     fEmailOnly:"Your email", emailPh:"you@email.com", subscribe:"Sign me up", subscribing:"Signing up…",
     newsPrivacy:"Only for news about the book, a few times a year. Your email is never shared. To leave the list, just reply to any update and ask.",
     subOk:"Done! You'll get the news about Antemanhã.", subBad:"Please check the email address.",
-    statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter, how many times the book is downloaded and which passages are shared. No personal data is stored.",
+    statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter, how many times the book is downloaded and which passages are shared or highlighted. No personal data is stored. Your bookmarks and highlights stay on your device.",
     dlShort:"Download", dlTitle:"Take the book with you", dlLede:"Download it for your phone, Kindle or any e-reader, or install the site as an app.",
     appTitle:"App", install:"Install on this device", installHint:"On a phone, open the browser menu and choose “Add to Home screen”. On iPhone: Share button → “Add to Home Screen”.",
     installed:"Already installed on this device.", search:"Search the book", searchPh:"Word or phrase", searchMin:"Type at least 3 letters.",
     found:n=>n===0?"Nothing found.":n===1?"1 result":`${n} results`, foundMany:n=>`More than ${n} results; showing the first ${n}.`,
     shareQuote:"Share passage", copiedQuote:"Passage copied with the credit. Paste it anywhere.", copyLimit:"For longer copies, use the download files.",
     credit:(t,a)=>`— ${t}, by ${a}`, partShort:"Part", contAt:p=>`${p}% read`,
+    mins:m=>`${m} min`, left:m=>m<1?"less than 1 min left in chapter":`${m} min left in chapter`, leftShort:m=>m<1?"<1 min left":`${m} min left`,
+    bookTime:(h,a,z)=>`Full read: about ${h} hours, in chapters of ${a} to ${z} minutes.`,
+    highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
+    marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
+    bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -776,9 +824,13 @@ function renderHome(){
     else if (g) g.items.push({s,i});
   });
   $('#home-parts').innerHTML = groups.map(gr => `<div><h3>${esc(UI[lang].part)} ${esc(gr.s.num)}<b>${esc(cap(gr.s.title))}</b></h3><ol>${
-    gr.items.map(({s,i}) => `<li class="${s.type==='interlude'?'inter':''}"><a href="#${ed}" data-go="${i}"><span class="n">${esc(s.num)}</span><span class="t">${esc(s.title)}</span></a></li>`).join('')
+    gr.items.map(({s,i}) => `<li class="${s.type==='interlude'?'inter':''}"><a href="#${ed}" data-go="${i}"><span class="n">${esc(s.num)}</span><span class="t">${esc(s.title)}</span><span class="m">${esc(UI[lang].mins(secMin(s)))}</span></a></li>`).join('')
   }</ol></div>`).join('');
+  const words = b.sections.reduce((a,x)=>a+(x.words||0),0);
+  $('#toc-time').textContent = words ? UI[lang].bookTime(Math.round(words / WPM / 60), ...(m => [Math.min(...m), Math.max(...m)])(b.sections.filter(x=>x.type!=='part').map(secMin))) : '';
 }
+const WPM = 230;
+const secMin = s => Math.max(1, Math.round((s.words||0) / WPM));
 function renderContinue(ed, b){
   const pos = store.get('pos.'+ed, null), el = $('#cont');
   if (!pos || !b.sections[pos.sec] || (pos.sec===0 && !pos.f)) { el.hidden = true; return; }
@@ -861,6 +913,7 @@ function renderSection(i){
   flow.innerHTML = sectionHTML(s);
   R.pages = countPages();
   track(R.ed, i);
+  applyMarks();
 }
 /* contador anônimo: cada navegador conta uma vez por capítulo (nada pessoal é enviado) */
 function track(ed, sec){
@@ -916,7 +969,12 @@ function decorate(){
   $('#r-fill').style.width = pct+'%';
   $('#r-bar').setAttribute('aria-valuenow', pct);
   const pageTxt = (R.n===2 && shown>R.page+1) ? t.pages(R.page+1, shown, R.pages) : t.page(R.page+1, R.pages);
-  $('#r-txt').textContent = `${pageTxt} · ${t.read(pct)}`;
+  let leftTxt = '';
+  if (s.type!=='part' && s.words && shown < R.pages){
+    const m = Math.round(s.words * (1 - shown/R.pages) / WPM);
+    leftTxt = ' · ' + (innerWidth < 520 ? t.leftShort(m) : t.left(m));
+  }
+  $('#r-txt').textContent = innerWidth < 520 && leftTxt ? `${pageTxt}${leftTxt}` : `${pageTxt} · ${t.read(pct)}${leftTxt}`;
   $('#r-live').textContent = pageTxt;
   const atStart = R.sec===0 && R.page===0, atEnd = R.sec===b.sections.length-1 && R.page>=lastStart();
   ['#nav-prev','#b-prev'].forEach(q=>$(q).disabled = atStart);
@@ -924,6 +982,7 @@ function decorate(){
   if (atEnd) track(R.ed, 'fim');
   store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
   $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
+  bmState();
 }
 
 /* ---------- virada de página ---------- */
@@ -1044,7 +1103,7 @@ async function openReader(ed, goSec){
   flow.focus({preventScroll:true});
 }
 function closeReader(){
-  finishTurn(); $('#share-btn').hidden = true; if (TTS.on) ttsStop();
+  finishTurn(); $('#sel-bar').hidden = true; if (TTS.on) ttsStop();
   $('#reader').hidden = true; $('#home').hidden = false; R.ed = null;
   $('#settings').hidden = true; $('#btn-set').setAttribute('aria-expanded','false');
   renderHome();
@@ -1062,13 +1121,13 @@ function buildTOC(){
   const b = books[R.ed], t = UI[R.ed];
   $('#toc-list').innerHTML = b.sections.map((s,i) => s.type==='part'
     ? `<li class="pt"><button type="button" data-go="${i}"><span>${esc(t.part)} ${esc(s.num)} · ${esc(cap(s.title, R.ed))}</span></button></li>`
-    : `<li class="${s.type==='interlude'?'inter':''}"><button type="button" data-go="${i}"><span class="n">${esc(s.num)}</span><span>${esc(s.title)}</span></button></li>`).join('');
+    : `<li class="${s.type==='interlude'?'inter':''}"><button type="button" data-go="${i}"><span class="n">${esc(s.num)}</span><span>${esc(s.title)}</span><span class="m">${esc(t.mins(secMin(s)))}</span></button></li>`).join('');
 }
 $('#toc-list').addEventListener('click', e => {
   const btn = e.target.closest('[data-go]'); if (!btn) return;
   $('#toc').close(); if (TTS.on) ttsStop(); go(+btn.dataset.go, 0, 0); flow.focus({preventScroll:true});
 });
-$('#btn-toc').addEventListener('click', () => { $('#toc').showModal(); const cur = $('#toc-list [aria-current=true]'); if (cur){ cur.scrollIntoView({block:'center'}); cur.focus(); } });
+$('#btn-toc').addEventListener('click', () => { showTab('toc'); $('#toc').showModal(); const cur = $('#toc-list [aria-current=true]'); if (cur){ cur.scrollIntoView({block:'center'}); cur.focus(); } });
 $('#toc-close').addEventListener('click', () => $('#toc').close());
 $('#toc').addEventListener('click', e => { if (e.target === $('#toc')) $('#toc').close(); });
 
@@ -1381,7 +1440,7 @@ let picked = '', selT;
 document.addEventListener('selectionchange', () => {
   if ($('#reader').hidden) return;
   clearTimeout(selT);
-  selT = setTimeout(() => { const t = selInFlow(); if (t.length >= 3) picked = t; $('#share-btn').hidden = t.length < 3; }, 220);
+  selT = setTimeout(() => { const t = selInFlow(); if (t.length >= 3) picked = t; $('#sel-bar').hidden = t.length < 3; }, 220);
 });
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(()=>{ t.hidden = true; }, 3800); }
 $('#share-btn').addEventListener('click', async () => {
@@ -1401,6 +1460,95 @@ document.addEventListener('copy', e => {
   trackQuote('copy', q);
   e.preventDefault();
   if (cut) toast(UI[R.ed].copyLimit);
+});
+
+
+/* ---------- marcadores e destaques (ficam só neste aparelho) ---------- */
+const marksOf = ed => store.get('marks.'+ed, []);
+const saveMarks = (ed, a) => store.set('marks.'+ed, a);
+function paraText(p){ let t=''; const w=document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) t+=n.nodeValue; return t; }
+function offsetIn(p, node, off){
+  const w=document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n, acc=0;
+  if (node.nodeType !== 3){ // contêiner: conta o texto dos filhos anteriores
+    const r = document.createRange(); r.selectNodeContents(p); r.setEnd(node, off); return r.toString().length;
+  }
+  while((n=w.nextNode())){ if (n===node) return acc+off; acc+=n.nodeValue.length; }
+  return acc;
+}
+function rangeOf(m){
+  const p1 = flow.querySelector(`p[data-b="${m.b}"]`), p2 = flow.querySelector(`p[data-b="${m.b2}"]`);
+  if (!p1 || !p2) return null;
+  const at = (p, k) => { const w=document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n, acc=0, last=null;
+    while((n=w.nextNode())){ if (k <= acc+n.nodeValue.length) return [n, k-acc]; acc+=n.nodeValue.length; last=n; }
+    return last ? [last, last.nodeValue.length] : [p, 0]; };
+  try { const r=document.createRange(), [a,ao]=at(p1,m.o1), [z,zo]=at(p2,m.o2); r.setStart(a,ao); r.setEnd(z,zo); return r; } catch(e){ return null; }
+}
+function applyMarks(){
+  if (!(window.CSS && CSS.highlights && window.Highlight) || !R.ed) return;
+  const rs = marksOf(R.ed).filter(m => m.t==='hl' && m.sec===R.sec).map(rangeOf).filter(Boolean);
+  if (rs.length) CSS.highlights.set('mark', new Highlight(...rs)); else CSS.highlights.delete('mark');
+}
+function visibleBlock(){
+  const ps = [...flow.querySelectorAll('p[data-b]')], on = r => { const pg = pageOfRect(r); return pg >= R.page && pg < R.page + R.n; };
+  return ps.find(p => { const r = p.getClientRects()[0]; return r && on(r); })      // parágrafo que começa nesta página
+      || ps.find(p => [...p.getClientRects()].some(on)) || null;                     // ou o que atravessa a página inteira
+}
+function pageOfBlock(b){ const p = flow.querySelector(`p[data-b="${b}"]`), r = p && p.getClientRects()[0]; return r ? pageOfRect(r) : 0; }
+function currentBm(){
+  const p = visibleBlock(), vb = p ? +p.dataset.b : -1;
+  return marksOf(R.ed).find(m => m.t==='bm' && m.sec===R.sec && (m.b < 0 ? R.page===0 : m.b===vb));
+}
+function bmState(){ const on = !!(R.ed && currentBm()), t = UI[R.ed||lang];
+  const btn = $('#btn-mark'); btn.setAttribute('aria-pressed', String(on));
+  btn.querySelector('.sr').textContent = on ? t.unbookmark : t.bookmark; btn.title = on ? t.unbookmark : t.bookmark; }
+$('#btn-mark').addEventListener('click', () => {
+  if (!R.ed) return; const ed = R.ed, a = marksOf(ed), cur = currentBm();
+  if (cur){ saveMarks(ed, a.filter(m => m.id !== cur.id)); toast(UI[ed].bmRemoved); }
+  else {
+    const p = visibleBlock(); let txt = '', b = -1;
+    if (p){ b = +p.dataset.b; const full = paraText(p).replace(/\s+/g,' ').trim(); txt = full.length > 140 ? full.slice(0,140).replace(/\s+\S*$/,'')+'…' : full; }
+    a.push({id: Date.now().toString(36), t:'bm', sec:R.sec, b, txt, at:Date.now()}); saveMarks(ed, a); toast(UI[ed].bmAdded);
+  }
+  bmState();
+});
+$('#hl-btn').addEventListener('click', () => {
+  const ed = R.ed, sel = getSelection(); if (!ed || !sel || sel.isCollapsed || !sel.rangeCount) return;
+  const r = sel.getRangeAt(0), pa = (r.startContainer.nodeType===3 ? r.startContainer.parentElement : r.startContainer).closest('p[data-b]'),
+        pz = (r.endContainer.nodeType===3 ? r.endContainer.parentElement : r.endContainer).closest('p[data-b]');
+  if (!pa || !pz || !flow.contains(pa) || !flow.contains(pz)){ toast(UI[ed].hlBad); return; }
+  const m = {id: Date.now().toString(36), t:'hl', sec:R.sec, b:+pa.dataset.b, o1:offsetIn(pa, r.startContainer, r.startOffset), b2:+pz.dataset.b, o2:offsetIn(pz, r.endContainer, r.endOffset), at:Date.now()};
+  m.txt = r.toString().replace(/\s+/g,' ').trim().slice(0, 600);
+  if (m.txt.length < 3) return;
+  const a = marksOf(ed); a.push(m); saveMarks(ed, a);
+  trackQuote('mark', m.txt);
+  sel.removeAllRanges(); $('#sel-bar').hidden = true;
+  applyMarks(); toast(UI[ed].hlAdded);
+});
+function showTab(w){
+  const marks = w==='marks';
+  $('#tab-toc').setAttribute('aria-selected', String(!marks)); $('#tab-marks').setAttribute('aria-selected', String(marks));
+  $('#toc-list').hidden = marks; $('#marks-pane').hidden = !marks;
+  if (marks) buildMarks();
+}
+$('#tab-toc').addEventListener('click', () => showTab('toc'));
+$('#tab-marks').addEventListener('click', () => showTab('marks'));
+function buildMarks(){
+  const ed = R.ed, t = UI[ed], b = books[ed];
+  const a = marksOf(ed).slice().sort((x,y) => x.sec-y.sec || x.b-y.b || (x.o1||0)-(y.o1||0));
+  $('#marks-empty').textContent = t.marksEmpty; $('#marks-empty').hidden = a.length > 0;
+  const where = i => { const s = b.sections[i]; return !s ? '' : s.type==='chapter' ? `${t.chapter} ${s.num} · ${s.title}` : s.type==='part' ? `${t.part} ${s.num}` : s.title; };
+  $('#marks-list').innerHTML = a.map(m => `<li class="${m.t}"><button type="button" class="go" data-id="${esc(m.id)}"><span class="w">${esc(m.t==='hl' ? t.hlLabel : t.bmLabel)} · ${esc(where(m.sec))}</span><span class="q">${m.t==='hl' ? '<i>“'+esc(m.txt)+'”</i>' : esc(m.txt || '')}</span></button><button type="button" class="del" data-del="${esc(m.id)}" aria-label="${esc(t.del)}" title="${esc(t.del)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></li>`).join('');
+}
+$('#marks-list').addEventListener('click', e => {
+  const ed = R.ed, del = e.target.closest('[data-del]');
+  if (del){ saveMarks(ed, marksOf(ed).filter(m => m.id !== del.dataset.del)); buildMarks(); applyMarks(); bmState(); return; }
+  const btn = e.target.closest('[data-id]'); if (!btn) return;
+  const m = marksOf(ed).find(x => x.id === btn.dataset.id); if (!m) return;
+  $('#toc').close(); if (TTS.on) ttsStop();
+  go(m.sec, 0, 0);
+  if (m.t==='hl'){ const r = rangeOf(m), rect = r && r.getClientRects()[0]; if (rect) setPage(pageOfRect(rect)); }
+  else if (m.b >= 0) setPage(pageOfBlock(m.b));
+  flow.focus({preventScroll:true});
 });
 
 /* ---------- aplicativo (PWA) ---------- */

@@ -84,6 +84,7 @@ def parse(md_files):
             while s["blocks"] and s["blocks"][0]["k"] == "sb":
                 s["blocks"].pop(0)
             s["chars"] = sum(len(b.get("x", "")) for b in s["blocks"])
+            s["words"] = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", b.get("x", ""))) for b in s["blocks"])
     return sections
 
 
