@@ -1495,6 +1495,11 @@ function visibleBlock(){
   return ps.find(p => { const r = p.getClientRects()[0]; return r && on(r); })      // parágrafo que começa nesta página
       || ps.find(p => [...p.getClientRects()].some(on)) || null;                     // ou o que atravessa a página inteira
 }
+/* com duas páginas na tela, a marca nova vai para a da direita (como a fita de um livro) */
+function rightBlock(){
+  if (R.n < 2 || R.page + 1 >= R.pages) return null;
+  return [...flow.querySelectorAll('p[data-b]')].find(p => { const r = p.getClientRects()[0]; return r && pageOfRect(r) === R.page + 1; }) || null;
+}
 function pageOfBlock(b){ const p = flow.querySelector(`p[data-b="${b}"]`), r = p && p.getClientRects()[0]; return r ? pageOfRect(r) : 0; }
 /* página onde cada marca está: o parágrafo marcado começa nela (ou a página de abertura) */
 function bmPage(m){ return m.b < 0 ? 0 : pageOfBlock(m.b); }
@@ -1514,7 +1519,7 @@ $('#btn-mark').addEventListener('click', () => {
   if (!R.ed) return; const ed = R.ed, a = marksOf(ed), cur = currentBm();
   if (cur){ const ids = new Set(visibleBms().map(m => m.id)); saveMarks(ed, a.filter(m => !ids.has(m.id))); toast(UI[ed].bmRemoved); }
   else {
-    const p = visibleBlock(); let txt = '', b = -1;
+    const p = rightBlock() || visibleBlock(); let txt = '', b = -1;
     if (p){ b = +p.dataset.b; const full = paraText(p).replace(/\s+/g,' ').trim(); txt = full.length > 140 ? full.slice(0,140).replace(/\s+\S*$/,'')+'…' : full; }
     a.push({id: Date.now().toString(36), t:'bm', sec:R.sec, b, txt, at:Date.now()}); saveMarks(ed, a); toast(UI[ed].bmAdded);
   }
