@@ -222,7 +222,7 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 .head,.folio{position:absolute;left:0;right:0;text-align:center;font:italic 12.5px/1 var(--read);color:var(--soft);pointer-events:none;user-select:none}
 .folio{font-style:normal;font-family:var(--ui);font-variant-numeric:tabular-nums}
 .vp{position:absolute;overflow:hidden}
-.flow{font-family:var(--read);color:var(--ink);font-size:var(--fs);line-height:1.62;column-fill:auto;
+.flow{font-family:var(--rfont,var(--read));color:var(--ink);font-size:var(--fs);line-height:1.62;column-fill:auto;
   hyphens:auto;-webkit-hyphens:auto;text-align:justify;text-rendering:optimizeLegibility;font-variant-numeric:oldstyle-nums;orphans:2;widows:2;will-change:transform}
 .flow p{margin:0;text-indent:1.4em}
 .flow p.ni{text-indent:0}
@@ -264,6 +264,25 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 .prog .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
 .prog .txt{font:12.5px/1.2 var(--ui);text-align:center;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .panel{position:absolute;right:10px;top:58px;z-index:20;width:min(340px,calc(100vw - 20px));background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);font-family:var(--ui)}
+.panel{max-height:calc(100% - 66px);overflow:auto;overscroll-behavior:contain}
+#reader.compact .bar{min-height:40px;padding:0 6px}
+#reader.compact .ibtn{min-height:40px;min-width:40px}
+#reader.compact .ibtn .lbl{display:none}
+#reader.compact .seg button{min-height:32px}
+#reader.compact .foot-bar{padding:0 6px 2px}
+#reader.compact .prog{gap:2px}
+#reader.compact .nav{display:none}
+#reader.compact .panel{top:44px}
+#reader.compact .ch-head{padding-top:.3em;margin-bottom:1.1em}
+#reader.compact .ch-head .num{font-size:2.2em}
+#reader.compact .ch-head h2{font-size:1.4em}
+#reader.compact .part-open h2{font-size:1.6em}
+#reader.compact .shareb{bottom:4px;min-height:38px}
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fonts button{min-height:44px;border:2px solid var(--edge);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font-size:16px;line-height:1.1;padding:6px 8px;text-align:left}
+.fonts button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.fonts small{display:block;font:12px/1.2 var(--ui);color:var(--soft);margin-top:2px}
+.fnote{font:12.5px/1.4 var(--ui);color:var(--soft);margin:6px 0 0}
 .panel h3{font:600 13px/1.2 var(--ui);margin:14px 0 8px;color:var(--soft)}
 .panel h3:first-child{margin-top:0}
 .fsrow{display:flex;align-items:center;gap:8px}
@@ -470,6 +489,9 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <output id="fs-val" aria-live="polite">18</output>
       <button type="button" id="fs-up" data-i18n-aria="bigger" aria-label="Aumentar texto"><span aria-hidden="true" style="font-size:1.25em">A+</span></button>
     </div>
+    <h3 data-i18n="fontFace">Fonte</h3>
+    <div class="fonts" role="group" data-i18n-aria="fontFace" aria-label="Fonte" id="fonts"></div>
+    <p class="fnote" id="font-note" hidden data-i18n="fontTerminal">No tema Terminal, o texto usa sempre a fonte de terminal.</p>
     <h3 data-i18n="theme">Tema</h3>
     <div class="themes" role="group" data-i18n-aria="theme" aria-label="Tema">
       <button type="button" data-t="light" aria-pressed="false"><b aria-hidden="true">Aa</b><span data-i18n="tLight">Claro</span></button>
@@ -541,6 +563,7 @@ const UI = {
     needName:"Escreva seu nome.", needMsg:"Escreva uma mensagem.", badEmail:"Confira o e-mail ou deixe o campo em branco.",
     sent:"Mensagem enviada. Obrigado por escrever!", failed:"Não foi possível enviar agora. Tente de novo em alguns minutos.",
     noRoute:"O envio de mensagens ainda não está disponível nesta versão do site.", orEmail:e=>` Se preferir, escreva para ${e}.`,
+    fontFace:"Fonte", fontDefault:"padrão", fontEasy:"leitura fácil", fontTerminal:"No tema Terminal, o texto usa sempre a fonte de terminal.",
     newsShort:"Novidades", newsTitle:"Receba as novidades", newsLede:"Deixe seu e-mail para saber quando sair uma nova versão de Antemanhã, a edição nas lojas ou o próximo livro de Gabriel Bossi.",
     fEmailOnly:"Seu e-mail", emailPh:"seu@email.com", subscribe:"Quero receber", subscribing:"Inscrevendo…",
     newsPrivacy:"Só para avisos sobre o livro, poucas vezes por ano. Seu e-mail não é compartilhado com ninguém. Para sair da lista, é só responder a qualquer aviso pedindo.",
@@ -565,6 +588,7 @@ const UI = {
     needName:"Please write your name.", needMsg:"Please write a message.", badEmail:"Check the email address or leave it blank.",
     sent:"Message sent. Thank you for writing!", failed:"The message could not be sent right now. Please try again in a few minutes.",
     noRoute:"Messaging is not available in this version of the site yet.", orEmail:e=>` If you prefer, write to ${e}.`,
+    fontFace:"Font", fontDefault:"default", fontEasy:"easy reading", fontTerminal:"In the Terminal theme, the text always uses the terminal font.",
     newsShort:"Updates", newsTitle:"Get the updates", newsLede:"Leave your email to hear when a new version of Antemanhã comes out, when it reaches the stores, or when Gabriel Bossi's next book is ready.",
     fEmailOnly:"Your email", emailPh:"you@email.com", subscribe:"Sign me up", subscribing:"Signing up…",
     newsPrivacy:"Only for news about the book, a few times a year. Your email is never shared. To leave the list, just reply to any update and ask.",
@@ -608,6 +632,44 @@ let lang = store.get('lang', (navigator.language||'pt').toLowerCase().startsWith
 }
 let theme = store.get('theme', 'sepia');
 let fs = store.get('fs', 18);
+/* fontes do leitor: as do sistema primeiro; a do Google só carrega quando escolhida (e cobre aparelhos sem a fonte) */
+const FONTS = [
+  {id:'literata',  name:'Literata',            css:'Literata, Georgia, serif', note:'fontDefault'},
+  {id:'times',     name:'Times New Roman',     css:'"Times New Roman", Times, Tinos, serif', g:'Tinos:ital,wght@0,400;0,700;1,400'},
+  {id:'garamond',  name:'Garamond',            css:'"EB Garamond", Garamond, "Adobe Garamond Pro", serif', g:'EB+Garamond:ital,wght@0,400;0,600;1,400'},
+  {id:'georgia',   name:'Georgia',             css:'Georgia, Gelasio, serif', g:'Gelasio:ital,wght@0,400;0,600;1,400'},
+  {id:'baskerville', name:'Baskerville',       css:'"Libre Baskerville", Baskerville, "Baskerville Old Face", serif', g:'Libre+Baskerville:ital,wght@0,400;0,700;1,400'},
+  {id:'palatino',  name:'Palatino',            css:'"Palatino Linotype", Palatino, "Book Antiqua", "Domine", serif', g:'Domine:wght@400;600'},
+  {id:'arial',     name:'Arial',               css:'Arial, Helvetica, Arimo, sans-serif', g:'Arimo:ital,wght@0,400;0,700;1,400'},
+  {id:'atkinson',  name:'Atkinson Hyperlegible', css:'"Atkinson Hyperlegible", Verdana, sans-serif', g:'Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400', note:'fontEasy'}
+];
+let font = store.get('font', 'literata'); if (!FONTS.some(f => f.id === font)) font = 'literata';
+const loadedFonts = new Set();
+function ensureFont(f){
+  if (!f.g || loadedFonts.has(f.id)) return Promise.resolve();
+  loadedFonts.add(f.id);
+  const l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = `https://fonts.googleapis.com/css2?family=${f.g}&display=swap`;
+  document.head.appendChild(l);
+  const fam = f.css.split(',').map(x => x.trim()).find(x => x.includes('Tinos') || x.includes('EB Garamond') || x.includes('Gelasio') || x.includes('Libre Baskerville') || x.includes('Domine') || x.includes('Arimo') || x.includes('Atkinson')) || '';
+  return new Promise(res => { l.onload = () => { Promise.race([document.fonts.load(`18px ${fam}`), new Promise(r => setTimeout(r, 2500))]).then(res, res); }; l.onerror = res; setTimeout(res, 4000); });
+}
+function applyFont(){
+  const f = FONTS.find(x => x.id === font) || FONTS[0];
+  $('#reader').style.setProperty('--rfont', f.css);
+  $$('#fonts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === font)));
+  $('#font-note').hidden = theme !== 'terminal';
+}
+function buildFonts(){
+  $('#fonts').innerHTML = FONTS.map(f => `<button type="button" data-font="${f.id}" aria-pressed="${f.id===font}" style="font-family:${f.css.replace(/"/g,'&quot;')}">${esc(f.name)}${f.note ? `<small>${esc(UI[lang][f.note])}</small>` : ''}</button>`).join('');
+  applyFont();
+}
+$('#fonts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-font]'); if (!b) return;
+  font = b.dataset.font; store.set('font', font); applyFont();
+  await ensureFont(FONTS.find(x => x.id === font));
+  relayout(true);
+});
 let anim = store.get('anim', (reduced.matches || !can3d) ? 'fade' : 'flip');
 const motionOk = () => document.body.classList.toggle('motion-ok', anim === 'flip');
 const books = {}, loadingBooks = {};
@@ -629,6 +691,7 @@ function applyUI(){
   $$('[data-i18n-ph]').forEach(el => { const v = t[el.dataset.i18nPh]; if (typeof v==='string') el.placeholder = v; });
   $$('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (typeof v==='string') el.setAttribute('aria-label', v); });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
+  buildFonts();
   renderHome();
 }
 function setLang(l, fromReader){
@@ -692,17 +755,19 @@ const cap = (s, l=lang) => { const w = s.toLowerCase().split(' ');
 /* ---------- leitor: medidas ---------- */
 const stage = $('#stage'), book = $('#book'), vp = $('#vp'), flow = $('#flow');
 function measure(){
+  const compact = innerHeight < 560;               // celular deitado e telas baixas
+  $('#reader').classList.toggle('compact', compact);
   const W = stage.clientWidth, H = stage.clientHeight;
-  const spread = W >= 980 && W/H > 1.2;
+  const spread = (W >= 980 && W/H > 1.2) || (W >= 640 && W/H > 1.45);
   const n = spread ? 2 : 1;
-  const outerX = W < 700 ? 8 : 64, outerY = W < 700 ? 6 : 18;
+  const outerX = compact ? 10 : (W < 700 ? 8 : 64), outerY = compact ? 4 : (W < 700 ? 6 : 18);
   const sw = Math.floor(Math.min((W - 2*outerX)/n, spread ? 600 : 680));
   const sh = Math.floor(Math.min(H - 2*outerY, sw*1.62));
-  const m = Math.round(Math.max(18, Math.min(52, sw*0.085)));
-  const mt = Math.round(Math.max(34, sh*0.07)), mb = Math.round(Math.max(38, sh*0.075));
+  const m = Math.round(Math.max(compact ? 16 : 18, Math.min(52, sw*(compact ? 0.06 : 0.085))));
+  const mt = compact ? 20 : Math.round(Math.max(34, sh*0.07)), mb = compact ? 24 : Math.round(Math.max(38, sh*0.075));
   const pw = sw - 2*m;
-  const lh = fs*1.62;
-  const ph = Math.floor((sh - mt - mb)/lh)*lh; // altura em linhas inteiras
+  const lh = (theme === 'terminal' ? fs*0.9 : fs)*1.62;
+  const ph = Math.max(lh*3, Math.floor((sh - mt - mb)/lh)*lh); // altura em linhas inteiras
   return {W,H,spread,n,sw,sh,m,mt,mb,pw,ph,gap:2*m};
 }
 function applyDims(d){
@@ -906,6 +971,7 @@ function relayout(keep=true){
   setPage(Math.round(f * R.pages));
 }
 document.fonts?.addEventListener?.('loadingdone', () => relayout(true));
+addEventListener('orientationchange', () => setTimeout(() => relayout(true), 250));
 let rT; new ResizeObserver(()=>{ clearTimeout(rT); rT = setTimeout(()=>relayout(true), 120); }).observe(stage);
 
 /* ---------- abrir / fechar ---------- */
@@ -918,6 +984,7 @@ async function openReader(ed, goSec){
   if (lang !== ed){ lang = ed; store.set('lang', ed); applyUI(); }
   $('#loading').hidden = false; book.style.visibility = 'hidden';
   let b; try { b = await loadBook(ed); } catch(e){ $('#loading').textContent = UI[lang].err; return; }
+  await ensureFont(FONTS.find(x => x.id === font) || FONTS[0]);
   try { await Promise.all([document.fonts.load(`${fs}px Literata`), document.fonts.load(`italic ${fs}px Literata`), document.fonts.load(`${fs}px "IBM Plex Mono"`), document.fonts.load('40px "Cormorant Garamond"')]); await document.fonts.ready; } catch(e){}
   R.ed = ed;
   buildTOC();
@@ -966,7 +1033,7 @@ function applyPrefs(){
   $('#fs-val').textContent = fs;
   motionOk();
 }
-$$('.themes [data-t]').forEach(b => b.addEventListener('click', () => { theme = b.dataset.t; store.set('theme', theme); applyPrefs(); relayout(true); }));
+$$('.themes [data-t]').forEach(b => b.addEventListener('click', () => { theme = b.dataset.t; store.set('theme', theme); applyPrefs(); applyFont(); relayout(true); }));
 $$('[data-anim]').forEach(b => b.addEventListener('click', () => { anim = b.dataset.anim; store.set('anim', anim); applyPrefs(); }));
 function setFs(v){ fs = Math.max(14, Math.min(28, v)); store.set('fs', fs); applyPrefs(); relayout(true); }
 $('#fs-dn').addEventListener('click', () => setFs(fs-1));

@@ -65,6 +65,8 @@ Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. H�
 
 - **Prévia de link** (WhatsApp, redes sociais): meta tags no início do `index.html`, imagem `img/og.jpg` (1200×630).
 - **Continuar de onde parou**: aparece na página inicial quando a pessoa já leu algo (guardado no navegador dela).
+- **Fontes do leitor**: Literata (padrão), Times New Roman, Garamond, Georgia, Baskerville, Palatino, Arial e Atkinson Hyperlegible (leitura fácil). Usa a fonte do aparelho quando existe; senão carrega do Google só a escolhida (Tinos, EB Garamond, Gelasio, Libre Baskerville, Domine, Arimo, Atkinson). Lista em `FONTS` no `index.html`.
+- **Celular deitado**: em telas com menos de 560 px de altura o leitor fica compacto e mostra duas páginas lado a lado.
 - **Busca no livro**: ícone de lupa no leitor; ignora acentos e maiúsculas.
 - **Compartilhar trecho**: ao selecionar texto no leitor aparece o botão; o trecho (até 600 caracteres) vai com o crédito e o link.
 - **Limite de cópia**: copiar mais de 1.000 caracteres do leitor leva só o começo; toda cópia leva a linha de crédito. Não impede quem tem conhecimento técnico.
