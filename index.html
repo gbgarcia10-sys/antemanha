@@ -505,6 +505,13 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <output id="fs-val" aria-live="polite">18</output>
       <button type="button" id="fs-up" data-i18n-aria="bigger" aria-label="Aumentar texto"><span aria-hidden="true" style="font-size:1.25em">A+</span></button>
     </div>
+    <h3 data-i18n="pagesOnScreen">Páginas na tela</h3>
+    <div class="seg" role="group" data-i18n-aria="pagesOnScreen" aria-label="Páginas na tela" id="layout-seg">
+      <button type="button" data-layout="auto" aria-pressed="true"><span data-i18n="layoutAuto">Automático</span></button>
+      <button type="button" data-layout="one" aria-pressed="false"><span data-i18n="layoutOne">Uma</span></button>
+      <button type="button" data-layout="two" aria-pressed="false"><span data-i18n="layoutTwo">Duas</span></button>
+    </div>
+    <p class="fnote" id="layout-note" hidden data-i18n="layoutNarrow">A tela está estreita demais para duas páginas; mostrando uma.</p>
     <h3 data-i18n="fontFace">Fonte</h3>
     <div class="fonts" role="group" data-i18n-aria="fontFace" aria-label="Fonte" id="fonts"></div>
     <p class="fnote" id="font-note" hidden data-i18n="fontTerminal">No tema Terminal, o texto usa sempre a fonte de terminal.</p>
@@ -587,6 +594,7 @@ const UI = {
     needName:"Escreva seu nome.", needMsg:"Escreva uma mensagem.", badEmail:"Confira o e-mail ou deixe o campo em branco.",
     sent:"Mensagem enviada. Obrigado por escrever!", failed:"Não foi possível enviar agora. Tente de novo em alguns minutos.",
     noRoute:"O envio de mensagens ainda não está disponível nesta versão do site.", orEmail:e=>` Se preferir, escreva para ${e}.`,
+    pagesOnScreen:"Páginas na tela", layoutAuto:"Automático", layoutOne:"Uma", layoutTwo:"Duas", layoutNarrow:"A tela está estreita demais para duas páginas; mostrando uma.",
     listen:"Ouvir o livro", pause:"Pausar", resume:"Continuar", stopListen:"Parar a leitura", speed:"Velocidade", voice:"Voz", voiceDefault:"Voz padrão do aparelho",
     noVoice:"Este aparelho não tem voz em português instalada; a leitura usa a voz padrão.", ttsEnd:"Fim do livro.",
     fontFace:"Fonte", fontDefault:"padrão", fontEasy:"leitura fácil", fontTerminal:"No tema Terminal, o texto usa sempre a fonte de terminal.",
@@ -614,6 +622,7 @@ const UI = {
     needName:"Please write your name.", needMsg:"Please write a message.", badEmail:"Check the email address or leave it blank.",
     sent:"Message sent. Thank you for writing!", failed:"The message could not be sent right now. Please try again in a few minutes.",
     noRoute:"Messaging is not available in this version of the site yet.", orEmail:e=>` If you prefer, write to ${e}.`,
+    pagesOnScreen:"Pages on screen", layoutAuto:"Automatic", layoutOne:"One", layoutTwo:"Two", layoutNarrow:"The screen is too narrow for two pages; showing one.",
     listen:"Listen to the book", pause:"Pause", resume:"Resume", stopListen:"Stop reading", speed:"Speed", voice:"Voice", voiceDefault:"Device default voice",
     noVoice:"This device has no English voice installed; the default voice will be used.", ttsEnd:"End of the book.",
     fontFace:"Font", fontDefault:"default", fontEasy:"easy reading", fontTerminal:"In the Terminal theme, the text always uses the terminal font.",
@@ -671,6 +680,7 @@ const FONTS = [
   {id:'arial',     name:'Arial',               css:'Arial, Helvetica, Arimo, sans-serif', g:'Arimo:ital,wght@0,400;0,700;1,400'},
   {id:'atkinson',  name:'Atkinson Hyperlegible', css:'"Atkinson Hyperlegible", Verdana, sans-serif', g:'Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400', note:'fontEasy'}
 ];
+let layout = store.get('layout', 'auto'); if (!['auto','one','two'].includes(layout)) layout = 'auto';
 let font = store.get('font', 'literata'); if (!FONTS.some(f => f.id === font)) font = 'literata';
 const loadedFonts = new Set();
 function ensureFont(f){
@@ -786,7 +796,10 @@ function measure(){
   const compact = innerHeight < 560;               // celular deitado e telas baixas
   $('#reader').classList.toggle('compact', compact);
   const W = stage.clientWidth, H = stage.clientHeight;
-  const spread = (W >= 980 && W/H > 1.2) || (W >= 640 && W/H > 1.45);
+  const autoSpread = (W >= 980 && W/H > 1.2) || (W >= 640 && W/H > 1.45);
+  const canTwo = W >= 560;
+  const spread = layout === 'one' ? false : layout === 'two' ? canTwo : autoSpread;
+  $('#layout-note').hidden = !(layout === 'two' && !canTwo);
   const n = spread ? 2 : 1;
   const outerX = compact ? 10 : (W < 700 ? 8 : 64), outerY = compact ? 4 : (W < 700 ? 6 : 18);
   const sw = Math.floor(Math.min((W - 2*outerX)/n, spread ? 600 : 680));
@@ -1060,8 +1073,10 @@ $('#toc').addEventListener('click', e => { if (e.target === $('#toc')) $('#toc')
 function applyPrefs(){
   $('#reader').dataset.theme = theme;
   $$('.themes [data-t]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t===theme)));
-  $$('[data-anim]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.anim===anim)));
+  $$('[data-layout]').forEach(b => b.addEventListener('click', () => { layout = b.dataset.layout; store.set('layout', layout); applyPrefs(); relayout(true); if (TTS.on) ttsShow(); }));
+$$('[data-anim]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.anim===anim)));
   $('#fs-val').textContent = fs;
+  $$('[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === layout)));
   motionOk();
 }
 $$('.themes [data-t]').forEach(b => b.addEventListener('click', () => { theme = b.dataset.t; store.set('theme', theme); applyPrefs(); applyFont(); relayout(true); }));

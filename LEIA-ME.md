@@ -66,7 +66,8 @@ Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. H�
 - **Prévia de link** (WhatsApp, redes sociais): meta tags no início do `index.html`, imagem `img/og.jpg` (1200×630).
 - **Continuar de onde parou**: aparece na página inicial quando a pessoa já leu algo (guardado no navegador dela).
 - **Fontes do leitor**: Literata (padrão), Times New Roman, Garamond, Georgia, Baskerville, Palatino, Arial e Atkinson Hyperlegible (leitura fácil). Usa a fonte do aparelho quando existe; senão carrega do Google só a escolhida (Tinos, EB Garamond, Gelasio, Libre Baskerville, Domine, Arimo, Atkinson). Lista em `FONTS` no `index.html`.
-- **Celular deitado**: em telas com menos de 560 px de altura o leitor fica compacto e mostra duas páginas lado a lado.
+- **Celular deitado**: em telas com menos de 560 px de altura o leitor fica compacto e, no modo Automático, mostra duas páginas lado a lado.
+- **Páginas na tela** (ajustes Aa): Automático, Uma ou Duas. "Duas" só vale em telas com pelo menos 560 px de largura; abaixo disso o leitor mostra uma e avisa.
 - **Ouvir o livro**: botão de fone no leitor. Usa a voz do próprio aparelho (Web Speech API, sem custo e sem servidor), começa na frase que está na tela, destaca a frase lida, vira as páginas e passa de capítulo sozinho. Pausa, parar, velocidade (0,8× a 1,75×) e escolha de voz ficam na barra que aparece embaixo; a escolha é lembrada. Virar a página à mão interrompe a leitura. A qualidade e as vozes disponíveis dependem do aparelho; no celular, a leitura costuma parar se a tela bloquear.
 - **Busca no livro**: ícone de lupa no leitor; ignora acentos e maiúsculas.
 - **Compartilhar trecho**: ao selecionar texto no leitor aparece o botão; o trecho (até 600 caracteres) vai com o crédito e o link.
