@@ -120,6 +120,7 @@ button,select{font:inherit;color:inherit}
 .author .sig{margin-top:22px;font:italic 500 clamp(26px,3vw,34px)/1 var(--display);color:var(--dawn2)}
 .author .role{margin-top:8px;font:14px/1.4 var(--ui);color:var(--mist2)}
 .author .bio p{margin:0 0 1em;font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:#e3ddd5;max-width:38em}
+.author .bio p.ai-note{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font:italic 15px/1.6 var(--ui);color:#cfc6bb}
 .write{background:#f1ece4;color:#1d2430;padding:clamp(44px,6vw,90px) max(5vw,18px)}
 .write .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
 .write h2{font:500 clamp(32px,4vw,48px)/1.05 var(--display);margin:0 0 12px}
@@ -450,7 +451,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
           <p class="sig" id="about-name">Gabriel Bossi</p>
           <p class="role" data-i18n="role">Arquiteto · autor de Antemanhã</p>
         </div>
-        <div class="bio" id="about-bio"></div>
+        <div class="bio"><div id="about-bio"></div><p class="ai-note" data-i18n="aiNote">Este livro foi escrito com a ajuda de inteligência artificial. A história, os personagens e as ideias são do autor; a IA ajudou na escrita, na revisão e na tradução.</p></div>
       </div>
     </section>
 
@@ -501,7 +502,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
   </main>
 
   <footer class="foot">
-    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados ou destacados. Nenhum dado pessoal é guardado. Suas marcações ficam só no seu aparelho.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
+    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados ou destacados. Nenhum dado pessoal é guardado. Suas marcações ficam só no seu aparelho.</span> <span data-i18n="aiShort">Livro criado com ajuda de inteligência artificial.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
   </footer>
 </div>
 
@@ -651,6 +652,8 @@ const UI = {
     fEmailOnly:"Seu e-mail", emailPh:"seu@email.com", subscribe:"Quero receber", subscribing:"Inscrevendo…",
     newsPrivacy:"Só para avisos sobre o livro, poucas vezes por ano. Seu e-mail não é compartilhado com ninguém. Para sair da lista, é só responder a qualquer aviso pedindo.",
     subOk:"Pronto! Você vai receber as novidades de Antemanhã.", subBad:"Confira o e-mail digitado.",
+    aiNote:"Este livro foi escrito com a ajuda de inteligência artificial. A história, os personagens e as ideias são do autor; a IA ajudou na escrita, na revisão e na tradução.",
+    aiShort:"Livro criado com ajuda de inteligência artificial.",
     statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados ou destacados. Nenhum dado pessoal é guardado. Suas marcações ficam só no seu aparelho.",
     dlShort:"Baixar", dlTitle:"Leve o livro com você", dlLede:"Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.",
     appTitle:"Aplicativo", install:"Instalar no aparelho", installHint:"No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.",
@@ -685,6 +688,8 @@ const UI = {
     fEmailOnly:"Your email", emailPh:"you@email.com", subscribe:"Sign me up", subscribing:"Signing up…",
     newsPrivacy:"Only for news about the book, a few times a year. Your email is never shared. To leave the list, just reply to any update and ask.",
     subOk:"Done! You'll get the news about Antemanhã.", subBad:"Please check the email address.",
+    aiNote:"This book was written with the help of artificial intelligence. The story, the characters and the ideas are the author's; AI helped with the writing, editing and translation.",
+    aiShort:"Book created with the help of artificial intelligence.",
     statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter, how many times the book is downloaded and which passages are shared or highlighted. No personal data is stored. Your bookmarks and highlights stay on your device.",
     dlShort:"Download", dlTitle:"Take the book with you", dlLede:"Download it for your phone, Kindle or any e-reader, or install the site as an app.",
     appTitle:"App", install:"Install on this device", installHint:"On a phone, open the browser menu and choose “Add to Home screen”. On iPhone: Share button → “Add to Home Screen”.",
