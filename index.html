@@ -433,7 +433,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
   </main>
 
   <footer class="foot">
-    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo e quantas vezes o livro é baixado. Nenhum dado pessoal é guardado.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
+    <p>© 2026 Gabriel Bossi. <span data-i18n="statsNote">Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados. Nenhum dado pessoal é guardado.</span> <span data-i18n="fiction">Esta é uma obra de ficção. Nomes, personagens, instituições, leis e acontecimentos são produto da imaginação do autor ou usados de forma fictícia.</span></p>
   </footer>
 </div>
 
@@ -545,7 +545,7 @@ const UI = {
     fEmailOnly:"Seu e-mail", emailPh:"seu@email.com", subscribe:"Quero receber", subscribing:"Inscrevendo…",
     newsPrivacy:"Só para avisos sobre o livro, poucas vezes por ano. Seu e-mail não é compartilhado com ninguém. Para sair da lista, é só responder a qualquer aviso pedindo.",
     subOk:"Pronto! Você vai receber as novidades de Antemanhã.", subBad:"Confira o e-mail digitado.",
-    statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo e quantas vezes o livro é baixado. Nenhum dado pessoal é guardado.",
+    statsNote:"Para saber quais capítulos são mais lidos, o site conta de forma anônima quantos leitores abrem cada capítulo, quantas vezes o livro é baixado e quais trechos são compartilhados. Nenhum dado pessoal é guardado.",
     dlShort:"Baixar", dlTitle:"Leve o livro com você", dlLede:"Baixe para ler no celular, no Kindle ou em qualquer leitor digital, ou instale o site como aplicativo.",
     appTitle:"Aplicativo", install:"Instalar no aparelho", installHint:"No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.",
     installed:"Já instalado neste aparelho.", search:"Buscar no livro", searchPh:"Palavra ou trecho", searchMin:"Digite pelo menos 3 letras.",
@@ -569,7 +569,7 @@ const UI = {
     fEmailOnly:"Your email", emailPh:"you@email.com", subscribe:"Sign me up", subscribing:"Signing up…",
     newsPrivacy:"Only for news about the book, a few times a year. Your email is never shared. To leave the list, just reply to any update and ask.",
     subOk:"Done! You'll get the news about Antemanhã.", subBad:"Please check the email address.",
-    statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter and how many times the book is downloaded. No personal data is stored.",
+    statsNote:"To learn which chapters are read most, the site anonymously counts how many readers open each chapter, how many times the book is downloaded and which passages are shared. No personal data is stored.",
     dlShort:"Download", dlTitle:"Take the book with you", dlLede:"Download it for your phone, Kindle or any e-reader, or install the site as an app.",
     appTitle:"App", install:"Install on this device", installHint:"On a phone, open the browser menu and choose “Add to Home screen”. On iPhone: Share button → “Add to Home Screen”.",
     installed:"Already installed on this device.", search:"Search the book", searchPh:"Word or phrase", searchMin:"Type at least 3 letters.",
@@ -595,6 +595,16 @@ let lang = store.get('lang', (navigator.language||'pt').toLowerCase().startsWith
 { // endereço com idioma fixo: /en (ou ?lang=en / ?lang=pt)
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'en' || q === 'pt') { lang = q; store.set('lang', q); history.replaceState(null, '', location.pathname + location.hash); }
+  if (new URLSearchParams(location.search).get('via') === 'trecho') {
+    const ed = /^#(pt|en)$/.test(location.hash) ? location.hash.slice(1) : lang;
+    try {
+      if (!store.get('chegou-trecho', false) && location.protocol === 'https:' && !location.hostname.endsWith('github.io') && navigator.sendBeacon) {
+        store.set('chegou-trecho', true);
+        navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify({ed, s:'chegada-trecho'})], {type:'application/json'}));
+      }
+    } catch(e){}
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
 }
 let theme = store.get('theme', 'sepia');
 let fs = store.get('fs', 18);
@@ -750,7 +760,23 @@ function track(ed, sec){
     const k = 'vistos.' + ed, seen = store.get(k, []);
     if (seen.includes(sec)) return;
     seen.push(sec); store.set(k, seen);
-    navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify({ed, s: sec})], {type: 'application/json'}));
+    beacon({ed, s: sec});
+  } catch(e){}
+}
+function beacon(obj){
+  try {
+    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
+    navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify(obj)], {type: 'application/json'}));
+  } catch(e){}
+}
+function quoteHash(t){ let h = 5381; const x = t.replace(/\s+/g,' ').trim().slice(0,300); for (let i=0;i<x.length;i++) h = ((h<<5)+h+x.charCodeAt(i))|0; return (h>>>0).toString(36); }
+function trackQuote(tipo, text){
+  try {
+    const t = text.replace(/\s+/g,' ').trim().slice(0,300); if (t.length < 3) return;
+    const k = 'trechos', seen = store.get(k, []), id = `${R.ed}:${tipo}:${quoteHash(t)}`;
+    if (seen.includes(id)) return;
+    seen.push(id); store.set(k, seen.slice(-300));
+    beacon({ed: R.ed, s: R.sec, tipo, txt: t});
   } catch(e){}
 }
 function lastStart(){ return R.spread ? Math.floor((R.pages-1)/2)*2 : R.pages-1; }
@@ -1114,7 +1140,7 @@ function showHit(blockIdx, nq){
 /* ---------- compartilhar trecho e limite de cópia ---------- */
 const COPY_MAX = 1000, SHARE_MAX = 600;
 const siteURL = () => location.origin + location.pathname;
-const creditFor = ed => { const b = books[ed] || metas[ed]; return `${UI[ed].credit(b ? `${b.title} — ${b.subtitle}` : 'Antemanhã', b ? b.author : 'Gabriel Bossi')}\n${siteURL()}#${ed}`; };
+const creditFor = ed => { const b = books[ed] || metas[ed]; return `${UI[ed].credit(b ? `${b.title} — ${b.subtitle}` : 'Antemanhã', b ? b.author : 'Gabriel Bossi')}\n${siteURL()}?via=trecho#${ed}`; };
 function selInFlow(){
   const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
   const r = sel.getRangeAt(0); if (!flow.contains(r.commonAncestorContainer)) return '';
@@ -1131,6 +1157,7 @@ $('#share-btn').addEventListener('click', async () => {
   const ed = R.ed; let q = picked; if (!q) return;
   if (q.length > SHARE_MAX) q = q.slice(0, SHARE_MAX).replace(/\s+\S*$/,'') + '…';
   const text = `“${q}”\n${creditFor(ed)}`;
+  trackQuote('share', q);
   try { if (navigator.share){ await navigator.share({text}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); toast(UI[ed].copiedQuote); } catch(e){ toast(text.slice(0,140)); }
 });
@@ -1140,6 +1167,7 @@ document.addEventListener('copy', e => {
   let q = t, cut = false;
   if (q.length > COPY_MAX){ q = q.slice(0, COPY_MAX).replace(/\s+\S*$/,'') + '…'; cut = true; }
   e.clipboardData.setData('text/plain', `${q}\n\n${creditFor(R.ed)}`);
+  trackQuote('copy', q);
   e.preventDefault();
   if (cut) toast(UI[R.ed].copyLimit);
 });
