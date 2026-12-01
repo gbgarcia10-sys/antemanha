@@ -1,0 +1,204 @@
+\documentclass[11pt,twoside,openany]{memoir}
+
+% ---------- página: 14 x 21 cm ----------
+\setstocksize{210mm}{140mm}
+\settrimmedsize{210mm}{140mm}{*}
+\settypeblocksize{163mm}{100mm}{*}
+\setlrmargins{*}{*}{0.85}
+\setulmargins{20mm}{*}{*}
+\setheadfoot{\onelineskip}{2\onelineskip}
+\setheaderspaces{*}{6mm}{*}
+\checkandfixthelayout
+
+% ---------- fontes e idioma ----------
+\usepackage{fontspec}
+
+\setmainfont{Crimson Text}[
+  Path=/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/,
+  UprightFont=CrimsonText-Regular.ttf,
+  ItalicFont=CrimsonText-Italic.ttf,
+  BoldFont=CrimsonText-SemiBold.ttf,
+  BoldItalicFont=CrimsonText-SemiBoldItalic.ttf,
+  Ligatures=TeX, Numbers=OldStyle]
+\newfontfamily\liningfont{Crimson Text}[
+  Path=/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/,
+  UprightFont=CrimsonText-Regular.ttf, ItalicFont=CrimsonText-Italic.ttf,
+  BoldFont=CrimsonText-SemiBold.ttf, Ligatures=TeX, Numbers=Lining]
+
+
+
+
+\usepackage{polyglossia}
+\setdefaultlanguage[variant=american]{english}
+\AtBeginDocument{\lefthyphenmin=2 \righthyphenmin=3 \frenchspacing}
+\hyphenation{}
+\usepackage[protrusion=true]{microtype}
+\usepackage{xcolor}
+\newcommand{\lsp}[2]{{\addfontfeature{LetterSpace=\the\numexpr#1/10\relax}#2}}
+\usepackage{tikz}
+\usepackage[hidelinks,pdftitle={Antemanhã — The Darkest Hour},pdfauthor={Gabriel Bossi},pdfsubject={English edition — Version 1 — November 30, 2026}]{hyperref}
+
+\linespread{1.12}
+\frenchspacing
+\nouppercaseheads
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\tolerance=1500 \emergencystretch=1.5em
+
+% pandoc
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ---------- cabeçalhos ----------
+\makepagestyle{livro}
+\makeevenhead{livro}{\small\liningfont\thepage}{\footnotesize\lsp{150}{ANTEMANHÃ}}{}
+\makeoddhead{livro}{}{\footnotesize\itshape\rightmark}{\small\liningfont\thepage}
+\makeevenfoot{livro}{}{}{}
+\makeoddfoot{livro}{}{}{}
+\makepsmarks{livro}{\createmark{chapter}{right}{nonumber}{}{}}
+\pagestyle{livro}
+\copypagestyle{abertura}{empty}
+\makeevenfoot{abertura}{}{\small\liningfont\thepage}{}
+\makeoddfoot{abertura}{}{\small\liningfont\thepage}{}
+\aliaspagestyle{chapter}{abertura}
+
+% ---------- capítulos ----------
+\makechapterstyle{antemanha}{%
+  \setlength{\beforechapskip}{18mm}
+  \setlength{\midchapskip}{6mm}
+  \setlength{\afterchapskip}{14mm}
+  \renewcommand*{\chapnamefont}{}
+  \renewcommand*{\printchaptername}{}
+  \renewcommand*{\chapternamenum}{}
+  \renewcommand*{\chapnumfont}{\liningfont\fontsize{30}{30}\selectfont\color{black!70}}
+  \renewcommand*{\printchapternum}{\centering\chapnumfont\thechapter}
+  \renewcommand*{\afterchapternum}{\par\nobreak\vskip\midchapskip}
+  \renewcommand*{\printchapternonum}{\vphantom{\chapnumfont 1}\afterchapternum}
+  \renewcommand*{\chaptitlefont}{\centering\large\itshape}
+  \renewcommand*{\printchaptertitle}[1]{\chaptitlefont ##1\par\nobreak
+     \vskip 4mm{\centering\color{black!45}\rule{12mm}{0.4pt}\par}}
+}
+\chapterstyle{antemanha}
+
+\newcommand{\livrochapter}[2]{\renewcommand{\thechapter}{#1}\chapter{#2}}
+\newcommand{\livrointerlude}[1]{%
+  \chapter*{#1}\markright{#1}%
+  \addcontentsline{toc}{chapter}{\textit{#1}}}
+
+% ---------- partes ----------
+\newcommand{\livropart}[2]{%
+  \cleardoublepage
+  \thispagestyle{empty}
+  \phantomsection
+  \addcontentsline{toc}{part}{Part #1 \enspace·\enspace #2}
+  \vspace*{0.30\textheight}
+  \begin{center}
+    {\liningfont\small\lsp{300}{PART #1}\par}
+    \vspace{5mm}
+    {\color{black!45}\rule{20mm}{0.4pt}\par}
+    \vspace{6mm}
+    {\Large\lsp{120}{#2}\par}
+  \end{center}
+  \clearpage
+  \thispagestyle{empty}\mbox{}\clearpage}
+
+% ---------- quebras ----------
+\newcommand{\scenebreak}{\par\bigskip
+  {\centering\color{black!55}\liningfont *\hspace{1.2em}*\hspace{1.2em}*\par}\bigskip}
+\newcommand{\secaonum}[1]{\par\bigskip{\centering\liningfont\lsp{100}{#1.}\par}\medskip}
+
+% ---------- sumário ----------
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\printtoctitle}[1]{\centering\large\lsp{200}{\MakeUppercase{#1}}}
+\renewcommand*{\cftpartfont}{\small\liningfont\addfontfeature{LetterSpace=8}}
+\renewcommand*{\cftpartpagefont}{\small\liningfont}
+\setlength{\cftbeforepartskip}{4mm}
+\renewcommand*{\cftchapterfont}{\normalfont}
+\renewcommand*{\cftchapterpagefont}{\normalfont\liningfont}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapterskip}{0.6mm}
+\renewcommand{\cftchapterpresnum}{\liningfont}
+\setlength{\cftchapternumwidth}{2em}
+\setcounter{tocdepth}{0}
+\renewcommand{\cftpartpresnum}{}
+
+\begin{document}
+\frenchspacing
+
+% ---------- capa ----------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[height=\paperheight]{capa_en.jpg}};
+\end{tikzpicture}
+\clearpage
+% ---------- contracapa ----------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[black!88!blue] (current page.north west) rectangle (current page.south east);
+\end{tikzpicture}%
+\vspace*{\fill}
+{\color{white!88!orange}\small\setlength{\parskip}{0.6\baselineskip}\setlength{\parindent}{0pt}
+\begin{center}\itshape\large “What's an hour of your time worth?”\end{center}
+\vspace{2mm}
+At eight in the morning, a slice of toast costs eight reais. At four in the afternoon, it costs nine. It's the same toast.
+
+Isabella Duarte arrives in São Paulo at twenty-three with a cookie tin holding her mother's savings and ninety days to pay off a debt that could cost her family their home. She has no special talent, no connections, no plan. What she has is urgency, and in this city urgency is the easiest thing in the world to exploit.
+
+No one explains to her why the price went up. But the city wastes no time offering her answers. A group convinces her that she doesn't have to be extraordinary, only free. And there is a man whose fortune no one can trace, who repairs antique watches in the hours before dawn and keeps a secret worth more than any currency.
+
+While she decides whom to believe, the money in everyone's pocket keeps shrinking, without making a sound.
+
+Some promises are worth something. Others aren't. And nobody tells you which is which until the day you need one.
+
+\vspace{4mm}
+\begin{center}{\color{white!60!orange}\rule{16mm}{0.4pt}}\\[4mm]
+\textbf{A novel about money and freedom:\\ the price of things and the worth of people.}\end{center}
+\par}
+\vspace*{\fill}
+\clearpage
+
+% ---------- falso rosto ----------
+\thispagestyle{empty}
+\vspace*{0.30\textheight}
+\begin{center}{\liningfont\lsp{200}{ANTEMANHÃ}}\end{center}
+\clearpage
+\thispagestyle{empty}\mbox{}\clearpage
+
+% ---------- folha de rosto ----------
+\thispagestyle{empty}
+\vspace*{0.12\textheight}
+\begin{center}
+  {\liningfont\small\lsp{250}{GABRIEL BOSSI}\par}
+  \vspace{0.14\textheight}
+  {\liningfont\fontsize{24}{24}\selectfont\lsp{150}{ANTEMANHÃ}\par}
+  \vspace{5mm}
+  {\color{black!45}\rule{16mm}{0.4pt}\par}
+  \vspace{5mm}
+  {\large\itshape The Darkest Hour\par}
+  \vspace{4mm}
+  {\small a novel\par}
+\end{center}
+\clearpage
+
+% ---------- verso ----------
+\thispagestyle{empty}
+\vspace*{\fill}
+{\footnotesize\noindent
+Copyright © 2026 Gabriel Bossi\\[2mm]
+English edition · Version 1 — November 30, 2026\\[2mm]
+This is a work of fiction. Names, characters, institutions, laws and events
+are products of the author's imagination or are used fictitiously. Any resemblance
+to actual persons or events is purely coincidental.\par}
+\clearpage
+
+% ---------- sumário ----------
+\thispagestyle{empty}
+\tableofcontents*
+\thispagestyle{empty}
+\cleardoublepage
+
+\input{corpo_en.tex}
+
+\end{document}
