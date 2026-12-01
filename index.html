@@ -943,6 +943,17 @@ function track(ed, sec){
     beacon({ed, s: sec});
   } catch(e){}
 }
+/* quanto de cada capítulo foi lido: marcos de 25, 50, 75 e 100% das páginas, uma vez por navegador */
+function trackDepth(ed, sec, frac){
+  try {
+    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
+    const k = 'prof.' + ed, done = store.get(k, {}), prev = done[sec] || 0;
+    const novos = [0, 25, 50, 75, 100].filter(m => (m === 0 ? !(sec in done) : m > prev && frac * 100 >= m - 0.5));
+    if (!novos.length) return;
+    done[sec] = novos[novos.length - 1]; store.set(k, done);
+    beacon({ed, s: sec, p: novos});
+  } catch(e){}
+}
 function beacon(obj){
   try {
     if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
@@ -998,6 +1009,7 @@ function decorate(){
   ['#nav-prev','#b-prev'].forEach(q=>$(q).disabled = atStart);
   ['#nav-next','#b-next'].forEach(q=>$(q).disabled = atEnd);
   if (atEnd) track(R.ed, 'fim');
+  if (s.type !== 'part') trackDepth(R.ed, R.sec, shown / R.pages);
   store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
   $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
   bmState();

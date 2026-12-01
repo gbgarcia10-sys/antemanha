@@ -34,6 +34,18 @@ h2{font:600 13px/1.3 system-ui;letter-spacing:.06em;text-transform:uppercase;col
 .row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Literata",Georgia,serif;font-size:15px}
 .row .t i{color:var(--soft);font-style:normal;font-family:system-ui;font-size:13px;margin-right:6px}
 .bar{height:12px;background:#1d2838;border-radius:6px;overflow:hidden}
+.tbl{display:grid;gap:0}
+.th i{font-style:normal}.th .sm{display:none}
+.th,.tr{display:grid;grid-template-columns:minmax(0,2.2fr) 70px minmax(0,1.6fr) minmax(0,1.2fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9a9086;border-bottom-color:rgba(255,255,255,.18)}
+.tr .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .t i{display:inline-block;width:28px;color:#9a9086;font-style:normal}
+.tr .pn,.th span:nth-child(2){text-align:right}
+.tr .pg{display:flex;align-items:center;gap:8px}.tr .pg .bar{flex:1}.tr .pf small,.tr .pg small{color:#9a9086}
+.tr.end{border-bottom:0;color:#f2a77e}
+.tp{margin:22px 0 4px;font:600 15px var(--ui,inherit);color:#e8e0d6}
+@media (max-width:560px){.th .lg{display:none}.th .sm{display:inline}.th,.tr{grid-template-columns:minmax(0,1fr) 44px 92px 74px;font-size:13px;gap:6px}.tr .pg .bar{display:none}}
+.depth{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-4px 0 12px 34px;font-size:13px;color:#9a9086}
+.depth b{color:#e8e0d6;font-weight:600}.depth .fimcap b{color:#f2a77e}
 .bar>div{height:100%;background:linear-gradient(90deg,#f2a77e,#ffd2b4);border-radius:6px}
 .row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row .n small{color:var(--soft)}
@@ -83,8 +95,11 @@ function render(){
   const base = Math.max(1, starters || maxAny);
   const lastCh = m.sections.reduce((a,s,i) => n(i) > 0 && s.type !== 'part' ? i : a, -1);
   const pct = v => Math.round(v / base * 100);
+  const dp = (i, m) => T[`${ed}:${i}:p${m}`] || 0;   // leitores que passaram de m% das páginas do capítulo i
+  const c1 = firstCh, c1fim = Math.min(dp(c1, 100), dp(c1, 0));
   let html = `<div class="kpis">
     <div class="kpi"><b>${starters}</b><span>começaram (abriram o capítulo 1)</span></div>
+    <div class="kpi"><b>${c1fim}</b><span>leram o capítulo 1 até o fim${dp(c1,0) ? ` · ${Math.round(c1fim / dp(c1,0) * 100)}% dos medidos` : ''}</span></div>
     <div class="kpi"><b>${finished}</b><span>chegaram ao fim do livro${starters ? ` · ${pct(finished)}%` : ''}</span></div>
     <div class="kpi"><b>${lastCh >= 0 ? esc(m.sections[lastCh].num || '—') : '—'}</b><span>capítulo mais avançado com leitores</span></div>
     <div class="kpi"><b>${T[`${ed}:dl-epub`] || 0}</b><span>downloads do ePub</span></div>
@@ -100,13 +115,22 @@ function render(){
   const ORIG = [['tiktok','TikTok'],['reels','Instagram Reels'],['instagram','Instagram (bio e posts)'],['youtube','YouTube'],['wattpad','Wattpad'],['whatsapp','WhatsApp'],['x','X / Twitter'],['trecho','Trecho compartilhado']];
   const ov = ORIG.map(([k,l]) => [l, T[`${ed}:chegada-${k}`] || 0]); const omax = Math.max(1, ...ov.map(x => x[1]));
   html += `<h2>De onde vieram os leitores</h2><p class="note">Conta quem entrou pelos endereços com origem, como antemanha.pages.dev/tiktok. Uma vez por navegador.</p>` + ov.map(([l,v]) => `<div class="row"><span class="t">${esc(l)}</span><div class="bar" aria-hidden="true"><div style="width:${v / omax * 100}%"></div></div><span class="n">${v}</span></div>`).join('');
-  html += `<h2 class="sep">Leitores por capítulo</h2>`;
+  html += `<h2 class="sep">Leitura por capítulo</h2>
+  <p class="note"><b>Pessoas</b>: quantos leitores chegaram a abrir o capítulo. <b>Páginas lidas</b>: em média, quanto do capítulo essas pessoas leram. <b>Até o fim</b>: quantos leram o capítulo até a última página. As duas últimas colunas só existem desde 01/12/2026, por isso aparecem com “—” enquanto não houver leitores medidos.</p>
+  <div class="tbl"><div class="th"><span>Capítulo</span><span>Pessoas</span><span><i class="lg">Páginas lidas</i><i class="sm">Lidas</i></span><span><i class="lg">Até o fim</i><i class="sm">Fim</i></span></div>`;
   m.sections.forEach((s, i) => {
-    if (s.type === 'part'){ html += `<h2>${ed==='pt'?'Parte':'Part'} ${esc(s.num)} · ${esc(s.title.charAt(0) + s.title.slice(1).toLowerCase())}</h2>`; return; }
-    const v = n(i);
-    html += `<div class="row"><span class="t"><i>${esc(s.num || '·')}</i>${esc(s.title)}</span><div class="bar" aria-hidden="true"><div style="width:${Math.min(100, v / base * 100)}%"></div></div><span class="n">${v} <small>${pct(v)}%</small></span></div>`;
+    if (s.type === 'part'){ html += `<div class="tp">${ed==='pt'?'Parte':'Part'} ${esc(s.num)} · ${esc(s.title.charAt(0) + s.title.slice(1).toLowerCase())}</div>`; return; }
+    const v = n(i), med = dp(i, 0);
+    let media = '—', fim = '—';
+    if (med) {
+      const c = [med, dp(i,25), dp(i,50), dp(i,75), dp(i,100)].map((x, k, a) => Math.min(x, k ? a[k-1] : x));
+      const avg = (12.5*(c[0]-c[1]) + 37.5*(c[1]-c[2]) + 62.5*(c[2]-c[3]) + 87.5*(c[3]-c[4]) + 100*c[4]) / c[0];
+      media = `<div class="bar" aria-hidden="true"><div style="width:${avg}%"></div></div><b>${Math.round(avg)}%</b>`;
+      fim = `${c[4]} <small>de ${c[0]} (${Math.round(c[4] / c[0] * 100)}%)</small>`;
+    }
+    html += `<div class="tr"><span class="t"><i>${esc(s.num || '·')}</i>${esc(s.title)}</span><span class="pn"><b>${v}</b></span><span class="pg">${media}</span><span class="pf">${fim}</span></div>`;
   });
-  html += `<div class="row end"><span class="t"><i>✓</i>${ed==='pt'?'Terminaram o livro':'Finished the book'}</span><div class="bar" aria-hidden="true"><div style="width:${Math.min(100, finished / base * 100)}%"></div></div><span class="n">${finished} <small>${pct(finished)}%</small></span></div>`;
+  html += `<div class="tr end"><span class="t"><i>✓</i>${ed==='pt'?'Terminaram o livro':'Finished the book'}</span><span class="pn"><b>${finished}</b></span><span class="pg"></span><span class="pf"></span></div></div>`;
   out.innerHTML = html;
 }
 document.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => {

@@ -1,5 +1,6 @@
 /* Contador anônimo de leitura — Cloudflare Pages Function.
    POST /api/progresso  {"ed":"pt","s":12}                    → +1 leitor no capítulo (seção 12)
+   POST /api/progresso  {"ed":"pt","s":12,"p":[25,50]}       → +1 leitor que passou de 25% e de 50% das páginas do capítulo
    POST /api/progresso  {"ed":"pt","s":"fim"}                 → +1 terminou o livro
    POST /api/progresso  {"ed":"pt","s":"chegada-trecho"}      → +1 visita vinda de um trecho compartilhado (também chegada-tiktok, -reels, -instagram, -youtube, -wattpad, -whatsapp, -x)
    POST /api/progresso  {"ed":"pt","s":12,"tipo":"share"|"copy"|"mark","txt":"..."} → +1 no trecho compartilhado/copiado/destacado
@@ -12,6 +13,7 @@ const MAX_SECAO = 80;
 const ORIGENS = ['trecho', 'tiktok', 'reels', 'instagram', 'youtube', 'wattpad', 'whatsapp', 'x'];
 const ESPECIAIS = new Set(['fim', ...ORIGENS.map(o => 'chegada-' + o)]);
 const TIPOS = new Set(['share', 'copy', 'mark']);
+const MARCOS = new Set([0, 25, 50, 75, 100]);   // 0 = abriu o capítulo (desde que a medição começou)
 
 function hash(txt) {
   let h = 5381;
@@ -47,6 +49,13 @@ export async function onRequestPost({ request, env }) {
     reg = reg && typeof reg === 'object' ? reg : { t, share: 0, copy: 0, mark: 0 };
     reg[b.tipo] = (reg[b.tipo] || 0) + 1;
     await env.CONTADOR.put(chave, JSON.stringify(reg));
+    return new Response(null, { status: 204 });
+  }
+
+  if (b.p !== undefined) {                          // profundidade de leitura no capítulo
+    const ps = Array.isArray(b.p) ? [...new Set(b.p)] : [];
+    if (!secaoOk || !ps.length || ps.length > 5 || !ps.every(v => MARCOS.has(v))) return new Response(null, { status: 400 });
+    for (const v of ps) await somar(env, `${b.ed}:${b.s}:p${v}`);
     return new Response(null, { status: 204 });
   }
 
