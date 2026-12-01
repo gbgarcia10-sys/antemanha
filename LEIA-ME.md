@@ -74,6 +74,7 @@ Campos enviados: nome, e-mail (opcional), mensagem, idioma da página e data. H�
 - **Busca no livro**: ícone de lupa no leitor; ignora acentos e maiúsculas.
 - **Compartilhar trecho**: ao selecionar texto no leitor aparece o botão; o trecho (até 600 caracteres) vai com o crédito e o link.
 - **Limite de cópia**: copiar mais de 1.000 caracteres do leitor leva só o começo; toda cópia leva a linha de crédito. Não impede quem tem conhecimento técnico.
+- **Google Play Livros**: as duas edições estão em análise (PT GGKEY:ZZ4J1KQAH4R, EN GGKEY:D519Q0PWUEN). No `index.html`, cada cartão de idioma em "Leve o livro com você" tem um selo `<span class="soon">` e um aviso "em análise". Quando o livro aparecer na loja, troque o `<span class="soon">` por `<a href="LINK-DA-LOJA">` (sem a classe) e apague o aviso.
 - **Baixar**: arquivos em `baixar/` (PDF e ePub de cada edição). Ao atualizar o livro, gere e troque esses arquivos também.
 - **Aplicativo (PWA)**: `manifest.webmanifest`, ícones em `img/icon-*.png` e `sw.js` (funciona sem internet depois da primeira visita). **Ao mudar o site, aumente `VERSION` em `sw.js`** (ex.: `antemanha-v2`) para que quem instalou receba a versão nova.
 - **Inscrição para novidades** (seção "Receba as novidades"): o e-mail vai para o mesmo Formspree das mensagens, com assunto "Antemanhã — nova inscrição (PT/EN)" e o campo `tipo: inscricao-novidades`. A lista fica no painel do Formspree. Atenção ao limite do plano gratuito do Formspree, que vale para mensagens e inscrições somadas.

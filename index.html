@@ -157,6 +157,7 @@ button,select{font:inherit;color:inherit}
 .dlcard .row{display:flex;flex-wrap:wrap;gap:8px}
 .dlcard a,.dlcard button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #1d2430;color:#1d2430;background:transparent;text-decoration:none;font:500 14.5px/1 var(--ui);cursor:pointer}
 .dlcard a:hover,.dlcard button:hover{background:#1d2430;color:#f6efe6}
+.dlcard .soon{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed #8a8276;color:#5c6470;font:500 14.5px/1 var(--ui)}
 .dlcard small{display:block;margin-top:10px;font:13px/1.45 var(--ui);color:#5c6470}
 .selbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:12;display:flex;gap:8px;max-width:calc(100% - 16px)}
 .selbar[hidden]{display:none}
@@ -426,10 +427,14 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
         <div class="dlgrid">
           <div class="dlcard" lang="pt"><h3>Português</h3><div class="row">
             <a href="baixar/antemanha-pt.epub" download>ePub <span aria-hidden="true">·</span> 3,4 MB</a>
-            <a href="baixar/antemanha-pt.pdf" download>PDF <span aria-hidden="true">·</span> 4,2 MB</a></div></div>
+            <a href="baixar/antemanha-pt.pdf" download>PDF <span aria-hidden="true">·</span> 4,2 MB</a>
+            <span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M4 3.5v17l9-8.5z" fill="#2ba24c"/><path d="M4 3.5l9 8.5 3.2-3L5.6 2.9C5 2.6 4.4 2.9 4 3.5z" fill="#4285f4"/><path d="M4 20.5l9-8.5 3.2 3-10.6 6.1c-.6.3-1.2.1-1.6-.6z" fill="#ea4335"/><path d="M16.2 9L13 12l3.2 3 3.3-1.9c1-.6 1-1.6 0-2.2z" fill="#fbbc04"/></svg>Google Play Livros</span></div>
+            <small>No Google Play Livros: em análise pelo Google, disponível em breve, grátis.</small></div>
           <div class="dlcard" lang="en"><h3>English</h3><div class="row">
             <a href="baixar/antemanha-en.epub" download>ePub <span aria-hidden="true">·</span> 1.8 MB</a>
-            <a href="baixar/antemanha-en.pdf" download>PDF <span aria-hidden="true">·</span> 2.6 MB</a></div></div>
+            <a href="baixar/antemanha-en.pdf" download>PDF <span aria-hidden="true">·</span> 2.6 MB</a>
+            <span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M4 3.5v17l9-8.5z" fill="#2ba24c"/><path d="M4 3.5l9 8.5 3.2-3L5.6 2.9C5 2.6 4.4 2.9 4 3.5z" fill="#4285f4"/><path d="M4 20.5l9-8.5 3.2 3-10.6 6.1c-.6.3-1.2.1-1.6-.6z" fill="#ea4335"/><path d="M16.2 9L13 12l3.2 3 3.3-1.9c1-.6 1-1.6 0-2.2z" fill="#fbbc04"/></svg>Google Play Books</span></div>
+            <small>On Google Play Books: under review by Google, coming soon, free.</small></div>
           <div class="dlcard"><h3 data-i18n="appTitle">Aplicativo</h3><div class="row">
             <button type="button" id="install" hidden data-i18n="install">Instalar no aparelho</button></div>
             <small id="install-hint" data-i18n="installHint">No celular, abra o menu do navegador e escolha “Adicionar à tela inicial”. No iPhone: botão Compartilhar → “Adicionar à Tela de Início”.</small></div>
