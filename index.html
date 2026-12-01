@@ -240,6 +240,8 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 #reader .seg{--seg-on:var(--r-bg)}
 .stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
 .book{position:relative;perspective:2400px;transform-style:preserve-3d}
+.sheet.bmk::after{content:'';position:absolute;top:0;right:clamp(14px,4%,30px);width:16px;height:30px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);z-index:2}
+#reader.compact .sheet.bmk::after{height:22px;width:13px}
 .sheet{position:absolute;top:0;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 30px -12px rgba(0,0,0,.35)}
 .spread .sheet.l{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.22),0 10px 30px -12px rgba(0,0,0,.35)}
 .spread .sheet.r{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.22),0 10px 30px -12px rgba(0,0,0,.35)}
@@ -1494,16 +1496,23 @@ function visibleBlock(){
       || ps.find(p => [...p.getClientRects()].some(on)) || null;                     // ou o que atravessa a página inteira
 }
 function pageOfBlock(b){ const p = flow.querySelector(`p[data-b="${b}"]`), r = p && p.getClientRects()[0]; return r ? pageOfRect(r) : 0; }
-function currentBm(){
-  const p = visibleBlock(), vb = p ? +p.dataset.b : -1;
-  return marksOf(R.ed).find(m => m.t==='bm' && m.sec===R.sec && (m.b < 0 ? R.page===0 : m.b===vb));
+/* página onde cada marca está: o parágrafo marcado começa nela (ou a página de abertura) */
+function bmPage(m){ return m.b < 0 ? 0 : pageOfBlock(m.b); }
+function visibleBms(){
+  if (!R.ed) return [];
+  const p = visibleBlock(), vb = p ? +p.dataset.b : -2;
+  return marksOf(R.ed).filter(m => m.t==='bm' && m.sec===R.sec && (m.b===vb || (pg => pg >= R.page && pg < R.page + R.n)(bmPage(m))));
 }
-function bmState(){ const on = !!(R.ed && currentBm()), t = UI[R.ed||lang];
+function currentBm(){ return visibleBms()[0]; }
+function bmState(){ const vis = visibleBms(), on = vis.length > 0, t = UI[R.ed||lang];
+  const pages = new Set(vis.map(m => { const pg = bmPage(m); return pg >= R.page && pg < R.page + R.n ? pg : R.page; }));
+  for (let k=0;k<R.n;k++){ const el = $('#sheet'+k); if (el) el.classList.toggle('bmk', pages.has(R.page+k)); }
+  for (let k=R.n;k<2;k++){ const el = $('#sheet'+k); if (el) el.classList.remove('bmk'); }
   const btn = $('#btn-mark'); btn.setAttribute('aria-pressed', String(on));
   btn.querySelector('.sr').textContent = on ? t.unbookmark : t.bookmark; btn.title = on ? t.unbookmark : t.bookmark; }
 $('#btn-mark').addEventListener('click', () => {
   if (!R.ed) return; const ed = R.ed, a = marksOf(ed), cur = currentBm();
-  if (cur){ saveMarks(ed, a.filter(m => m.id !== cur.id)); toast(UI[ed].bmRemoved); }
+  if (cur){ const ids = new Set(visibleBms().map(m => m.id)); saveMarks(ed, a.filter(m => !ids.has(m.id))); toast(UI[ed].bmRemoved); }
   else {
     const p = visibleBlock(); let txt = '', b = -1;
     if (p){ b = +p.dataset.b; const full = paraText(p).replace(/\s+/g,' ').trim(); txt = full.length > 140 ? full.slice(0,140).replace(/\s+\S*$/,'')+'…' : full; }
