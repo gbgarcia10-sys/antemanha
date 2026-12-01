@@ -97,6 +97,9 @@ function render(){
   const lbl = i => { const s = m.sections[i]; return s ? (s.type === 'chapter' ? `${s.num}. ${s.title}` : s.title) : ''; };
   html += `<h2>Trechos mais compartilhados e copiados</h2>` + (qs.length ? qs.map(q => `<div class="quote"><p>“${esc(q.t)}”</p><span>${esc(lbl(q.s))} · ${q.share} compartilhamento${q.share===1?'':'s'} · ${q.copy} cópia${q.copy===1?'':'s'}</span></div>`).join('') : '<p class="empty">Nenhum trecho compartilhado ainda.</p>');
   html += `<h2>Trechos mais destacados pelos leitores</h2>` + (hs.length ? hs.map(q => `<div class="quote hl"><p>“${esc(q.t)}”</p><span>${esc(lbl(q.s))} · ${q.mark} destaque${q.mark===1?'':'s'}</span></div>`).join('') : '<p class="empty">Nenhum trecho destacado ainda.</p>');
+  const ORIG = [['tiktok','TikTok'],['reels','Instagram Reels'],['instagram','Instagram (bio e posts)'],['youtube','YouTube'],['wattpad','Wattpad'],['whatsapp','WhatsApp'],['x','X / Twitter'],['trecho','Trecho compartilhado']];
+  const ov = ORIG.map(([k,l]) => [l, T[`${ed}:chegada-${k}`] || 0]); const omax = Math.max(1, ...ov.map(x => x[1]));
+  html += `<h2>De onde vieram os leitores</h2><p class="note">Conta quem entrou pelos endereços com origem, como antemanha.pages.dev/tiktok. Uma vez por navegador.</p>` + ov.map(([l,v]) => `<div class="row"><span class="t">${esc(l)}</span><div class="bar" aria-hidden="true"><div style="width:${v / omax * 100}%"></div></div><span class="n">${v}</span></div>`).join('');
   html += `<h2 class="sep">Leitores por capítulo</h2>`;
   m.sections.forEach((s, i) => {
     if (s.type === 'part'){ html += `<h2>${ed==='pt'?'Parte':'Part'} ${esc(s.num)} · ${esc(s.title.charAt(0) + s.title.slice(1).toLowerCase())}</h2>`; return; }

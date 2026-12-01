@@ -1,7 +1,7 @@
 /* Contador anônimo de leitura — Cloudflare Pages Function.
    POST /api/progresso  {"ed":"pt","s":12}                    → +1 leitor no capítulo (seção 12)
    POST /api/progresso  {"ed":"pt","s":"fim"}                 → +1 terminou o livro
-   POST /api/progresso  {"ed":"pt","s":"chegada-trecho"}      → +1 visita vinda de um trecho compartilhado
+   POST /api/progresso  {"ed":"pt","s":"chegada-trecho"}      → +1 visita vinda de um trecho compartilhado (também chegada-tiktok, -reels, -instagram, -youtube, -wattpad, -whatsapp, -x)
    POST /api/progresso  {"ed":"pt","s":12,"tipo":"share"|"copy"|"mark","txt":"..."} → +1 no trecho compartilhado/copiado/destacado
    GET  /api/progresso                                        → totais e trechos, em JSON
    Não guarda IP, nome, e-mail nem nada que identifique o leitor. Dos trechos, guarda só o texto do livro.
@@ -9,7 +9,8 @@
 
 const EDICOES = new Set(['pt', 'en']);
 const MAX_SECAO = 80;
-const ESPECIAIS = new Set(['fim', 'chegada-trecho']);
+const ORIGENS = ['trecho', 'tiktok', 'reels', 'instagram', 'youtube', 'wattpad', 'whatsapp', 'x'];
+const ESPECIAIS = new Set(['fim', ...ORIGENS.map(o => 'chegada-' + o)]);
 const TIPOS = new Set(['share', 'copy', 'mark']);
 
 function hash(txt) {

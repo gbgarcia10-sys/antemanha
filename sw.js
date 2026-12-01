@@ -1,7 +1,7 @@
 /* Antemanhã — funcionamento sem internet.
    A página e os textos são guardados no aparelho depois da primeira visita.
    Ao mudar o site, aumente VERSION para que todos recebam a versão nova. */
-const VERSION = 'antemanha-v13';
+const VERSION = 'antemanha-v14';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'data/pt.meta.json', 'data/en.meta.json',
@@ -23,6 +23,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;   // formulário, fontes etc. passam direto
+  if (/^\/(en\/)?(tiktok|reels|insta|instagram|youtube|yt|wattpad|zap|whatsapp|x)\/?$/.test(url.pathname)) return; // endereços curtos de divulgação: o servidor redireciona
   if (url.pathname.includes('/baixar/') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/painel')) return; // downloads, contador e painel sempre direto da rede
 
   // Página e textos: tenta a rede primeiro (para pegar a versão nova); sem internet, usa a cópia guardada.

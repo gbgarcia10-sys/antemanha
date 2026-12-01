@@ -715,14 +715,17 @@ const can3d = CSS.supports('transform-style','preserve-3d') && CSS.supports('bac
 /* ---------- estado ---------- */
 let lang = store.get('lang', (navigator.language||'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
 { // endereço com idioma fixo: /en (ou ?lang=en / ?lang=pt)
-  const q = new URLSearchParams(location.search).get('lang');
+  const QS = new URLSearchParams(location.search);
+  const q = QS.get('lang');
   if (q === 'en' || q === 'pt') { lang = q; store.set('lang', q); history.replaceState(null, '', location.pathname + location.hash); }
-  if (new URLSearchParams(location.search).get('via') === 'trecho') {
+  const via = (QS.get('via') || '').toLowerCase();
+  const ORIGENS = ['trecho','tiktok','reels','instagram','youtube','wattpad','whatsapp','x'];
+  if (ORIGENS.includes(via)) {   // de onde o leitor veio (conta uma vez por navegador e por origem)
     const ed = /^#(pt|en)$/.test(location.hash) ? location.hash.slice(1) : lang;
     try {
-      if (!store.get('chegou-trecho', false) && location.protocol === 'https:' && !location.hostname.endsWith('github.io') && navigator.sendBeacon) {
-        store.set('chegou-trecho', true);
-        navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify({ed, s:'chegada-trecho'})], {type:'application/json'}));
+      if (!store.get('chegou-' + via, false) && location.protocol === 'https:' && !location.hostname.endsWith('github.io') && navigator.sendBeacon) {
+        store.set('chegou-' + via, true);
+        navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify({ed, s:'chegada-' + via})], {type:'application/json'}));
       }
     } catch(e){}
     history.replaceState(null, '', location.pathname + location.hash);
