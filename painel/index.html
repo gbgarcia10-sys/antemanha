@@ -46,13 +46,13 @@ h2{font:600 13px/1.3 system-ui;letter-spacing:.06em;text-transform:uppercase;col
 <body>
 <main>
   <h1>Painel de leitura</h1>
-  <p class="sub">Quantos leitores abriram cada capítulo de Antemanhã no site. Cada navegador conta uma vez por capítulo.</p>
+  <p class="sub">Quantos leitores abriram cada capítulo de Antemanhã no site e quantas vezes o livro foi baixado.</p>
   <div class="seg" role="group" aria-label="Edição">
     <button type="button" data-ed="pt" aria-pressed="true">Português</button>
     <button type="button" data-ed="en" aria-pressed="false">English</button>
   </div>
   <div id="out"><p class="empty">Carregando…</p></div>
-  <p class="note">Os números são anônimos e aproximados: não incluem quem baixou o PDF ou o ePub, e a mesma pessoa conta duas vezes se ler em dois aparelhos ou navegadores. O ponto de partida é quem abriu o capítulo 1.</p>
+  <p class="note">Os números são anônimos e aproximados. A leitura conta uma vez por navegador e por capítulo: a mesma pessoa conta duas vezes se ler em dois aparelhos. Os downloads contam cada vez que um arquivo é baixado por inteiro, inclusive por link compartilhado, e não mostram se a pessoa leu. Os totais podem levar até um minuto para atualizar.</p>
 </main>
 <script>
 {
@@ -82,6 +82,8 @@ function render(){
     <div class="kpi"><b>${starters}</b><span>começaram (abriram o capítulo 1)</span></div>
     <div class="kpi"><b>${finished}</b><span>chegaram ao fim do livro${starters ? ` · ${pct(finished)}%` : ''}</span></div>
     <div class="kpi"><b>${lastCh >= 0 ? esc(m.sections[lastCh].num || '—') : '—'}</b><span>capítulo mais avançado com leitores</span></div>
+    <div class="kpi"><b>${T[`${ed}:dl-epub`] || 0}</b><span>downloads do ePub</span></div>
+    <div class="kpi"><b>${T[`${ed}:dl-pdf`] || 0}</b><span>downloads do PDF</span></div>
   </div>`;
   m.sections.forEach((s, i) => {
     if (s.type === 'part'){ html += `<h2>${ed==='pt'?'Parte':'Part'} ${esc(s.num)} · ${esc(s.title.charAt(0) + s.title.slice(1).toLowerCase())}</h2>`; return; }
