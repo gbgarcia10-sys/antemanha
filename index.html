@@ -240,8 +240,11 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 #reader .seg{--seg-on:var(--r-bg)}
 .stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
 .book{position:relative;perspective:2400px;transform-style:preserve-3d}
-.sheet.bmk::after{content:'';position:absolute;top:0;right:clamp(14px,4%,30px);width:16px;height:30px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);z-index:2}
-#reader.compact .sheet.bmk::after{height:22px;width:13px}
+.sheet .rib{display:none;position:absolute;top:0;right:clamp(6px,3%,22px);width:32px;height:40px;padding:0;border:0;background:none;cursor:default;z-index:3}
+.sheet .rib::before{content:'';position:absolute;top:0;left:8px;width:16px;height:30px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+.sheet.bmk .rib{display:block}
+.book.spread .sheet .rib{cursor:pointer}
+#reader.compact .sheet .rib{height:28px}#reader.compact .sheet .rib::before{height:22px;width:13px}
 .sheet{position:absolute;top:0;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 30px -12px rgba(0,0,0,.35)}
 .spread .sheet.l{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.22),0 10px 30px -12px rgba(0,0,0,.35)}
 .spread .sheet.r{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.22),0 10px 30px -12px rgba(0,0,0,.35)}
@@ -565,8 +568,8 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
 
   <div class="stage" id="stage">
     <div class="book" id="book" aria-hidden="false">
-      <div class="sheet l" id="sheet0"><div class="head"></div><div class="folio"></div></div>
-      <div class="sheet r" id="sheet1"><div class="head"></div><div class="folio"></div></div>
+      <div class="sheet l" id="sheet0"><div class="head"></div><div class="folio"></div><button type="button" class="rib" data-side="0" tabindex="-1"></button></div>
+      <div class="sheet r" id="sheet1"><div class="head"></div><div class="folio"></div><button type="button" class="rib" data-side="1" tabindex="-1"></button></div>
       <div class="vp" id="vp"><div class="flow" id="flow" role="document" tabindex="-1"></div></div>
     </div>
     <div class="loading" id="loading" data-i18n="loading">Carregando…</div>
@@ -655,7 +658,7 @@ const UI = {
     highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
     marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
     bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
-    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", hlLabel:"Destaque",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -689,7 +692,7 @@ const UI = {
     highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
     marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
     bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
-    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", hlLabel:"Highlight",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -1495,10 +1498,9 @@ function visibleBlock(){
   return ps.find(p => { const r = p.getClientRects()[0]; return r && on(r); })      // parágrafo que começa nesta página
       || ps.find(p => [...p.getClientRects()].some(on)) || null;                     // ou o que atravessa a página inteira
 }
-/* com duas páginas na tela, a marca nova vai para a da direita (como a fita de um livro) */
-function rightBlock(){
-  if (R.n < 2 || R.page + 1 >= R.pages) return null;
-  return [...flow.querySelectorAll('p[data-b]')].find(p => { const r = p.getClientRects()[0]; return r && pageOfRect(r) === R.page + 1; }) || null;
+/* primeiro parágrafo que começa numa página */
+function blockOnPage(pg){
+  return [...flow.querySelectorAll('p[data-b]')].find(p => { const r = p.getClientRects()[0]; return r && pageOfRect(r) === pg; }) || null;
 }
 function pageOfBlock(b){ const p = flow.querySelector(`p[data-b="${b}"]`), r = p && p.getClientRects()[0]; return r ? pageOfRect(r) : 0; }
 /* página onde cada marca está: o parágrafo marcado começa nela (ou a página de abertura) */
@@ -1513,15 +1515,29 @@ function bmState(){ const vis = visibleBms(), on = vis.length > 0, t = UI[R.ed||
   const pages = new Set(vis.map(m => { const pg = bmPage(m); return pg >= R.page && pg < R.page + R.n ? pg : R.page; }));
   for (let k=0;k<R.n;k++){ const el = $('#sheet'+k); if (el) el.classList.toggle('bmk', pages.has(R.page+k)); }
   for (let k=R.n;k<2;k++){ const el = $('#sheet'+k); if (el) el.classList.remove('bmk'); }
+  $$('.sheet .rib').forEach(r => { if (R.n > 1){ r.title = t.moveMark; r.setAttribute('aria-label', t.moveMark); } else { r.removeAttribute('title'); r.setAttribute('aria-label', t.bmLabel); } });
   const btn = $('#btn-mark'); btn.setAttribute('aria-pressed', String(on));
   btn.querySelector('.sr').textContent = on ? t.unbookmark : t.bookmark; btn.title = on ? t.unbookmark : t.bookmark; }
+/* com duas páginas, tocar na fita passa a marca para a outra página */
+$$('.sheet .rib').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (!R.ed || R.n < 2) return;
+  const side = +btn.dataset.side, to = R.page + (side === 0 ? 1 : 0);
+  if (to >= R.pages || visibleBms().some(x => bmPage(x) === to)) return;
+  const ed = R.ed, a = marksOf(ed), m = a.find(x => visibleBms().some(v => v.id === x.id) && (pg => (pg >= R.page && pg < R.page + R.n ? pg : R.page) === R.page + side)(bmPage(x)));
+  if (!m) return;
+  const p = blockOnPage(to) || (side === 1 ? visibleBlock() : null); if (!p) return;
+  const full = paraText(p).replace(/\s+/g,' ').trim();
+  m.b = +p.dataset.b; m.txt = full.length > 140 ? full.slice(0,140).replace(/\s+\S*$/,'')+'…' : full;
+  saveMarks(ed, a); bmState();
+}));
 $('#btn-mark').addEventListener('click', () => {
   if (!R.ed) return; const ed = R.ed, a = marksOf(ed), cur = currentBm();
   if (cur){ const ids = new Set(visibleBms().map(m => m.id)); saveMarks(ed, a.filter(m => !ids.has(m.id))); toast(UI[ed].bmRemoved); }
   else {
-    const p = rightBlock() || visibleBlock(); let txt = '', b = -1;
+    const p = visibleBlock(); let txt = '', b = -1;
     if (p){ b = +p.dataset.b; const full = paraText(p).replace(/\s+/g,' ').trim(); txt = full.length > 140 ? full.slice(0,140).replace(/\s+\S*$/,'')+'…' : full; }
-    a.push({id: Date.now().toString(36), t:'bm', sec:R.sec, b, txt, at:Date.now()}); saveMarks(ed, a); toast(UI[ed].bmAdded);
+    a.push({id: Date.now().toString(36), t:'bm', sec:R.sec, b, txt, at:Date.now()}); saveMarks(ed, a); toast(R.n > 1 && R.page + 1 < R.pages ? UI[ed].bmAdded2 : UI[ed].bmAdded);
   }
   bmState();
 });
