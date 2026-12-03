@@ -936,7 +936,7 @@ function renderSection(i){
 /* contador anônimo: cada navegador conta uma vez por capítulo (nada pessoal é enviado) */
 function track(ed, sec){
   try {
-    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
+    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io')) return;
     const k = 'vistos.' + ed, seen = store.get(k, []);
     if (seen.includes(sec)) return;
     seen.push(sec); store.set(k, seen);
@@ -949,7 +949,7 @@ function track(ed, sec){
 const FAIXAS = 20;
 function trackDepth(ed, sec, from, to){
   try {
-    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
+    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io')) return;
     const kl = 'lidas.' + ed, lidas = store.get(kl, {});
     let mask = lidas[sec] || 0;
     const a = Math.max(0, Math.floor(from * FAIXAS + 1e-6)), z = Math.min(FAIXAS, Math.ceil(to * FAIXAS - 1e-6));
@@ -964,12 +964,37 @@ function trackDepth(ed, sec, from, to){
     beacon({ed, s: sec, p: novos});
   } catch(e){}
 }
+/* fila de envio: quem lê sem internet (metrô, avião, app offline) guarda as contagens no aparelho
+   e elas são enviadas quando a conexão volta. Nada é perdido nem contado duas vezes. */
+let enviando = false;
 function beacon(obj){
   try {
-    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io') || !navigator.sendBeacon) return;
-    navigator.sendBeacon('/api/progresso', new Blob([JSON.stringify(obj)], {type: 'application/json'}));
+    if (location.protocol !== 'https:' || location.hostname.endsWith('github.io')) return;
+    const fila = store.get('fila', []);
+    fila.push(obj); if (fila.length > 300) fila.splice(0, fila.length - 300);
+    store.set('fila', fila);
+    enviarFila();
   } catch(e){}
 }
+async function enviarFila(){
+  if (enviando || !navigator.onLine) return;
+  enviando = true;
+  try {
+    let fila = store.get('fila', []);
+    while (fila.length) {
+      let ok = false;
+      try {
+        const r = await fetch('/api/progresso', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(fila[0]), keepalive: true});
+        ok = r.ok || (r.status >= 400 && r.status < 500);   // aceito, ou recusado de vez: tira da fila
+      } catch(e) { ok = false; }                              // sem rede: tenta de novo depois
+      if (!ok) break;
+      fila = store.get('fila', []); fila.shift(); store.set('fila', fila);
+    }
+  } finally { enviando = false; }
+}
+addEventListener('online', enviarFila);
+addEventListener('load', () => setTimeout(enviarFila, 2000));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') enviarFila(); });
 function quoteHash(t){ let h = 5381; const x = t.replace(/\s+/g,' ').trim().slice(0,300); for (let i=0;i<x.length;i++) h = ((h<<5)+h+x.charCodeAt(i))|0; return (h>>>0).toString(36); }
 function trackQuote(tipo, text){
   try {
