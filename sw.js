@@ -1,7 +1,7 @@
 /* Antemanhã — funcionamento sem internet.
    A página e os textos são guardados no aparelho depois da primeira visita.
    Ao mudar o site, aumente VERSION para que todos recebam a versão nova. */
-const VERSION = 'antemanha-v19';
+const VERSION = 'antemanha-v20';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'data/pt.meta.json', 'data/en.meta.json',

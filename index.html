@@ -410,8 +410,6 @@ dialog#imv-doc::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
 #imv-doc .tick span{display:inline-block;padding-left:100%;color:#ff3b30;font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-shadow:0 0 8px rgba(255,59,48,.7);animation:imvtick 14s linear infinite}
 @keyframes imvtick{to{transform:translateX(-100%)}}
 #imv-doc .words{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;background:#efe6cf;color:#2b2416;padding:16px 18px;border-radius:6px}
-#imv-doc .words span{border-bottom:1px solid #b9a57a;padding:2px 0;font-size:15px}
-#imv-doc .words i{display:inline-block;width:70%;height:.8em;vertical-align:middle;background:#6b5d40;filter:blur(4px);opacity:.7;border-radius:4px;margin-left:6px}
 #imv-doc .chain{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding-bottom:4px}
 #imv-doc .blk{flex:1 0 92px;border:1px solid #3d6b4a;background:#0e1a12;border-radius:8px;padding:8px;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#bfe8c9}
 #imv-doc .blk.bad{border-color:#a33;background:#1f0d0d;color:#f2b8b8}
@@ -428,6 +426,147 @@ dialog#imv-doc::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
 .imv-bal{animation:imvbal .9s ease-in-out infinite alternate}
 .imv-bal.still{animation:none}
 @keyframes imvbal{from{transform:rotate(-150deg)}to{transform:rotate(150deg)}}
+dialog#imv-doc.wide{max-width:min(620px,calc(100vw - 24px))}
+#imv-doc .hint{text-align:center;font-size:12px;color:#8f8778;margin:8px 0 0}
+#imv-doc .flip{perspective:1000px;cursor:pointer;max-width:340px;margin:0 auto;outline:none}
+#imv-doc .flip .fi{position:relative;aspect-ratio:1.75;transition:transform .7s cubic-bezier(.3,.1,.2,1);transform-style:preserve-3d}
+#imv-doc .flip.on .fi{transform:rotateY(180deg)}
+#imv-doc .flip .ff,#imv-doc .flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#imv-doc .flip .fb{transform:rotateY(180deg)}
+#imv-doc .flip:focus-visible .bc{outline:2px solid #e6c46a;outline-offset:3px}
+#imv-doc .bc{height:100%;box-sizing:border-box;background:#fbfaf6;color:#151515;border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.7),inset 0 0 0 1px #e2ded3}
+#imv-doc .bc.ivory{background:#f3ead6}
+#imv-doc .bc.crumple{background:linear-gradient(115deg,#f4f3ef 0 30%,#e6e4dd 31% 33%,#f6f5f1 34% 62%,#e3e1da 63% 65%,#f2f1ec 66%)}
+#imv-doc .bc .bcmain{font:700 17px/1.2 Georgia,serif;letter-spacing:.12em}
+#imv-doc .bc .bcmain.sm{font-size:13px;letter-spacing:.2em}
+#imv-doc .bc small{font:11px/1.3 var(--ui);color:#555;letter-spacing:.06em}
+#imv-doc .bc .gold,#imv-doc .bc .bcmain.gold{color:#b08d3c;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.2)}
+#imv-doc .bc span.gold{font:700 30px/1 Georgia,serif}
+#imv-doc .bcnum{font-size:20px;color:#111}
+#imv-doc .ink-b{color:#1d3f9a}
+#imv-doc .ink-d{color:#16285c}
+#imv-doc .ink-k{color:#111}
+#imv-doc .hand.small{font-size:14px;line-height:1.45}
+#imv-doc .hand{font-size:16px}
+#imv-doc .rcpt{position:relative;height:200px;max-width:360px;margin:0 auto}
+#imv-doc .rc{position:absolute;inset:0;background:#fffdf5;color:#222;border-radius:3px;padding:14px 16px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7);transition:transform .8s ease,opacity .8s ease}
+#imv-doc .rc.back{background:#f6f2e4;transform:translate(6px,6px)}
+#imv-doc .rc.top.gone{transform:translate(40px,-60px) rotate(9deg);opacity:0}
+#imv-doc .rch{display:flex;justify-content:space-between;border-bottom:1px solid #c9c2ad;padding-bottom:6px;font:600 13px var(--ui);letter-spacing:.1em;color:#444}
+#imv-doc .rc p{color:#1d3f9a;margin:12px 0 0;line-height:1.6}
+#imv-doc .rc p.carbon{color:#3b4f8f;opacity:.75;filter:blur(.35px)}
+#imv-doc .rc p.crook{transform:rotate(-1deg)}
+#imv-doc .rcv{position:absolute;right:14px;bottom:10px;font:11px var(--ui);color:#999}
+#imv-doc .pbook{background:#173a7a;border-radius:10px;padding:10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.8)}
+#imv-doc .pbook .pg{background:#f2ead2;color:#2a2416;border-radius:4px;min-height:260px;padding:14px;position:relative;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#imv-doc .pnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;color:#dfe6f5;font:13px var(--ui)}
+#imv-doc .pnav button{width:44px;height:40px;border-radius:8px;border:1px solid #4b6db0;background:#21478f;color:#fff;font-size:22px;cursor:pointer}
+#imv-doc .pnav button:disabled{opacity:.35;cursor:default}
+#imv-doc .pb-cover{min-height:232px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-family:var(--ui)}
+#imv-doc .pb-cover b{letter-spacing:.1em;font-size:13px}
+#imv-doc .pb-cap{margin:14px 0;padding:8px 14px;border:2px solid #2a2416;font:700 15px var(--ui);letter-spacing:.12em}
+#imv-doc .pb-cur{font:700 12px var(--ui);letter-spacing:.14em;color:#7a2d1c;margin-bottom:6px}
+#imv-doc .pbt{width:100%;border-collapse:collapse;font-size:12px}
+#imv-doc .pbt th{text-align:left;border-bottom:1px solid #b9a57a;font-weight:600;padding:3px 2px}
+#imv-doc .pbt td{padding:5px 2px;border-bottom:1px dotted #cdbf98;white-space:nowrap}
+#imv-doc .pbt td:nth-child(3),#imv-doc .pbt td:nth-child(4),#imv-doc .pbt th:nth-child(3),#imv-doc .pbt th:nth-child(4){text-align:right}
+#imv-doc .stamp{display:inline-block;margin-top:14px;transform:rotate(-6deg);border:2px solid #2d4f9a;color:#2d4f9a;padding:4px 8px;border-radius:4px;font:700 11px var(--ui);letter-spacing:.1em;opacity:.8}
+#imv-doc .stamp.red{border-color:#a3241c;color:#a3241c}
+#imv-doc .pb-note{position:absolute;right:16px;bottom:10px;color:#1d3f9a;font-size:15px;transform:rotate(-3deg)}
+#imv-doc .notice.tape{position:relative}
+#imv-doc .notice.tape::before,#imv-doc .notice.tape::after{content:"";position:absolute;top:-8px;width:60px;height:18px;background:rgba(230,215,160,.75)}
+#imv-doc .notice.tape::before{left:12px;transform:rotate(-8deg)}#imv-doc .notice.tape::after{right:12px;transform:rotate(7deg)}
+#imv-doc .tv{background:#111;border-radius:14px;padding:10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.8)}
+#imv-doc .tvscr{position:relative;aspect-ratio:16/10;background:radial-gradient(ellipse at 50% 40%,#2c3b57,#0d1422);overflow:hidden;border-radius:6px}
+#imv-doc .tvman{position:absolute;left:50%;bottom:24%;width:46%;transform:translateX(-50%)}
+#imv-doc .tvbug{position:absolute;top:8px;right:10px;font:800 11px var(--ui);letter-spacing:.14em;color:#fff;opacity:.85}
+#imv-doc .tvlive{position:absolute;top:8px;left:10px;background:#d31f1f;color:#fff;font:700 10px var(--ui);padding:2px 6px;border-radius:2px;letter-spacing:.1em}
+#imv-doc .tvq{position:absolute;left:6%;right:6%;top:17%;font:italic 13px/1.35 Georgia,serif;color:#e9edf5;text-align:center;text-shadow:0 1px 3px #000}
+#imv-doc .tvl3{position:absolute;left:0;right:0;bottom:12%;background:#c4161c;color:#fff;font:800 clamp(16px,5vw,24px)/1.5 var(--ui);letter-spacing:.06em;padding:0 14px}
+#imv-doc .tvtick{position:absolute;left:0;right:0;bottom:0;height:12%;background:#f0f0f0;color:#111;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+#imv-doc .tvtick span{display:inline-block;padding-left:100%;font:700 11px var(--ui);animation:imvtick 22s linear infinite}
+#imv-doc .phone{width:270px;max-width:100%;margin:0 auto;background:#0c0c0e;border-radius:34px;padding:12px;box-shadow:0 20px 50px -14px rgba(0,0,0,.9),inset 0 0 0 2px #2b2b30}
+#imv-doc .scr{background:#f4f7f6;color:#11302a;border-radius:24px;min-height:470px;overflow:hidden;display:flex;flex-direction:column;font:13px/1.35 var(--ui)}
+#imv-doc .ccbar{display:flex;justify-content:space-between;padding:8px 16px 4px;font:600 10px var(--ui);color:#335;letter-spacing:.04em}
+#imv-doc .cchead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,#0b4f8a,#0f8a6a);color:#fff}
+#imv-doc .cchead b{display:block;font-size:15px}#imv-doc .cchead small{opacity:.9;font-size:11px}
+#imv-doc .cclogo{width:34px;height:34px;border-radius:10px;background:#fff;color:#0b4f8a;display:grid;place-items:center;flex:none}
+#imv-doc .cclogo.big{width:84px;height:84px;border-radius:24px}
+#imv-doc .ccsplash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#0b4f8a,#0f8a6a);color:#fff;text-align:center;padding:20px}
+#imv-doc .ccsplash b{font-size:20px}#imv-doc .ccsplash span{font-size:14px;opacity:.95}#imv-doc .ccsplash small{font-size:11px;opacity:.75;margin-top:18px;max-width:200px}
+#imv-doc .ccnote{margin:10px 12px 0;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:12px}
+#imv-doc .ccbal{margin:10px 12px;padding:14px;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);display:grid;gap:2px}
+#imv-doc .ccbal b{font-size:28px;color:#0b4f8a}#imv-doc .ccbal small{color:#5b6b67;font-size:11px}
+#imv-doc .ccbal.grey b{color:#8a8f8e}
+#imv-doc .ccbtns{display:grid;gap:8px;padding:0 12px}
+#imv-doc .scr button{min-height:42px;border-radius:12px;border:0;background:#0f8a6a;color:#fff;font:600 13px var(--ui);cursor:pointer}
+#imv-doc .scr button.ccback{margin:8px 12px 12px;background:transparent;color:#0b4f8a;border:1px solid #0b4f8a}
+#imv-doc .ccfoot{margin-top:auto;padding:10px;text-align:center;font-size:11px;color:#5b6b67}
+#imv-doc .cct{padding:12px 14px 4px;font-weight:700}
+#imv-doc .cccats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 12px}
+#imv-doc .cccats>div,#imv-doc .cccats.pick button{position:relative;background:#fff;color:#11302a;border-radius:12px;padding:10px 8px;font-size:12px;display:flex;flex-direction:column;gap:4px;text-align:left;box-shadow:0 1px 6px rgba(0,0,0,.07);min-height:56px}
+#imv-doc .cccats>div.no{opacity:.55}
+#imv-doc .cccats em{position:absolute;top:6px;right:8px;font-style:normal;font-weight:700}
+#imv-doc .cccats .ok em{color:#0f8a6a}#imv-doc .cccats .no em{color:#c0392b}
+#imv-doc .ccmsg{margin:8px 12px 0;padding:10px;border-radius:10px;font-size:12px;font-weight:600}
+#imv-doc .ccmsg.ok{background:#dff5ec;color:#0b6a50}#imv-doc .ccmsg.no{background:#fde4e1;color:#a3241c}
+#imv-doc .ccext{margin:6px 12px;background:#fff;border-radius:12px;padding:4px 12px}
+#imv-doc .ccext div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e6ecea}
+#imv-doc .ccext .pos{color:#0f8a6a}
+#imv-doc .ccsm{font-size:11px;color:#5b6b67;margin:6px 14px;line-height:1.4}
+#imv-doc .cclock{padding:12px 14px;display:grid;gap:6px}
+#imv-doc .cclock .pad{font-size:40px;text-align:center;filter:grayscale(1)}
+#imv-doc .cclock b{text-align:center;font-size:16px;color:#a3241c}
+#imv-doc .cclock p{margin:0;font-size:11.5px;color:#334;line-height:1.45}
+#imv-doc .cclock .ccbal{margin:6px 0}
+#imv-doc .tb{position:relative;background:#fbfaf5;color:#1f1f1f;border-radius:4px;padding:18px 22px 18px 34px;font:14px/1.55 Georgia,serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.8)}
+#imv-doc .tb .tbhead{font:600 10px var(--ui);letter-spacing:.16em;color:#888;text-align:right;margin-bottom:6px}
+#imv-doc .tb h5{font:700 15px Georgia,serif;margin:12px 0 4px}
+#imv-doc .tb p{color:#1f1f1f;margin:0 0 8px;text-align:justify;hyphens:auto}
+#imv-doc .tb mark{background:linear-gradient(transparent 12%,rgba(255,233,64,.85) 12% 88%,transparent 88%);color:inherit;padding:0 1px;transition:background .4s}
+#imv-doc .tb.nohl mark{background:transparent}
+#imv-doc .tb .tbmar{position:absolute;left:10px;top:64px;color:#c9a400;font-size:22px}
+#imv-doc .chalk{background:#25332b;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:5px 5px;border:10px solid #6b4a2b;border-radius:6px;padding:16px;color:#f1efe6}
+#imv-doc .chl{font:700 17px/1.4 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;letter-spacing:.02em;text-shadow:0 0 2px rgba(255,255,255,.4)}
+#imv-doc .chs{display:flex;align-items:center;gap:10px;margin-top:16px;font:13px var(--ui)}
+#imv-doc .chs input{flex:1;accent-color:#e9d77a}
+#imv-doc .chr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#imv-doc .chr div{border:1px dashed rgba(241,239,230,.4);border-radius:6px;padding:8px;font:12px var(--ui);display:grid;gap:2px}
+#imv-doc .chr b{font:700 16px "Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+#imv-doc .env{position:relative;max-width:360px;margin:0 auto;aspect-ratio:2.1;background:#f1e7cf;border-radius:4px;box-shadow:0 14px 30px -10px rgba(0,0,0,.8);overflow:hidden}
+#imv-doc .envb{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16%;transition:opacity .6s}
+#imv-doc .envto{color:#1d2f6b;font-size:17px}
+#imv-doc .seal{position:absolute;left:50%;top:22%;transform:translate(-50%,0);width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;color:#5a0c0c;background:radial-gradient(circle at 38% 34%,#d6413c,#9c1915 60%,#6e0f0c);box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 4px rgba(0,0,0,.12);display:grid;place-items:center;transition:transform .6s,opacity .6s}
+#imv-doc .env.open .seal{transform:translate(-50%,-10px) scale(.6) rotate(25deg);opacity:0;pointer-events:none}
+#imv-doc .env.open .envb{opacity:0}
+#imv-doc .envin{position:absolute;inset:10px;background:#faf8f2;opacity:0;transform:translateY(20px);transition:all .8s .3s;padding:14px 16px;color:#16285c;box-shadow:inset 0 0 0 1px #e6e1d3}
+#imv-doc .env.open .envin{opacity:1;transform:none}
+#imv-doc .envin p{color:#16285c;margin:0 0 8px}
+#imv-doc .letter{background:#fbf9f3;background-image:linear-gradient(90deg,transparent 0 30px,rgba(220,200,200,.0) 30px);color:#16285c;border-radius:3px;padding:22px 24px;line-height:1.65;font-size:15px;box-shadow:0 12px 30px -12px rgba(0,0,0,.8)}
+#imv-doc .letter p{color:#16285c;margin:0 0 12px}
+#imv-doc .letter p em{font-style:normal;text-decoration:underline}
+#imv-doc .letter .sig{text-align:right;font-size:20px}
+#imv-doc .letter hr{border:0;border-top:1.5px solid #16285c;margin:10px 0 14px}
+#imv-doc .lw{columns:2;margin:0;padding-left:28px;font-size:16px}
+#imv-doc .lw li{margin:2px 0}
+#imv-doc .words .pw{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;border-bottom:1px solid #b9a57a;padding:4px 0;font-size:16px;color:#2b2416}
+#imv-doc .words .pw i{font-style:normal;filter:blur(5px);transition:filter .4s;user-select:none}
+#imv-doc .words .pw.on i{filter:none;user-select:text}
+#imv-doc .words .pw:focus-visible{outline:2px solid #6b5d40}
+#docs-list{list-style:none;margin:0;padding:0}
+#docs-list li,#imv-gal-l li{border-bottom:1px solid var(--edge)}
+#docs-list button,#imv-gal-l button{display:grid;gap:2px;width:100%;text-align:left;border:0;background:none;color:inherit;cursor:pointer;padding:12px 20px;min-height:44px;font:15px/1.35 var(--ui)}
+#docs-list button span,#imv-gal-l button span{font-size:12px;color:var(--soft)}
+#docs-list button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#docs-empty{padding:20px;font:15px/1.55 var(--ui);color:var(--soft)}
+dialog#imv-gal{border:0;padding:0;width:min(560px,100vw);max-height:90vh;border-radius:14px;background:#16140f;color:#eee;--edge:#2c281f;--soft:#a99f8c;--ink:#eee}
+dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
+#imv-gal .dh{display:flex;align-items:center;gap:10px;padding:12px 10px 10px 18px;border-bottom:1px solid #2c281f;position:sticky;top:0;background:#16140f}
+#imv-gal .dh h3{margin:0;flex:1;font:600 14px var(--ui)}
+#imv-gal .dh button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#ddd;cursor:pointer;font-size:22px}
+#imv-gal-l{list-style:none;margin:0;padding:0}
+#imv-gal-l button:hover{background:#24201a}
+@media (prefers-reduced-motion:reduce){#imv-doc .flip .fi,#imv-doc .rc,#imv-doc .envin,#imv-doc .seal{transition:none}#imv-doc .tvtick span{animation:none;padding-left:8px}}
 </style>
 </head>
 <body>
@@ -683,7 +822,6 @@ dialog#imv-doc::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
     <ol id="search-list"></ol>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="imv-doc" aria-labelledby="imv-doc-t"><div class="dk"><div class="dh"><h3 id="imv-doc-t"></h3><button type="button" id="imv-doc-x" aria-label="Fechar">×</button></div><div class="db" id="imv-doc-b"></div></div></dialog>
 
   <dialog id="toc" aria-labelledby="toc-h">
     <div class="tochead"><h2 id="toc-h" data-i18n="contents">Sumário</h2>
@@ -691,12 +829,16 @@ dialog#imv-doc::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tab-toc" aria-selected="true" aria-controls="toc-list" data-i18n="contents">Sumário</button>
       <button type="button" role="tab" id="tab-marks" aria-selected="false" aria-controls="marks-pane" data-i18n="marks">Marcações</button>
+      <button type="button" role="tab" id="tab-docs" aria-selected="false" aria-controls="docs-pane" data-i18n="docs">Documentos</button>
     </div>
     <ol id="toc-list" role="tabpanel" aria-labelledby="tab-toc"></ol>
     <div id="marks-pane" role="tabpanel" aria-labelledby="tab-marks" hidden><ol id="marks-list"></ol><p id="marks-empty" hidden data-i18n="marksEmpty"></p></div>
+    <div id="docs-pane" role="tabpanel" aria-labelledby="tab-docs" hidden><ol id="docs-list"></ol><p id="docs-empty" hidden></p></div>
   </dialog>
 </div>
 
+  <dialog id="imv-gal" aria-labelledby="imv-gal-t"><div class="dh"><h3 id="imv-gal-t"></h3><button type="button" id="imv-gal-x" aria-label="Fechar">×</button></div><ol id="imv-gal-l"></ol></dialog>
+  <dialog id="imv-doc" aria-labelledby="imv-doc-t"><div class="dk"><div class="dh"><h3 id="imv-doc-t"></h3><button type="button" id="imv-doc-x" aria-label="Fechar">×</button></div><div class="db" id="imv-doc-b"></div></div></dialog>
 <script>
 {
 /* ---------- textos da interface ---------- */
@@ -735,7 +877,7 @@ const UI = {
     highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
     marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
     bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
-    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras sublinhadas com ◦ abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", hlLabel:"Destaque",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras sublinhadas com ◦ abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -771,7 +913,7 @@ const UI = {
     highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
     marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
     bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
-    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words underlined with ◦ open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", hlLabel:"Highlight",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words underlined with ◦ open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -1686,13 +1828,14 @@ $('#hl-btn').addEventListener('click', () => {
   applyMarks(); toast(UI[ed].hlAdded);
 });
 function showTab(w){
-  const marks = w==='marks';
-  $('#tab-toc').setAttribute('aria-selected', String(!marks)); $('#tab-marks').setAttribute('aria-selected', String(marks));
-  $('#toc-list').hidden = marks; $('#marks-pane').hidden = !marks;
-  if (marks) buildMarks();
+  ['toc','marks','docs'].forEach(k => $('#tab-'+k).setAttribute('aria-selected', String(k===w)));
+  $('#toc-list').hidden = w!=='toc'; $('#marks-pane').hidden = w!=='marks'; $('#docs-pane').hidden = w!=='docs';
+  if (w==='marks') buildMarks();
+  if (w==='docs') buildDocs();
 }
 $('#tab-toc').addEventListener('click', () => showTab('toc'));
 $('#tab-marks').addEventListener('click', () => showTab('marks'));
+$('#tab-docs').addEventListener('click', () => showTab('docs'));
 function buildMarks(){
   const ed = R.ed, t = UI[ed], b = books[ed];
   const a = marksOf(ed).slice().sort((x,y) => x.sec-y.sec || x.b-y.b || (x.o1||0)-(y.o1||0));
@@ -1823,6 +1966,7 @@ const IMV_VARS = ['--r-bg','--r-ui','--paper','--ink','--soft','--edge','--blood
 function imvUpdate(){
   const rd = $('#reader');
   IMV_VARS.forEach(v => rd.style.removeProperty(v));
+  if (R.dims && R.ed){ const k = 'imvmax.' + R.ed; if (R.sec > store.get(k, 0)) store.set(k, R.sec); }
   if (!IMV.on || !R.dims){ rd.classList.remove('imv'); book.classList.remove('lant','rec'); return; }
   rd.classList.add('imv');
   if (IMV.sec !== R.sec){ IMV.fired.clear(); IMV.sec = R.sec; }
@@ -1880,7 +2024,7 @@ function imvLight(e){
 }
 
 /* documentos */
-const imvT = (pt, en) => R.ed === 'en' ? en : pt;
+const imvT = (pt, en) => (IMV.lang || R.ed || lang) === 'en' ? en : pt;
 const IMV_DOCS = {
   lata: () => ({t: imvT('A lata','The tin'), h: `
     <svg viewBox="0 0 300 190" role="img" aria-label="${imvT('Lata azul de biscoitos','Blue cookie tin')}">
@@ -1993,26 +2137,250 @@ const IMV_DOCS = {
     <p>${imvT('Todas as máquinas da rede, juntas, chutando números para fechar o próximo bloco, centenas de quintilhões de vezes por segundo. Quanto mais chutes, mais caro fica enganar a rede. É esse número que a protege.','Every machine on the network, together, guessing numbers to close the next block, hundreds of quintillions of times a second. The more guesses, the more expensive it is to fool the network. That number is what protects it.')}</p>`,
     init: el => {
       const t0 = performance.now(), out = el.querySelector('#imv-ctr'), per = 650000000000000000000n; // ~6,5 × 10²⁰ por segundo
-      const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, R.ed === 'en' ? ',' : '.');
+      const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, (IMV.lang||R.ed) === 'en' ? ',' : '.');
       const tick = () => { out.textContent = fmt(BigInt(Math.round(performance.now() - t0)) * per / 1000n); };
       tick(); IMV.timer = setInterval(tick, reduced.matches ? 1000 : 60);
     }})
 };
-function imvOpen(key){
-  const mk = IMV_DOCS[key]; if (!mk) return;
-  const d = mk(), dlg = $('#imv-doc');
-  $('#imv-doc-t').textContent = d.t;
-  const b = $('#imv-doc-b'); b.innerHTML = d.h;
-  if (reduced.matches) b.querySelectorAll('.imv-bal').forEach(g => g.classList.add('still'));
-  if (d.init) d.init(b);
-  $('#imv-doc-x').setAttribute('aria-label', UI[R.ed].imvClose);
-  dlg.showModal();
-}
 $('#imv-doc').addEventListener('close', () => { clearInterval(IMV.timer); IMV.timer = null; $('#imv-doc-b').innerHTML = ''; });
 $('#imv-doc-x').addEventListener('click', () => $('#imv-doc').close());
 $('#imv-doc').addEventListener('click', e => { if (e.target === $('#imv-doc')) $('#imv-doc').close(); });
-flow.addEventListener('click', e => { const l = e.target.closest('.imvl'); if (!l) return; const s = getSelection(); if (s && !s.isCollapsed) return; e.preventDefault(); imvOpen(l.dataset.doc); });
+flow.addEventListener('click', e => { const l = e.target.closest('.imvl'); if (!l) return; const s = getSelection(); if (s && !s.isCollapsed) return; e.preventDefault(); imvOpen(l.dataset.doc, R.ed); });
 flow.addEventListener('keydown', e => { const l = e.target.closest?.('.imvl'); if (l && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); imvOpen(l.dataset.doc); } });
+
+/* ---------- leitura imersiva: mais documentos ---------- */
+IMV_LINKS.push(
+  {sec:1, b:22,  pt:'COLETIVO COMUM',               en:'COMMONS COLLECTIVE',          doc:'coletivo'},
+  {sec:1, b:80,  pt:'Contabilidade Intermediária',  en:'Intermediate Accounting',     doc:'contab1'},
+  {sec:3, b:97,  pt:'Recebi de A.V.',               en:'Received from A.V.',          doc:'recibo'},
+  {sec:7, b:137, pt:'cartão branco',                en:'white card',                  doc:'kenji'},
+  {sec:13,b:0,   pt:'caderneta de poupança',        en:'savings passbook',            doc:'caderneta'},
+  {sec:13,b:9,   pt:'regime de intervenção extrajudicial', en:'special administration', doc:'intervencao'},
+  {sec:14,b:176, pt:'Banco Andrade',                en:'Banco Andrade',               doc:'felipe'},
+  {sec:17,b:7,   pt:'cartão branco, liso',          en:'plain white card',            doc:'anonimo1'},
+  {sec:19,b:71,  pt:'LEI BEATRIZ',                  en:"BEATRICE'S LAW",              doc:'tv'},
+  {sec:19,b:79,  pt:'Carteira Cidadã',              en:'Citizen Wallet',              doc:'carteira'},
+  {sec:19,b:173, pt:'marca-texto amarelo',          en:'yellow highlighter',          doc:'contab2'},
+  {sec:22,b:101, pt:'cartão branco, liso',          en:'white card, smooth',          doc:'anonimo2'},
+  {sec:26,b:171, pt:'Comunicado', en:'Notice',     doc:'carteirabloq'},
+  {sec:34,b:22,  pt:'Roberto Salles',               en:'Robert Salles',               doc:'salles'},
+  {sec:34,b:132, pt:'apagou o quadro inteiro',      en:'wiped the whole board clean', doc:'lousa'},
+  {sec:38,b:118, pt:'cartão de visita',             en:'business card',               doc:'brandao'},
+  {sec:40,b:3,   pt:'lacre de cera vermelha',       en:'seal of red wax',             doc:'envelope'},
+  {sec:40,b:106, pt:'Doze palavras em inglês',      en:'Twelve words in English',     doc:'carta'}
+);
+// palavras de verdade, da lista BIP39 em inglês (não formam carteira nenhuma: a soma de verificação não fecha)
+const IMV_WORDS = {
+  davi:   ['sugar','harvest','clay','brick','river','coffee','rural','cement','family','garden','salt','winter'],
+  arthur: ['patient','spring','wheel','door','silver','trust','window','balance','bread','anchor','gentle','dawn']
+};
+const imvFlip = (front, back, cls='') => `<div class="flip ${cls}" role="button" tabindex="0" aria-label="${imvT('Virar o cartão','Flip the card')}"><div class="fi"><div class="ff">${front}</div><div class="fb">${back}</div></div></div><p class="hint">${imvT('Toque no cartão para virar.','Tap the card to flip it.')}</p>`;
+const imvFlipInit = el => el.querySelectorAll('.flip').forEach(f => { const t = () => f.classList.toggle('on'); f.onclick = t; f.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); t(); } }; });
+const imvDoor = (w=18) => `<svg width="${w}" height="${w}" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v13h8V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>`;
+function imvWallet(blocked){
+  const P = (pt,en) => imvT(pt,en);
+  const cats = [[P('Alimentação básica','Basic groceries'),1,'🍚'],[P('Medicamentos','Medicine'),1,'💊'],[P('Gás de cozinha','Cooking gas'),1,'🔥'],[P('Transporte público','Public transit'),1,'🚌'],
+                [P('Livros','Books'),0,'📚'],[P('Passagem interestadual','Intercity bus'),0,'🧳'],[P('Saque em papel','Cash withdrawal'),0,'💵'],[P('Feira livre','Street market'),0,'🧺']];
+  return {h: `<div class="phone"><div class="scr" id="cc-scr"></div></div>`, init: el => {
+    const scr = el.querySelector('#cc-scr');
+    const top = `<div class="ccbar"><span>9:41</span><span>${P('GOVERNO FEDERAL','FEDERAL GOVERNMENT')}</span><span>▮▮▮</span></div>`;
+    const head = `<div class="cchead"><div class="cclogo">${imvDoor(20)}</div><div><b>${P('Carteira Cidadã','Citizen Wallet')}</b><small>${P('Seu dinheiro, protegido.','Your money, protected.')}</small></div></div>`;
+    const view = {
+      splash: () => `${top}<div class="ccsplash"><div class="cclogo big">${imvDoor(44)}</div><b>${P('Carteira Cidadã','Citizen Wallet')}</b><span>${P('Seu dinheiro, protegido.','Your money, protected.')}</span><small>${P('Fechamos a porta do crime. Abrimos a porta da cidadania.','We closed the door to crime. We opened the door to citizenship.')}</small></div>`,
+      home: () => `${top}${head}<div class="ccnote">🔔 ${P('Seu Auxílio Emergencial foi creditado. Válido até 23/12.','Your Emergency Aid has been deposited. Valid until 12/23.')}</div>
+        <div class="ccbal"><small>${P('Saldo disponível','Available balance')}</small><b>R$ 600,00</b><small>${P('Válido até 23/12 · uso em estabelecimentos credenciados','Valid until 12/23 · participating merchants only')}</small></div>
+        <div class="ccbtns"><button data-v="pay">${P('Pagar com QR','Pay by QR')}</button><button data-v="ext">${P('Extrato','Statement')}</button><button data-v="cat">${P('Onde posso usar','Where can I use it')}</button></div>
+        <div class="ccfoot">${P('Seu dinheiro, protegido.','Your money, protected.')}</div>`,
+      cat: () => `${top}${head}<div class="cct">${P('Categorias','Categories')}</div><div class="cccats">${cats.map(([n,ok,i]) => `<div class="${ok?'ok':'no'}"><span>${i}</span>${n}<em>${ok?'✓':'✕'}</em></div>`).join('')}</div><button class="ccback" data-v="home">← ${P('Voltar','Back')}</button>`,
+      pay: () => `${top}${head}<div class="cct">${P('O que você está comprando?','What are you buying?')}</div><div class="cccats pick">${cats.map(([n,ok,i],k) => `<button data-k="${k}"><span>${i}</span>${n}</button>`).join('')}</div><div id="cc-msg" class="ccmsg" hidden></div><button class="ccback" data-v="home">← ${P('Voltar','Back')}</button>`,
+      ext: () => `${top}${head}<div class="cct">${P('Extrato','Statement')}</div><div class="ccext"><div><span>${P('Auxílio Emergencial','Emergency Aid')}</span><b class="pos">+ 600,00</b></div><div><span>${P('Validade do saldo','Balance expiry')}</span><b>23/12</b></div><div><span>${P('Rendimento','Interest')}</span><b>0,00</b></div></div><p class="ccsm">${P('Saldo não utilizado até a data de validade retorna ao Tesouro Nacional.','Any balance not used by the expiry date returns to the National Treasury.')}</p><button class="ccback" data-v="home">← ${P('Voltar','Back')}</button>`,
+      bloq: () => `${top}${head}<div class="cclock"><div class="pad">🔒</div><b>${P('Carteira bloqueada','Wallet frozen')}</b>
+        <p>${P('Por determinação judicial (Processo nº 50xxxxx-xx, Justiça Federal da 3ª Região), sua Carteira foi bloqueada preventivamente em razão de registro de geolocalização em área de prática de comércio ilícito, em 17/2, entre 10h e 11h.','By court order (Case No. 50xxxxx-xx, Federal Court, 3rd Region), your Wallet has been preemptively frozen due to a geolocation record in an area of illegal commercial activity on Feb. 17, between 10 and 11 a.m.')}</p>
+        <p>${P('Para contestar, compareça a uma agência credenciada com documento de identidade.','To contest, visit an authorized branch with a photo ID.')}</p>
+        <div class="ccbal grey"><small>${P('Saldo','Balance')}</small><b>R$ •••,••</b></div><button data-v="try">${P('Tentar pagar mesmo assim','Try to pay anyway')}</button><div id="cc-msg" class="ccmsg" hidden></div></div><div class="ccfoot">${P('Seu dinheiro, protegido.','Your money, protected.')}</div>`
+    };
+    const go = v => { scr.innerHTML = view[v](); scr.dataset.v = v; };
+    scr.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.v === 'try'){ const m = scr.querySelector('#cc-msg'); m.hidden = false; m.className = 'ccmsg no'; m.textContent = P('Operação não permitida. Carteira bloqueada.','Transaction not allowed. Wallet frozen.'); return; }
+      if (b.dataset.v) return go(b.dataset.v);
+      if (b.dataset.k !== undefined){
+        const [n, ok] = cats[+b.dataset.k], m = scr.querySelector('#cc-msg'); m.hidden = false;
+        m.className = 'ccmsg ' + (ok ? 'ok' : 'no');
+        m.textContent = ok ? P(`Aprovado: ${n}. Aponte a câmera para o QR do caixa.`, `Approved: ${n}. Point your camera at the register's QR code.`)
+                           : P(`Categoria não autorizada: ${n}. Seu dinheiro, protegido.`, `Category not authorized: ${n}. Your money, protected.`);
+      }
+    };
+    go('splash'); IMV.timer = setTimeout(() => { if (scr.dataset.v === 'splash') go(blocked ? 'bloq' : 'home'); }, reduced.matches ? 300 : 1600);
+  }};
+}
+function imvBook(pages, w){ // páginas com setas
+  return {h: `<div class="pbook ${w||''}"><div class="pg" id="pb-pg"></div><div class="pnav"><button type="button" id="pb-p" aria-label="${imvT('Página anterior','Previous page')}">‹</button><span id="pb-n"></span><button type="button" id="pb-x" aria-label="${imvT('Próxima página','Next page')}">›</button></div></div>`,
+    init: el => { let i = 0; const draw = () => { el.querySelector('#pb-pg').innerHTML = pages[i]; el.querySelector('#pb-n').textContent = `${i+1} / ${pages.length}`;
+      el.querySelector('#pb-p').disabled = i === 0; el.querySelector('#pb-x').disabled = i === pages.length-1; };
+      el.querySelector('#pb-p').onclick = () => { if (i) { i--; draw(); } }; el.querySelector('#pb-x').onclick = () => { if (i < pages.length-1){ i++; draw(); } }; draw(); }};
+}
+function imvContab(adv){
+  const P = (pt,en) => imvT(pt,en);
+  const paras = adv ? [
+    [0, P('Capítulo 11 — Redução ao valor recuperável','Chapter 11 — Impairment of assets'), 'h'],
+    [1, P('Nenhum ativo pode permanecer registrado por valor superior ao que dele se pode recuperar, seja pelo uso, seja pela venda.','No asset may be carried at more than can be recovered from it, whether through use or through sale.')],
+    [0, P('O teste deve ser feito sempre que houver indício de perda: queda relevante do valor de mercado, mudança adversa no ambiente econômico ou evidência de que o ativo está obsoleto ou fisicamente danificado.','The test must be performed whenever there is an indication of loss: a significant drop in market value, an adverse change in the economic environment, or evidence that the asset is obsolete or physically damaged.')],
+    [1, P('O reconhecimento da perda não é uma opinião sobre o passado; é o registro honesto do presente.','Recognizing a loss is not an opinion about the past; it is an honest record of the present.')],
+    [0, P('11.4 Continuidade operacional','11.4 Going concern'), 'h'],
+    [0, P('As demonstrações são elaboradas presumindo que a entidade continuará operando no futuro previsível.','Financial statements are prepared on the assumption that the entity will continue operating for the foreseeable future.')],
+    [1, P('Quando houver dúvida relevante sobre essa capacidade, a dúvida deve ser divulgada. Omiti-la não a elimina.','When there is significant doubt about that ability, the doubt must be disclosed. Leaving it out does not make it go away.')],
+    [0, P('Eventos subsequentes que evidenciem condições existentes na data do balanço exigem ajuste; os demais, apenas divulgação.','Subsequent events that provide evidence of conditions existing at the balance sheet date require adjustment; others require disclosure only.')]
+  ] : [
+    [0, P('Capítulo 4 — Ativo, passivo e patrimônio','Chapter 4 — Assets, liabilities and equity'), 'h'],
+    [1, P('Ativo é um recurso controlado pela entidade, resultante de eventos passados, do qual se espera que fluam benefícios econômicos futuros.','An asset is a resource controlled by the entity as a result of past events, from which future economic benefits are expected to flow.')],
+    [0, P('Note-se que a definição exige controle, e não propriedade. O que a entidade possui, mas não controla, não é seu ativo.','Note that the definition requires control, not ownership. What the entity owns but does not control is not its asset.')],
+    [1, P('Passivo é uma obrigação presente, cuja liquidação resultará em saída de recursos.','A liability is a present obligation whose settlement will result in an outflow of resources.')],
+    [0, P('4.3 Essência sobre a forma','4.3 Substance over form'), 'h'],
+    [1, P('A contabilidade registra o que a operação é, e não o nome que as partes lhe deram.','Accounting records what a transaction is, not what the parties chose to call it.')],
+    [0, P('4.4 Prudência','4.4 Prudence'), 'h'],
+    [0, P('Diante de duas estimativas igualmente defensáveis, adota-se a que resulta no menor valor para o patrimônio.','Given two equally defensible estimates, adopt the one that results in the lower value for equity.')]
+  ];
+  return {h: `<div class="tb"><div class="tbhead">${adv ? P('CONTABILIDADE AVANÇADA','ADVANCED ACCOUNTING') : P('CONTABILIDADE INTERMEDIÁRIA','INTERMEDIATE ACCOUNTING')} · ${adv?'287':'94'}</div>
+      ${paras.map(([hl,t,k]) => k==='h' ? `<h5>${t}</h5>` : `<p class="${hl?'hl':''}">${hl?'<mark>':''}${t}${hl?'</mark>':''}</p>`).join('')}
+      ${adv ? `<span class="tbmar hand">✓</span>` : `<span class="tbmar hand">!</span>`}</div>
+    <div class="btns"><button type="button" id="tb-hl">${P('Tirar o marca-texto','Hide the highlighter')}</button></div>
+    <p class="cap">${P('O livro da Dani. Ela grifa com a precisão de quem faz isso há anos.','Dani\'s book. She highlights with the precision of someone who\'s been doing it for years.')}</p>`,
+    init: el => { const b = el.querySelector('#tb-hl'), tb = el.querySelector('.tb'); b.onclick = () => { tb.classList.toggle('nohl'); b.textContent = tb.classList.contains('nohl') ? P('Ver o que ela grifou','Show what she highlighted') : P('Tirar o marca-texto','Hide the highlighter'); }; }};
+}
+function imvLetter(){
+  const b = books[IMV.lang || R.ed]; if (!b) return '';
+  const s = b.sections[40].blocks, strip = x => inline(x.replace(/^\*|\*$/g, ''));
+  const out = [s[10]].concat(s.slice(28, 106).filter(x => x.k === 'p' && /^\*/.test(x.x) && /\*$/.test(x.x)));
+  return out.map((x,i) => `<p${i===0?' class="salut"':''}>${strip(x.x)}</p>`).join('');
+}
+Object.assign(IMV_DOCS, {
+  coletivo: () => ({t: imvT('O cartão do Coletivo','The Collective\'s card'), h: imvFlip(
+      `<div class="bc"><b class="bcmain">${imvT('COLETIVO COMUM','COMMONS COLLECTIVE')}</b><span class="hand ink-b">${imvT('Rua das Palmeiras · Santa Cecília','Rua das Palmeiras · Santa Cecília')}</span></div>`,
+      `<div class="bc back"><span class="hand ink-b">${imvT('sábado','Saturday')}</span></div>`) +
+      `<p class="cap">${imvT('“A gente gosta de gente que fala.”','“We like people who speak up.”')}</p>`, init: imvFlipInit}),
+  kenji: () => ({t: imvT('Um cartão sem nome','A card with no name'), h: imvFlip(
+      `<div class="bc"><span class="hand bcnum">+55 11 9▒▒▒▒-▒▒▒▒</span></div>`, `<div class="bc back"></div>`) +
+      `<p class="cap">${imvT('Sem nome, sem logotipo. Só um número, à mão.','No name, no logo. Just a number, by hand.')}</p>`, init: imvFlipInit}),
+  felipe: () => ({t: imvT('Banco Andrade','Banco Andrade'), h: imvFlip(
+      `<div class="bc"><span class="gold">A</span><b class="bcmain gold">BANCO ANDRADE</b><small>${imvT('Private · Patrimônio','Private · Wealth')}</small></div>`,
+      `<div class="bc back"><span class="hand ink-k">Felipe — (11) 9▒▒▒▒-▒▒▒▒</span></div>`) +
+      `<p class="cap">${imvT('Relevo dourado na frente. Tinta de caneta-tinteiro no verso.','Gold embossing on the front. Fountain-pen ink on the back.')}</p>`, init: imvFlipInit}),
+  anonimo1: () => ({t: imvT('Um cartão na caixa de correio','A card in the mail slot'), h: imvFlip(
+      `<div class="bc"><span class="hand ink-d small">${imvT('Quando a senhora decidir fechar, há quem pague pelo que a senhora sabe fazer, e em outro lugar.','When you decide to close, there are people who would pay for what you know how to do—somewhere else.')}</span></div>`, `<div class="bc back"></div>`) +
+      `<p class="cap">${imvT('Sem timbre, sem nome, sem assinatura.','No letterhead, no name, no signature.')}</p>`, init: imvFlipInit}),
+  anonimo2: () => ({t: imvT('Uma linha só','A single line'), h: imvFlip(
+      `<div class="bc"><span class="hand ink-d">${imvT('Ele não vai vir. Está esperando que você vá.','He isn\'t coming. He\'s waiting for you to go.')}</span></div>`, `<div class="bc back"></div>`) +
+      `<p class="cap">${imvT('Letra pequena, inclinada, antiga.','A small, slanted, old-fashioned hand.')}</p>`, init: imvFlipInit}),
+  salles: () => ({t: imvT('Um cartão amassado','A crumpled card'), h: imvFlip(
+      `<div class="bc crumple"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1l13 5v10c0 9-6 15-13 17C8 31 2 25 2 16V6z" fill="none" stroke="#333" stroke-width="2"/><path d="M9 14h12M15 8v18" stroke="#333" stroke-width="1.5"/></svg>
+        <b class="bcmain">${imvT('Roberto Salles','Robert Salles')}</b><small>${imvT('Inspetor · Departamento de Narcóticos','Inspector · Narcotics Division')}</small><small>${imvT('Polícia Civil','Civil Police')}</small><span class="hand ink-b">(11) 9▒▒▒▒-▒▒▒▒</span></div>`, `<div class="bc back crumple"></div>`) +
+      `<p class="cap">${imvT('“Era educado. Não pareceu dos que vêm mandados.”','“He was polite. Didn\'t seem like the kind who gets sent.”')}</p>`, init: imvFlipInit}),
+  brandao: () => ({t: imvT('Um cartão cor de marfim','An ivory card'), h: imvFlip(
+      `<div class="bc ivory"><b class="bcmain sm">${imvT('DR. OTÁVIO BRANDÃO','OCTAVIO BRANDAO')}</b></div>`,
+      `<div class="bc ivory back"><span class="hand ink-d small">${imvT('Estou longe. Volto assim que puder; vai levar uns dias.<br>Dê corda.<br>O. B.','I\'m far away. I\'ll come back as soon as I can; it will take a few days.<br>Wind it.<br>O.B.')}</span></div>`, 'start') +
+      `<p class="cap">${imvT('Uma letra que ela já tinha visto em recibos.','A hand she had seen before on receipts.')}</p>`, init: imvFlipInit}),
+  recibo: () => ({t: imvT('O recibo','The receipt'), h: `
+    <div class="rcpt"><div class="rc back"><div class="rch"><b>${imvT('RECIBO','RECEIPT')}</b><span>R$ 190,00</span></div><p class="hand carbon">${imvT('Recebi de A.V. a quantia de cento e noventa reais referente a um lenço de seda pura, cor cinza.','Received from A.V. the sum of one hundred ninety reais for one pure silk scarf, gray.')}</p><span class="rcv">${imvT('2ª via','copy')}</span></div>
+      <div class="rc top" id="rc-top"><div class="rch"><b>${imvT('RECIBO','RECEIPT')}</b><span>R$ 190,00</span></div><p class="hand ink-b crook">${imvT('Recebi de A.V. a quantia de cento e noventa reais referente a um lenço de seda pura, cor cinza.','Received from A.V. the sum of one hundred ninety reais for one pure silk scarf, gray.')}</p><span class="rcv">${imvT('1ª via','original')}</span></div></div>
+    <div class="btns"><button type="button" id="rc-go">${imvT('Destacar a 1ª via','Tear off the top copy')}</button></div>
+    <p class="cap">${imvT('A segunda ficou no bloco, presa pelo carbono.','The second stayed in the book, under the carbon.')}</p>`,
+    init: el => { el.querySelector('#rc-go').onclick = e => { el.querySelector('#rc-top').classList.toggle('gone'); e.target.textContent = el.querySelector('#rc-top').classList.contains('gone') ? imvT('Pôr de volta','Put it back') : imvT('Destacar a 1ª via','Tear off the top copy'); }; }}),
+  caderneta: () => { const H = `<tr><th>${imvT('Data','Date')}</th><th>${imvT('Histórico','Entry')}</th><th>${imvT('Valor','Amount')}</th><th>${imvT('Saldo','Balance')}</th></tr>`;
+    const st = (txt, c='') => `<span class="stamp ${c}">${txt}</span>`;
+    const pg = (cur, rows, note) => `<div class="pb-cur">${cur}</div><table class="pbt">${H}${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>${note||''}`;
+    const D = imvT('DEP','DEP'), J = imvT('JUROS','INT');
+    const pages = [
+      `<div class="pb-cover"><b>${imvT('COOPERATIVA DE CRÉDITO RURAL','FARMERS\' CREDIT UNION')}</b><span>RIO DAS FLORES</span><div class="pb-cap">${imvT('CADERNETA DE POUPANÇA','SAVINGS PASSBOOK')}</div><small>${imvT('Titular','Holder')}: ANTÔNIO DUARTE · ${imvT('Cooperado desde','Member since')} 1984</small></div>`,
+      pg('CRUZADO · Cz$', [['15/03/88',D,'2.000,00','2.000,00'],['15/04/88',D,'2.000,00','4.000,00'],['30/04/88',J,'412,00','4.412,00'],['16/05/88',D,'2.500,00','6.912,00']], st('COOP. CRÉD. RURAL · RIO DAS FLORES')),
+      pg('CRUZADO NOVO · NCz$', [['16/01/89',imvT('CONVERSÃO','CONVERSION'),'Cz$ 1.000 = NCz$ 1','48,20'],['15/02/89',D,'30,00','78,20'],['28/02/89',J,'23,10','101,30']], st(imvT('CORTARAM TRÊS ZEROS','THREE ZEROS CUT'),'red')),
+      pg('CRUZEIRO · Cr$', [['16/03/90',imvT('PADRÃO NOVO','NEW STANDARD'),'NCz$ 1 = Cr$ 1','2.904,00'],['16/04/90',D,'500,00','3.404,00'],['15/05/90',D,'500,00','3.904,00']], st(imvT('MP 168 · SAQUE LIMITADO','MP 168 · WITHDRAWALS CAPPED'),'red')),
+      pg('CRUZEIRO REAL · CR$', [['02/08/93',imvT('CONVERSÃO','CONVERSION'),'Cr$ 1.000 = CR$ 1','312,40'],['16/09/93',D,'800,00','1.112,40'],['15/10/93',D,'1.200,00','2.312,40']], st(imvT('CORTARAM TRÊS ZEROS','THREE ZEROS CUT'),'red')),
+      pg('REAL · R$', [['01/07/94',imvT('CONVERSÃO','CONVERSION'),'CR$ 2.750 = R$ 1','480,00'],['15/07/94',D,'50,00','530,00'],['15/08/94',D,'50,00','580,00']], st(imvT('MOEDA NOVA','NEW CURRENCY'))),
+      pg('REAL · R$', [['',imvT('SALDO ANTERIOR','BALANCE FWD'),'','10.603,00'],['05/··',D,'300,00','10.903,00'],['10/··',imvT('SAQUE · LUZ','WDL · POWER BILL'),'197,00','10.706,00'],['10/··',imvT('SAQUE · LUZ','WDL · POWER BILL'),'201,00','10.505,00'],['10/··',imvT('SAQUE · LUZ','WDL · POWER BILL'),'193,00','<b>10.312,00</b>']],
+         `<p class="pb-note hand">${imvT('trinta e oito anos','thirty-eight years')}</p>`)
+    ];
+    const bk = imvBook(pages, 'blue');
+    return {t: imvT('A caderneta de Seu Antônio','Anthony\'s passbook'), h: bk.h + `<p class="cap">${imvT('Cada vez que o país mudava de moeda, os números continuavam os mesmos e passavam a comprar menos.','Every time the country changed currencies, the numbers stayed the same and bought less.')}</p>`, init: bk.init}; },
+  intervencao: () => ({t: imvT('A folha na porta de aço','The notice on the steel door'), h: `
+    <div class="notice tape"><h4>${imvT('BANCO CENTRAL · COMUNICADO','CENTRAL BANK · NOTICE')}</h4>
+      <p>${imvT('A COOPERATIVA DE CRÉDITO RURAL DE RIO DAS FLORES encontra-se sob <b>regime de intervenção extrajudicial</b>.','The RIO DAS FLORES FARMERS\' CREDIT UNION has been placed under <b>special administration</b>.')}</p>
+      <p>${imvT('Todas as operações estão suspensas. Os depositantes serão informados <i>oportunamente</i> sobre os procedimentos de ressarcimento, <i>nos termos da legislação vigente</i>.','All operations are suspended. Depositors will be informed <i>in due course</i> of reimbursement procedures, <i>in accordance with applicable law</i>.')}</p></div>
+    <p class="cap">${imvT('Ele leu três vezes. Entendeu “suspensas”. Entendeu “oportunamente”.','He read it three times. He understood “suspended.” He understood “in due course.”')}</p>`}),
+  tv: () => ({t: imvT('Jornal da noite','Evening news'), h: `
+    <div class="tv"><div class="tvscr"><span class="tvbug">PLANETA</span><span class="tvlive">${imvT('AO VIVO','LIVE')}</span>
+      <svg class="tvman" viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="26" r="14" fill="#3a3f4a"/><path d="M20 80c2-22 14-32 30-32s28 10 30 32z" fill="#2a2f3a"/><path d="M47 48l3 14 3-14z" fill="#7a1d1d"/></svg>
+      <div class="tvq">${imvT('“Fechamos hoje a porta do crime. E abrimos a porta da cidadania.”','“Tonight we close the door to crime. And we open the door to citizenship.”')}</div>
+      <div class="tvl3">${imvT('LEI BEATRIZ','BEATRICE\'S LAW')}</div>
+      <div class="tvtick"><span>${imvT('MEDIDA PROVISÓRIA PROÍBE CORRETORAS DE CRIPTOMOEDAS · GOVERNO LANÇA MOEDA DIGITAL NACIONAL · BANCOS NÃO PODEM ENVIAR RECURSOS A EMPRESAS DO SETOR · ','EMERGENCY DECREE BANS CRYPTO EXCHANGES · GOVERNMENT LAUNCHES NATIONAL DIGITAL CURRENCY · BANKS BARRED FROM SENDING FUNDS TO THE SECTOR · ')}</span></div></div></div>
+    <p class="cap">${imvT('A tarja a Planeta pôs por conta própria.','Planeta added the banner on its own.')}</p>`}),
+  carteira: () => { const w = imvWallet(false); return {t: imvT('Carteira Cidadã','Citizen Wallet'), h: w.h + `<p class="cap">${imvT('Toque nos botões. É um aplicativo.','Tap the buttons. It\'s an app.')}</p>`, init: w.init}; },
+  carteirabloq: () => { const w = imvWallet(true); return {t: imvT('Carteira Cidadã — Comunicado','Citizen Wallet — Notice'), h: w.h, init: w.init}; },
+  contab1: () => { const c = imvContab(false); return {t: imvT('Contabilidade Intermediária','Intermediate Accounting'), h: c.h, init: c.init}; },
+  contab2: () => { const c = imvContab(true); return {t: imvT('Contabilidade Avançada','Advanced Accounting'), h: c.h, init: c.init}; },
+  lousa: () => ({t: imvT('O quadro da Dani','Dani\'s board'), h: `
+    <div class="chalk"><div class="chl">${imvT('1 PÃO = R$ 40 (PAPEL) = 1/4 DE SACO DE CIMENTO = 0,000004 BTC','1 LOAF = R$40 (CASH) = 1/4 BAG OF CEMENT = 0.000004 BTC')}</div>
+      <label class="chs">${imvT('Quantos pães?','How many loaves?')} <input type="range" min="1" max="100" value="1" id="ch-n"> <b id="ch-v">1</b></label>
+      <div class="chr" id="ch-r"></div></div>
+    <p class="cap">${imvT('Uma linha só, atravessando todas as colunas.','A single line, straight across every column.')}</p>`,
+    init: el => { const n = el.querySelector('#ch-n'), f = (v,d) => v.toLocaleString((IMV.lang||R.ed)==='en'?'en-US':'pt-BR',{maximumFractionDigits:d});
+      const up = () => { const k = +n.value; el.querySelector('#ch-v').textContent = k;
+        el.querySelector('#ch-r').innerHTML = `<div>${imvT('papel','cash')}<b>R$ ${f(40*k,0)}</b></div><div>${imvT('cimento','cement')}<b>${f(k/4,2)} ${imvT('saco(s)','bag(s)')}</b></div><div>bitcoin<b>${f(0.000004*k,6)} BTC</b></div><div>sats<b>${f(400*k,0)}</b></div>`; };
+      n.oninput = up; up(); }}),
+  envelope: () => ({t: imvT('O envelope','The envelope'), h: `
+    <div class="env" id="env"><div class="envb"><span class="hand envto">${imvT('Pra moça do relojoeiro','For the watchmaker\'s girl')}</span></div><button type="button" class="seal" id="env-s" aria-label="${imvT('Romper o lacre','Break the seal')}">${imvDoor(26)}</button>
+      <div class="envin hand"><p>${imvT('Isabela,','Isabella,')}</p><p>${imvT('Se o Otávio te entregou isto, é porque eu não posso entregar.','If Octavio has given you this, it\'s because I can\'t.')}</p></div></div>
+    <p class="hint" id="env-h">${imvT('Toque no lacre.','Tap the seal.')}</p>`,
+    init: el => { el.querySelector('#env-s').onclick = () => { el.querySelector('#env').classList.add('open'); el.querySelector('#env-h').textContent = imvT('Papel de seda, dobrado em três.','Tissue paper, folded in three.'); }; }}),
+  carta: () => ({t: imvT('A carta','The letter'), wide: true, h: `
+    <div class="letter hand">${imvLetter()}<p class="sig">A.</p><hr>
+      <ol class="lw">${IMV_WORDS.arthur.map(w => `<li><span>${w}</span></li>`).join('')}</ol></div>
+    <p class="cap">${imvT('Ela as leu uma vez. Não as leu de novo.','She read them once. She didn\'t read them again.')}</p>`}),
+  palavras: () => ({t: imvT('A folha do Davi','David\'s sheet'), h: `
+    <div class="words hand" id="pw">${IMV_WORDS.davi.map((w,i) => `<button type="button" class="pw"><span>${i+1}.</span><i>${w}</i></button>`).join('')}</div>
+    <div class="btns"><button type="button" id="pw-all">${imvT('Mostrar todas','Show all')}</button></div>
+    <p>${imvT('Doze palavras comuns, tiradas de uma lista de 2.048. Elas não guardam as moedas: elas são a chave. Quem tem as palavras, tem tudo. Quem perde as palavras, perde tudo. Não existe "esqueci minha senha", nem banco para ligar.','Twelve ordinary words, drawn from a list of 2,048. They don\'t hold the coins: they are the key. Whoever has the words has everything. Whoever loses the words loses everything. There is no "forgot my password," and no bank to call.')}</p>
+    <p class="cap">${imvT('Toque numa palavra para ler. Escritas à mão, nunca numa foto.','Tap a word to read it. Written by hand, never in a photo.')}</p>`,
+    init: el => { el.querySelectorAll('.pw').forEach(b => b.onclick = () => b.classList.toggle('on')); el.querySelector('#pw-all').onclick = () => el.querySelectorAll('.pw').forEach(b => b.classList.add('on')); }})
+});
+/* abrir um documento (do texto, da aba Documentos ou do painel do autor) */
+async function imvOpen(key, l){
+  const mk = IMV_DOCS[key]; if (!mk) return;
+  IMV.lang = l || R.ed || lang;
+  if (key === 'carta'){ try { await loadBook(IMV.lang); } catch(e){} }
+  const d = mk(), dlg = $('#imv-doc');
+  dlg.classList.toggle('wide', !!d.wide);
+  $('#imv-doc-t').textContent = d.t;
+  const b = $('#imv-doc-b'); b.innerHTML = d.h; b.scrollTop = 0;
+  if (reduced.matches) b.querySelectorAll('.imv-bal').forEach(g => g.classList.add('still'));
+  if (d.init) d.init(b);
+  $('#imv-doc-x').setAttribute('aria-label', UI[IMV.lang].imvClose);
+  if (!dlg.open) dlg.showModal();
+}
+function imvTitle(key, l){ const o = IMV.lang; IMV.lang = l; try { return IMV_DOCS[key]().t; } catch(e){ return key; } finally { IMV.lang = o; } }
+// lista dos documentos, um por chave, na ordem em que aparecem no livro
+function imvList(){ const seen = new Set(); return IMV_LINKS.slice().sort((a,b) => a.sec - b.sec || a.b - b.b).filter(l => !seen.has(l.doc) && seen.add(l.doc)); }
+function imvChap(l, sec){ const b = books[l], s = b && b.sections[sec]; return s ? (s.type==='chapter' ? `${UI[l].chapter} ${s.num}` : s.title) : ''; }
+function imvCards(l, maxSec){
+  return imvList().filter(x => x.sec <= maxSec).map(x => `<li><button type="button" data-doc="${x.doc}"><b>${esc(imvTitle(x.doc, l))}</b><span>${esc(imvChap(l, x.sec))}</span></button></li>`).join('');
+}
+// aba "Documentos" no sumário: só os dos capítulos que o leitor já alcançou
+function buildDocs(){
+  const k = 'imvmax.' + R.ed, max = store.get(k, 0), html = imvCards(R.ed, max);
+  $('#docs-list').innerHTML = html; $('#docs-empty').hidden = !!html;
+  $('#docs-empty').textContent = UI[R.ed].docsEmpty;
+}
+$('#docs-list').addEventListener('click', e => { const b = e.target.closest('button[data-doc]'); if (b) imvOpen(b.dataset.doc); });
+// galeria completa: antemanha.pages.dev/?docs=pt (ou en). Aberta pelo painel do autor.
+async function imvGallery(l){
+  await loadBook(l).catch(()=>{});
+  $('#imv-gal-t').textContent = l === 'en' ? 'Immersive reading — all documents' : 'Leitura imersiva — todos os documentos';
+  $('#imv-gal-l').innerHTML = imvCards(l, 999);
+  $('#imv-gal').showModal();
+  $('#imv-gal-l').onclick = e => { const b = e.target.closest('button[data-doc]'); if (b) imvOpen(b.dataset.doc, l); };
+}
+$('#imv-gal-x').addEventListener('click', () => $('#imv-gal').close());
+{ const g = (new URLSearchParams(location.search).get('docs') || '').toLowerCase(); if (g === 'pt' || g === 'en') setTimeout(() => imvGallery(g), 300); }
 
 applyPrefs();
 applyUI();

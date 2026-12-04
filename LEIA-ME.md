@@ -123,3 +123,26 @@ Quando ligado:
 - **Documentos:** palavras sublinhadas com ◦ abrem cartões: a lata, o caderno, o relógio de bolso, a moeda digital, o saquinho, o telão de Tóquio, o Plano Cruzado, a blockchain (interativa), a ordem do ouro de 1933, a Carteira Cidadã, as doze palavras (escondidas), a pedra de Yap, o papelão da feira e o hashrate (contador). Nenhum conta o que vai acontecer.
 
 Tudo isso fica no fim do `index.html`, nas listas `IMV_MOOD` (cores), `IMV_FX` (cenas, por número de parágrafo), `IMV_LINKS` (palavras) e `IMV_DOCS` (cartões). Os números de parágrafo valem para PT e EN.
+
+### Documentos (versão 2)
+
+São 31 documentos. Os novos:
+
+- **Interativos:**
+  - o **aplicativo da Carteira Cidadã**, com o slogan "Seu dinheiro, protegido.": abertura, saldo, extrato, onde pode usar e pagar com QR (recusa as categorias proibidas); no cap. 24 aparece a tela bloqueada;
+  - a **caderneta de Seu Antônio**, para folhear de Cz$ a R$, até o saldo de R$ 10.312,00;
+  - o **recibo de A.V.**, em que dá para destacar a 1ª via e ver o carbono;
+  - o **envelope com o lacre**, que se rompe ao toque;
+  - o **quadro da Dani**, que converte pães em real de papel, cimento e bitcoin;
+  - a **folha do Davi**, com as palavras reveladas uma a uma.
+- **Cartões que viram ao toque:** o do Coletivo, o de Arthur para Kenji, o de Felipe (Banco Andrade), os dois anônimos, o do inspetor Salles e o do Dr. Otávio Brandão.
+- **Livros da Dani:** uma página de cada livro de Contabilidade, com o que ela grifou (dá para tirar o marca-texto).
+- **Avisos e TV:** a folha na porta da cooperativa e o jornal da noite com a tarja LEI BEATRIZ.
+- **A carta de Arthur na íntegra:** é montada do próprio texto do capítulo 35 e termina com as doze palavras. Aparece só no fim da carta.
+
+As doze palavras do Davi e as de Arthur são palavras reais da lista BIP39 (em `IMV_WORDS`). Elas não formam carteira nenhuma, porque a soma de verificação não fecha.
+
+Onde ver:
+
+- **Aba "Documentos" no Sumário do leitor:** mostra só os documentos dos capítulos que a pessoa já alcançou.
+- **Galeria completa:** antemanha.pages.dev/?docs=pt (ou ?docs=en). Os botões estão no painel do autor, em "Documentos da leitura imersiva".

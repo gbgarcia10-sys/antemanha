@@ -56,6 +56,7 @@ h2{font:600 13px/1.3 system-ui;letter-spacing:.06em;text-transform:uppercase;col
 .quote span{color:var(--soft);font-size:13.5px}
 h2.sep{margin-top:34px;color:var(--ink)}
 .note{margin-top:26px;color:var(--soft);font-size:14px;max-width:44em}
+.docl{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 24px}.docl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--soft)}
 @media (max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.8em}.row .bar{grid-column:1/-1;grid-row:2}}
 </style>
@@ -131,6 +132,8 @@ function render(){
     html += `<div class="tr"><span class="t"><i>${esc(s.num || '·')}</i>${esc(s.title)}</span><span class="pn"><b>${v}</b></span><span class="pg">${media}</span><span class="pf">${fim}</span></div>`;
   });
   html += `<div class="tr end"><span class="t"><i>✓</i>${ed==='pt'?'Terminaram o livro':'Finished the book'}</span><span class="pn"><b>${finished}</b></span><span class="pg"></span><span class="pf"></span></div></div>`;
+  html += `<h2 class="sep">Documentos da leitura imersiva</h2><p class="note">Todos os cartões, recibos, o aplicativo, a caderneta, a carta e os outros documentos, numa lista só. Abre em outra aba.</p>
+    <div class="docl"><a href="/?docs=pt" target="_blank" rel="noopener">Ver todos em português</a><a href="/?docs=en" target="_blank" rel="noopener">Ver todos em inglês</a></div>`;
   out.innerHTML = html;
 }
 document.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => {
