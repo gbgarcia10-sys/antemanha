@@ -297,6 +297,19 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:700px){.nav{display:none}}
 .foot-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px 8px}
 .prog{display:grid;gap:6px}
+.prog .scrub{position:relative;height:24px;display:flex;align-items:center}
+.prog .scrub .track{flex:1}
+.prog .scrub input{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+.prog .scrub input:disabled{cursor:default}
+.prog .scrub input::-webkit-slider-runnable-track{background:transparent;height:100%}
+.prog .scrub input::-moz-range-track{background:transparent}
+.prog .scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:5px;border-radius:50%;background:var(--accent);border:2px solid var(--r-bg);box-shadow:0 0 0 1px var(--accent);transition:transform .12s,box-shadow .12s}
+.prog .scrub input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--r-bg);transition:transform .12s}
+.prog .scrub input:disabled::-webkit-slider-thumb{opacity:0}
+.prog .scrub input.tick::-webkit-slider-thumb{transform:scale(1.55);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}
+.prog .scrub input.tick::-moz-range-thumb{transform:scale(1.55)}
+.prog .scrub input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+#r-scrub-n{position:absolute;bottom:26px;transform:translateX(-50%);background:var(--accent);color:var(--r-bg);font:700 12px/1 var(--ui);padding:5px 8px;border-radius:8px;pointer-events:none;white-space:nowrap}
 .prog .track{height:3px;border-radius:3px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
 .prog .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
 .prog .txt{font:12.5px/1.2 var(--ui);text-align:center;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -820,7 +833,8 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
   <footer class="foot-bar">
     <button class="ibtn" type="button" id="b-prev" data-i18n-aria="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="prog">
-      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="r-bar" data-i18n-aria="progress" aria-label="Progresso no livro"><div class="fill" id="r-fill"></div></div>
+      <div class="scrub"><div class="track" id="r-bar"><div class="fill" id="r-fill"></div></div>
+        <input type="range" id="r-scrub" min="0" max="0" step="1" value="0" data-i18n-aria="scrub" aria-label="Página do capítulo"><output id="r-scrub-n" hidden></output></div>
       <div class="txt" id="r-txt"></div>
     </div>
     <button class="ibtn" type="button" id="b-next" data-i18n-aria="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -892,7 +906,7 @@ const UI = {
     highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
     marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
     bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
-    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras em azul, como links, abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", imvSkip:"Toque no texto para pular a digitação.", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras em azul, como links, abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", scrub:"Página do capítulo", imvSkip:"Toque no texto para pular a digitação.", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -928,7 +942,7 @@ const UI = {
     highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
     marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
     bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
-    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words in blue, like links, open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", imvSkip:"Tap the text to skip the typing.", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words in blue, like links, open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", scrub:"Page in chapter", imvSkip:"Tap the text to skip the typing.", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -1257,8 +1271,9 @@ function decorate(){
   $('#r-where').textContent = s.type==='part' ? `${t.part} ${s.num} · ${cap(s.title, R.ed)}` : (s.type==='chapter' ? `${s.num}. ${s.title}` : s.title);
   const shown = Math.min(R.pages, R.page+R.n);
   const pct = Math.min(100, Math.round(((s.before||0) + (s.chars||0)*shown/R.pages) / b.total * 100));
-  $('#r-fill').style.width = pct+'%';
-  $('#r-bar').setAttribute('aria-valuenow', pct);
+  $('#r-fill').style.width = (R.pages > 1 ? Math.min(100, shown / R.pages * 100) : 100) + '%';
+  { const sc = $('#r-scrub'); sc.max = Math.max(0, R.pages - 1); sc.value = R.page; sc.disabled = R.pages <= R.n;
+    sc.setAttribute('aria-valuetext', (R.n===2 && shown>R.page+1) ? t.pages(R.page+1, shown, R.pages) : t.page(R.page+1, R.pages)); }
   const pageTxt = (R.n===2 && shown>R.page+1) ? t.pages(R.page+1, shown, R.pages) : t.page(R.page+1, R.pages);
   let leftTxt = '';
   if (s.type!=='part' && s.words && shown < R.pages){
@@ -1271,7 +1286,7 @@ function decorate(){
   ['#nav-prev','#b-prev'].forEach(q=>$(q).disabled = atStart);
   ['#nav-next','#b-next'].forEach(q=>$(q).disabled = atEnd);
   if (atEnd) track(R.ed, 'fim');
-  if (s.type !== 'part') trackDepth(R.ed, R.sec, R.page / R.pages, Math.min(shown, R.pages) / R.pages);
+  if (s.type !== 'part' && !R.scrubbing) trackDepth(R.ed, R.sec, R.page / R.pages, Math.min(shown, R.pages) / R.pages);
   store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
   $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
   bmState();
@@ -2528,6 +2543,30 @@ function imvSkip(){
 }
 flow.addEventListener('click', e => { if (e.target.closest('.imvl')) return; imvSkip(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('input,textarea,button,dialog,.imvl') && imvSkip()) e.preventDefault(); });
+
+/* ---------- barra do capítulo: arrastar para passar páginas (vibra a cada página) ---------- */
+{
+  const sc = $('#r-scrub'), num = $('#r-scrub-n');
+  const bubble = () => { const max = +sc.max || 1, f = (+sc.value) / max; num.hidden = false;
+    num.textContent = String(R.page + 1); num.style.left = `calc(${f * 100}% + ${7 - f * 14}px)`; };
+  sc.addEventListener('input', () => {
+    if (!R.dims) return;
+    R.scrubbing = true;
+    let p = +sc.value; if (R.spread) p -= p % 2;
+    if (p !== R.page){
+      setPage(p);
+      try { navigator.vibrate && navigator.vibrate(8); } catch(e){}
+      sc.classList.remove('tick'); void sc.offsetWidth; sc.classList.add('tick');
+      clearTimeout(sc._t); sc._t = setTimeout(() => sc.classList.remove('tick'), 140);
+    }
+    bubble();
+  });
+  const end = () => { if (!R.scrubbing) return; R.scrubbing = false; num.hidden = true; decorate(); };
+  sc.addEventListener('change', end);
+  sc.addEventListener('pointerup', end);
+  sc.addEventListener('blur', () => { num.hidden = true; });
+  sc.addEventListener('keydown', e => e.stopPropagation());
+}
 
 applyPrefs();
 applyUI();

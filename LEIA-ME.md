@@ -162,3 +162,7 @@ A velocidade geral fica em `IMV_RATE` (1 = velocidade original; 0,7 = 30% mais d
 ### Tema Terminal
 
 O tema "Terminal" (em Texto e tema) agora tem o visual do capítulo do hashrate: fundo preto esverdeado com linhas finas, letra verde de máquina com um leve brilho e destaques em âmbar. Dá para ler o livro inteiro assim. A digitação animada só acontece com a leitura imersiva ligada. Nesse caso o livro todo vai sendo digitado, com erros corrigidos de vez em quando. O ritmo especial (rápido, lento, hesitações) é só do capítulo 24b. No tema Terminal a leitura imersiva não troca as cores por capítulo, mas mantém as cenas (escuro, letra vermelha, lanterna, flash) e os documentos.
+
+## Barra do capítulo (passar páginas arrastando)
+
+A barra no rodapé do leitor mostra o quanto do capítulo já passou. Arrastando a bolinha, as páginas passam. Um balão mostra o número da página, a bolinha pulsa a cada página e o celular dá uma vibração curta (no Android; o iPhone não deixa sites vibrarem). Também funciona com as setas do teclado quando a barra está selecionada. As páginas que passam enquanto se arrasta não contam como lidas no painel: só a página onde a pessoa solta.
