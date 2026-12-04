@@ -1,12 +1,12 @@
 /* Antemanhã — funcionamento sem internet.
    A página e os textos são guardados no aparelho depois da primeira visita.
    Ao mudar o site, aumente VERSION para que todos recebam a versão nova. */
-const VERSION = 'antemanha-v32';
+const VERSION = 'antemanha-v33';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'data/pt.meta.json', 'data/en.meta.json',
   'img/capa-pt-560.jpg', 'img/capa-en-560.jpg', 'img/autor-240.jpg',
-  'img/icon-192.png', 'img/icon-512.png'
+  'img/icon-limiar-192.png', 'img/icon-limiar-512.png'
 ];
 
 self.addEventListener('install', e => {
