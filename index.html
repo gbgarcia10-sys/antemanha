@@ -231,7 +231,8 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 #reader[data-theme=matrix]{--r-bg:#000;--r-ui:#4dff7a;--paper:#000000;--ink:#3dff6e;--soft:#22b84a;--edge:#0d3318;--accent:#9dffb5}
 #reader[data-theme=terminal]{--r-bg:#07130d;--r-ui:#9dffb5;--paper:#050c08;--ink:#9dffb5;--soft:#5fbf7a;--edge:#163a24;--accent:#e9a55c}
 .flow.narrow{text-align:left}
-#reader[data-theme=terminal] .flow{font-family:var(--mono);font-size:calc(var(--fs)*.9);text-align:left;hyphens:none;-webkit-hyphens:none;letter-spacing:0;text-shadow:0 0 6px rgba(157,255,181,.28)}
+#reader[data-theme=terminal] .flow{font-family:var(--mono);font-size:calc(var(--fs)*.9);text-align:left;hyphens:none;-webkit-hyphens:none;letter-spacing:0;}
+@media (min-width:700px){#reader[data-theme=terminal] .flow,#reader.term .flow{text-shadow:0 0 6px rgba(157,255,181,.28)}}
 #reader[data-theme=terminal] .flow p{text-align:left}
 #reader[data-theme=terminal] .flow em{font-style:normal;color:#e8ffd8}
 #reader[data-theme=terminal] .sheet{background-image:repeating-linear-gradient(rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
@@ -571,7 +572,7 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
 #imv-gal-l{list-style:none;margin:0;padding:0}
 #imv-gal-l button:hover{background:#24201a}
 @media (prefers-reduced-motion:reduce){#imv-doc .flip .fi,#imv-doc .rc,#imv-doc .envin,#imv-doc .seal{transition:none}#imv-doc .tvtick span{animation:none;padding-left:8px}}
-#reader.term:not([data-theme=terminal]) .flow{font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.84em;text-align:left;hyphens:none;-webkit-hyphens:none;text-shadow:0 0 6px rgba(157,255,181,.28);letter-spacing:0}
+#reader.term:not([data-theme=terminal]) .flow{font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.84em;text-align:left;hyphens:none;-webkit-hyphens:none;letter-spacing:0}
 #reader.term .flow p{text-align:left}
 #reader.term .flow em{font-style:normal;color:#e8ffd8}
 #reader.term .sheet{background-image:repeating-linear-gradient(rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
@@ -2429,7 +2430,7 @@ function imvWrapChars(){
   });
 }
 const imvSleep = ms => new Promise(r => setTimeout(r, ms));
-function imvCursor(k){ const o = flow.querySelector('.k.cur'); if (o) o.classList.remove('cur'); if (k) k.classList.add('cur'); }
+function imvCursor(k){ const o = IMV.cur; if (o && o !== k) o.classList.remove('cur'); if (k) k.classList.add('cur'); IMV.cur = k || null; }
 function imvFinish(p){ p.querySelectorAll('.k').forEach(k => k.classList.add('v')); p.classList.remove('tw'); IMV.typed.add(p.dataset.tk); p._ti = 0; }
 // quantos caracteres do parágrafo cabem até a última página visível
 function imvLimit(ks){
@@ -2471,7 +2472,7 @@ async function imvType(){
     }
     const hes = IMV_HESIT[b] && text.indexOf(IMV_HESIT[b][R.ed]);
     const cps = 85 * IMV_RATE * mult;
-    let i = p._ti || 0, acc = 0;
+    let i = p._ti || 0, due = performance.now();
     while (i < lim){
       if (!alive()) return;
       if (i === hes && !p._hes){ // escreve a pergunta, apaga, hesita, escreve de novo
@@ -2480,6 +2481,7 @@ async function imvType(){
         await imvSleep(900);
         for (let q = L - 1; q >= 0; q--){ ks[i+q].classList.remove('v'); imvCursor(ks[i+q-1] || ks[i-1]); await imvSleep(60); if (!alive()) return; }
         await imvSleep(1300); if (!alive()) return;
+        due = performance.now();
       }
       const ty = typos.get(i);
       if (ty && i + 1 < lim){
@@ -2492,17 +2494,21 @@ async function imvType(){
         a.classList.remove('v'); imvCursor(ks[i-1]); await imvSleep(160);
         a.textContent = ta; c.textContent = tc;
         if (!alive()) return;
+        due = performance.now();
       }
       ks[i].classList.add('v'); imvCursor(ks[i]);
       const ch = text[i];
       let d = 1000 / cps * (0.7 + rnd() * 0.6);
-      if ('.?!…'.includes(ch)) d += 280 / Math.sqrt(mult) / IMV_RATE;
-      else if (',;:'.includes(ch)) d += 90 / Math.sqrt(mult) / IMV_RATE;
-      else if (ch === '—') d += 160 / IMV_RATE;
-      i++; p._ti = i; acc += d;
-      if (acc >= 16){ await imvSleep(acc); acc = 0; }
+      const pz = R.sec === IMV_TERM ? 1 : .4;   // fora do 24b, pausas bem mais curtas
+      if ('.?!…'.includes(ch)) d += 280 * pz / Math.sqrt(mult) / IMV_RATE;
+      else if (',;:'.includes(ch)) d += 90 * pz / Math.sqrt(mult) / IMV_RATE;
+      else if (ch === '—') d += 160 * pz / IMV_RATE;
+      i++; p._ti = i; due += d;
+      const wait = due - performance.now();
+      if (wait >= 16) await imvSleep(wait);
+      else if (wait < -2000) due = performance.now() - 2000; // não acumula atraso demais
     }
-    if (i >= ks.length){ imvFinish(p); await imvSleep(340 / Math.sqrt(mult) / IMV_RATE); }
+    if (i >= ks.length){ imvFinish(p); await imvSleep((R.sec === IMV_TERM ? 340 : 150) / Math.sqrt(mult) / IMV_RATE); }
     else break; // continua na próxima página
   }
 }
