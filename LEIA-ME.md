@@ -157,7 +157,7 @@ Com a leitura imersiva ligada, o capítulo 24b vira uma tela de terminal: fundo 
 
 Tocar no texto (ou apertar Enter) pula a digitação da página. O que já foi digitado não se repete. Quem pediu menos movimento no aparelho vê o texto pronto.
 
-A velocidade geral fica em `IMV_RATE` (0,7 = 30% mais devagar que a primeira versão). O ritmo por parágrafo fica em `IMV_SPD` e as hesitações em `IMV_HESIT`, no fim do `index.html`.
+A velocidade geral fica em `IMV_RATE` (1 = velocidade original; 0,7 = 30% mais devagar). O ritmo por parágrafo fica em `IMV_SPD` e as hesitações em `IMV_HESIT`, no fim do `index.html`.
 
 ### Tema Terminal
 
