@@ -1290,7 +1290,7 @@ function decorate(){
   store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
   $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
   bmState();
-  imvUpdate();
+  if (!R.scrubbing) imvUpdate();   // enquanto arrasta a barra, os efeitos esperam (fica leve)
 }
 
 /* ---------- virada de página ---------- */
@@ -2554,14 +2554,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.c
     R.scrubbing = true;
     let p = +sc.value; if (R.spread) p -= p % 2;
     if (p !== R.page){
+      try { navigator.vibrate && navigator.vibrate(15); } catch(e){}
+      if (!R.scrubbing0){ R.scrubbing0 = true; IMV.tw++; }   // para a digitação enquanto arrasta
       setPage(p);
-      try { navigator.vibrate && navigator.vibrate(8); } catch(e){}
       sc.classList.remove('tick'); void sc.offsetWidth; sc.classList.add('tick');
       clearTimeout(sc._t); sc._t = setTimeout(() => sc.classList.remove('tick'), 140);
     }
     bubble();
   });
-  const end = () => { if (!R.scrubbing) return; R.scrubbing = false; num.hidden = true; decorate(); };
+  const end = () => { if (!R.scrubbing) return; R.scrubbing = false; R.scrubbing0 = false; num.hidden = true; decorate(); };
   sc.addEventListener('change', end);
   sc.addEventListener('pointerup', end);
   sc.addEventListener('blur', () => { num.hidden = true; });
