@@ -112,3 +112,14 @@ Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'se
 - **Gestos:** deslizar o dedo vira a página. Com mouse, o arraste fica livre para selecionar texto; use as setas da tela ou do teclado (← → PageUp PageDown espaço).
 - **Fontes:** Cormorant Garamond (títulos) e Literata (texto), do Google Fonts. Claro, Escuro, Sépia e Matrix usam a mesma fonte (Literata) e mudam só as cores. O tema Terminal tem as cores do Matrix com a fonte IBM Plex Mono. Sem internet, o site usa fontes do sistema.
 - **Hifenização:** depende do navegador. Em telas muito estreitas o texto fica alinhado à esquerda para evitar espaços grandes.
+
+## Leitura imersiva
+
+Botão "Leitura imersiva" no topo do leitor (ícone de chama). Vem desligado; a escolha fica guardada no aparelho.
+Quando ligado:
+
+- **Cores pelo clima da história:** o fundo do leitor vai da noite (início) ao mais escuro (cativeiro) e clareia na antemanhã (A carta). Alguns capítulos têm cor própria (Tóquio, o baile, Bia, O fundo, a clínica, a guerra, a feira, o hashrate, o cativeiro, a sala, a fuga, o enterro, a carta).
+- **Cenas:** a página escurece aos poucos na overdose da Bia (cap. 17) e no chão do quarto (cap. 18); a luz cai nos apagões (cap. 24 e 29); a letra fica vermelha nas cenas de tortura (cap. 28 e 30) e no começo da fuga (cap. 32); um clarão branco em dois momentos do cativeiro (sem piscar rápido, e desligado para quem pediu menos movimento no aparelho); a luz vermelha da câmera no enterro da Bia (cap. 18); e no escuro total da fuga (cap. 32) só se enxerga onde o mouse ou o dedo ilumina.
+- **Documentos:** palavras sublinhadas com ◦ abrem cartões: a lata, o caderno, o relógio de bolso, a moeda digital, o saquinho, o telão de Tóquio, o Plano Cruzado, a blockchain (interativa), a ordem do ouro de 1933, a Carteira Cidadã, as doze palavras (escondidas), a pedra de Yap, o papelão da feira e o hashrate (contador). Nenhum conta o que vai acontecer.
+
+Tudo isso fica no fim do `index.html`, nas listas `IMV_MOOD` (cores), `IMV_FX` (cenas, por número de parágrafo), `IMV_LINKS` (palavras) e `IMV_DOCS` (cartões). Os números de parágrafo valem para PT e EN.

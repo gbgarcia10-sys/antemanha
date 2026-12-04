@@ -365,6 +365,69 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){
   body:not(.motion-ok) *,body:not(.motion-ok) *::before,body:not(.motion-ok) *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+/* ---------- leitura imersiva ---------- */
+#btn-imv[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit}
+#reader.imv{transition:background-color 1.4s ease,color 1.4s ease}
+#reader.imv .sheet{transition:background-color 1.4s ease}
+#reader.imv .flow{transition:color 1.4s ease}
+#reader.imv .flow p[data-rv]{transition:color 1.4s ease}
+.imv-veil{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity 1s ease;border-radius:2px}
+.book.lant .imv-veil{opacity:1;background:radial-gradient(circle var(--lr,170px) at var(--lx,50%) var(--ly,42%),rgba(0,0,0,0) 0,rgba(0,0,0,0) 45%,rgba(0,0,0,.95) 100%)}
+.book.rec .imv-veil{opacity:1}
+.book.rec .imv-veil::after{content:"\25CF  REC";position:absolute;top:12px;right:16px;color:#e0262e;font:700 11px/1 var(--ui);letter-spacing:.12em;animation:imvblink 1.6s steps(2,start) infinite}
+@keyframes imvblink{50%{opacity:.15}}
+.imv-flash{position:absolute;inset:0;pointer-events:none;z-index:7;opacity:0}
+.imv-flash.w{animation:imvw 1.6s ease-out forwards}
+.imv-flash.wb{animation:imvwb 2.4s ease-in-out forwards}
+@keyframes imvw{0%{opacity:0;background:#fff}12%{opacity:.92;background:#fff}100%{opacity:0;background:#fff}}
+@keyframes imvwb{0%{opacity:0;background:#fff}10%{opacity:.9;background:#fff}35%{opacity:.9;background:#000}60%{opacity:.85;background:#fff}100%{opacity:0;background:#000}}
+.flow .imvl{color:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.22em;border-radius:3px}
+.flow .imvl::after{content:"\25E6";font-size:.7em;vertical-align:super;color:var(--accent);margin-left:1px}
+.flow .imvl:hover,.flow .imvl:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);outline:none}
+dialog#imv-doc{border:0;padding:0;background:transparent;max-width:min(460px,calc(100vw - 24px));width:100%;color:#eee}
+dialog#imv-doc::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
+#imv-doc .dk{background:#16140f;border:1px solid #3a352b;border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);overflow:hidden;font:15px/1.5 var(--ui)}
+#imv-doc .dh{display:flex;align-items:center;gap:10px;padding:12px 10px 10px 18px;border-bottom:1px solid #2c281f}
+#imv-doc .dh h3{margin:0;flex:1;font:600 13px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#d9c9a8}
+#imv-doc .dh button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#ddd;cursor:pointer;font-size:22px}
+#imv-doc .dh button:hover{background:#2a261d}
+#imv-doc .db{padding:18px;max-height:min(72vh,640px);overflow:auto}
+#imv-doc .db p{margin:.7em 0 0;color:#cfc8ba}
+#imv-doc .cap{font-style:italic;color:#a99f8c;text-align:center;margin-top:12px}
+#imv-doc svg{display:block;margin:0 auto;max-width:100%;height:auto}
+#imv-doc .hand{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+#imv-doc .note{background:#efe6cf;color:#2b2416;border-radius:6px;padding:16px 18px;background-image:repeating-linear-gradient(#efe6cf 0 27px,#b9c7d8 27px 28px);line-height:28px;box-shadow:inset 0 0 0 1px #d7caa6}
+#imv-doc .note .q{color:#283a6b;font-size:17px}
+#imv-doc .card{border-radius:14px;padding:18px;color:#fff;background:linear-gradient(135deg,#0b4f8a,#0f8a6a);position:relative;aspect-ratio:1.586;display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 14px 40px -12px rgba(0,0,0,.7)}
+#imv-doc .card b{font:700 16px/1.1 var(--ui);letter-spacing:.14em}
+#imv-doc .card small{opacity:.85;font-size:11px;letter-spacing:.08em}
+#imv-doc .chip{width:42px;height:32px;border-radius:6px;background:linear-gradient(135deg,#e9d38a,#b8963d);align-self:center}
+#imv-doc .sticker{margin:14px auto 0;width:max-content;padding:8px 14px;border:2px solid #0f8a6a;border-radius:8px;color:#7fe0c3;font:700 12px/1 var(--ui);letter-spacing:.12em}
+#imv-doc .notice{background:#f3efe4;color:#1b1b1b;padding:18px;border-radius:4px;font-family:Georgia,serif;text-align:center;box-shadow:inset 0 0 0 3px #f3efe4,inset 0 0 0 4px #1b1b1b}
+#imv-doc .notice h4{margin:0 0 6px;font:700 15px/1.2 Georgia,serif;letter-spacing:.06em}
+#imv-doc .notice p{color:#222;margin:.55em 0 0;font-size:14px}
+#imv-doc .tick{background:#050505;border:6px solid #222;border-radius:6px;overflow:hidden;white-space:nowrap;padding:12px 0}
+#imv-doc .tick span{display:inline-block;padding-left:100%;color:#ff3b30;font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-shadow:0 0 8px rgba(255,59,48,.7);animation:imvtick 14s linear infinite}
+@keyframes imvtick{to{transform:translateX(-100%)}}
+#imv-doc .words{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;background:#efe6cf;color:#2b2416;padding:16px 18px;border-radius:6px}
+#imv-doc .words span{border-bottom:1px solid #b9a57a;padding:2px 0;font-size:15px}
+#imv-doc .words i{display:inline-block;width:70%;height:.8em;vertical-align:middle;background:#6b5d40;filter:blur(4px);opacity:.7;border-radius:4px;margin-left:6px}
+#imv-doc .chain{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding-bottom:4px}
+#imv-doc .blk{flex:1 0 92px;border:1px solid #3d6b4a;background:#0e1a12;border-radius:8px;padding:8px;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#bfe8c9}
+#imv-doc .blk.bad{border-color:#a33;background:#1f0d0d;color:#f2b8b8}
+#imv-doc .blk b{display:block;font-size:12px;margin-bottom:2px}
+#imv-doc .lnk{align-self:center;color:#5c9;font-size:16px}
+#imv-doc .lnk.bad{color:#d44}
+#imv-doc .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#imv-doc .btns button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #4a4436;background:#24201a;color:#eee;font:600 13px var(--ui);cursor:pointer}
+#imv-doc .ctr{overflow-wrap:anywhere;font:700 clamp(17px,5.4vw,26px)/1.2 ui-monospace,Menlo,Consolas,monospace;color:#9dffb5;text-align:center;background:#03100a;border-radius:10px;padding:16px 8px;letter-spacing:.02em}
+#imv-doc .board{background:#b48a57;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px);background-size:6px 6px;color:#1c140a;padding:18px;border-radius:4px;transform:rotate(-1.2deg);font-size:19px;line-height:1.45;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+#imv-doc .board .qr{float:right;width:58px;height:58px;margin:4px 0 0 10px;background:conic-gradient(#1c140a 25%,transparent 0 50%,#1c140a 0 75%,transparent 0) 0 0/14px 14px;outline:4px solid #1c140a;outline-offset:2px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.book.rec .imv-veil::after,#imv-doc .tick span{animation:none}#imv-doc .tick span{padding-left:12px}#reader.imv,#reader.imv .sheet,#reader.imv .flow,#reader.imv .flow p[data-rv]{transition:none}}
+@media (max-width:480px){#imv-doc .chain{flex-wrap:wrap}#imv-doc .blk{flex:1 0 40%}#imv-doc .lnk{display:none}}
+.imv-bal{animation:imvbal .9s ease-in-out infinite alternate}
+.imv-bal.still{animation:none}
+@keyframes imvbal{from{transform:rotate(-150deg)}to{transform:rotate(150deg)}}
 </style>
 </head>
 <body>
@@ -525,6 +588,10 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
       <span class="sr" data-i18n="bookmark">Marcar esta página</span>
     </button>
+    <button class="ibtn" type="button" id="btn-imv" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c1.6 2.6 5 4.6 5 9a5 5 0 01-10 0c0-2.2 1.1-3.7 2.2-4.7.2 1.6 1 2.6 2.1 2.7C11 7.6 11.1 5.2 12 3z"/><path d="M12 21v-2.5"/></svg>
+      <span class="lbl" data-i18n="imv">Leitura imersiva</span><span class="sr" data-i18n="imv">Leitura imersiva</span>
+    </button>
     <button class="ibtn" type="button" id="btn-search" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       <span class="sr" data-i18n="search">Buscar no livro</span>
@@ -577,6 +644,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
       <div class="sheet l" id="sheet0"><div class="head"></div><div class="folio"></div><button type="button" class="rib" data-side="0" tabindex="-1"></button></div>
       <div class="sheet r" id="sheet1"><div class="head"></div><div class="folio"></div><button type="button" class="rib" data-side="1" tabindex="-1"></button></div>
       <div class="vp" id="vp"><div class="flow" id="flow" role="document" tabindex="-1"></div></div>
+      <div class="imv-veil" aria-hidden="true"></div><div class="imv-flash" id="imv-flash" aria-hidden="true"></div>
     </div>
     <div class="loading" id="loading" data-i18n="loading">Carregando…</div>
     <div class="ttsbar" id="tts-bar" hidden role="region" data-i18n-aria="listen" aria-label="Ouvir o livro">
@@ -615,6 +683,7 @@ dialog#toc::backdrop{background:rgba(0,0,0,.45)}
     <ol id="search-list"></ol>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="imv-doc" aria-labelledby="imv-doc-t"><div class="dk"><div class="dh"><h3 id="imv-doc-t"></h3><button type="button" id="imv-doc-x" aria-label="Fechar">×</button></div><div class="db" id="imv-doc-b"></div></div></dialog>
 
   <dialog id="toc" aria-labelledby="toc-h">
     <div class="tochead"><h2 id="toc-h" data-i18n="contents">Sumário</h2>
@@ -666,7 +735,7 @@ const UI = {
     highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
     marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
     bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
-    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", hlLabel:"Destaque",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras sublinhadas com ◦ abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -702,7 +771,7 @@ const UI = {
     highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
     marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
     bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
-    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", hlLabel:"Highlight",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words underlined with ◦ open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -930,6 +999,7 @@ function renderSection(i){
   flow.style.transform = 'translateX(0)';
   flow.innerHTML = sectionHTML(s);
   R.pages = countPages();
+  imvSection();
   track(R.ed, i);
   applyMarks();
 }
@@ -1048,6 +1118,7 @@ function decorate(){
   store.set('pos.'+R.ed, {sec:R.sec, f:R.page/R.pages});
   $$('#toc-list button').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.go===R.sec)));
   bmState();
+  imvUpdate();
 }
 
 /* ---------- virada de página ---------- */
@@ -1649,6 +1720,299 @@ if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
+
+/* ---------- leitura imersiva ----------
+   Liga/desliga no botão "Leitura imersiva". Quando ligada:
+   • o fundo do leitor acompanha a história, da noite até a antemanhã, com cores próprias em alguns capítulos;
+   • em certas cenas a página escurece, a letra fica vermelha, a luz acaba (lanterna) ou um flash cega;
+   • algumas palavras viram links que abrem documentos do mundo do livro, sem contar o que vai acontecer.
+   Os números de parágrafo valem para PT e EN (as duas edições têm os mesmos blocos). */
+const IMV = { on: store.get('imv', false), fired: new Set(), sec: -1, lantHint: false, timer: null };
+const IMV_ARC = [[0,'#1d2436'],[10,'#151a2a'],[20,'#0e1120'],[32,'#07080d'],[37,'#130f1a'],[38,'#2b2130'],[39,'#4a3f4a'],[40,'#b98a62']];
+const IMV_MOOD = {
+  7:{bg:'#0b1828',t:'#cfe0ff',a:.10},  9:{bg:'#2a1631',t:'#ffd9a0',a:.10}, 18:{bg:'#1c1026',t:'#e3c8ff',a:.08},
+  19:{bg:'#121212',t:'#c4c4c4',a:.14}, 21:{bg:'#18261f',t:'#e6f3e3',a:.12}, 24:{bg:'#1d1c13',t:'#cfc6a0',a:.14},
+  26:{bg:'#271d12',t:'#f0d8a8',a:.08}, 27:{bg:'#07130d',t:'#c8ffd8',a:.06}, 33:{bg:'#160707',t:'#d9c2b6',a:.12},
+  35:{bg:'#160707',t:'#d9c2b6',a:.12}, 37:{bg:'#0c0a10',t:'#cfc6d8',a:.08}, 39:{bg:'#1b1c20',t:'#c9ccd2',a:.12},
+  40:{bg:'#c4946a',t:'#ffe6bf',a:.12}
+};
+// [parágrafo, intensidade 0–1], interpolado entre os pontos; fora deles, nada
+const IMV_FX = {
+  18:{dark:[[114,0],[115,.18],[121,.45],[133,.55],[143,.8],[145,.85],[146,.6],[168,.6],[170,.72],[181,.9],[184,.95],[192,.7],[199,.6],[203,.3],[205,0]]},
+  19:{rec:[22,35], dark:[[139,0],[140,.12],[150,.22],[156,.3],[157,.6],[159,.75],[161,.88],[163,.95],[165,.5],[167,.12],[188,0]]},
+  26:{dark:[[20,0],[21,.7],[26,.7],[27,0]]},
+  33:{dark:[[44,0],[45,.62],[51,.62],[52,0]],
+      red:[[44,0],[45,.3],[51,.45],[52,0],[85,0],[86,.3],[94,.6],[106,.85],[112,.7],[124,1],[129,.6],[130,0],[141,0],[142,.4],[152,.9],[161,1],[168,.7],[169,0]],
+      flash:{124:'w',161:'wb'}},
+  34:{dark:[[122,0],[123,.55],[127,.7],[129,.6],[132,.5],[134,.35],[135,0]]},
+  35:{red:[[0,.4],[11,.65],[12,0],[21,0],[22,.4],[36,.7],[37,0],[124,0],[125,.5],[137,.9],[138,0]]},
+  37:{red:[[31,0],[33,.25],[36,.45],[38,.2],[39,0]], dark:[[39,0],[40,.4],[47,.5],[48,.8],[72,.8],[73,0]], lant:[48,72]}
+};
+const IMV_LINKS = [
+  {sec:1, b:2,   pt:'lata azul',            en:'blue butter-cookie tin', doc:'lata'},
+  {sec:1, b:82,  pt:'caderno de capa dura', en:'hardcover notebook',     doc:'caderno'},
+  {sec:2, b:3,   pt:'relógio de bolso',     en:'pocket watch',           doc:'relogio'},
+  {sec:2, b:66,  pt:'real digital',         en:'digital real',           doc:'cbdc'},
+  {sec:5, b:108, pt:'saquinho',             en:'baggie',                 doc:'saquinho'},
+  {sec:7, b:44,  pt:'cotação do iene',      en:"yen's exchange rate",    doc:'iene'},
+  {sec:13,b:67,  pt:'Cruzado',              en:'Cruzado',                doc:'cruzado'},
+  {sec:16,b:11,  pt:'blockchain',           en:'blockchain',             doc:'blockchain'},
+  {sec:16,b:45,  pt:'Em 1933',              en:'In 1933',                doc:'ouro'},
+  {sec:19,b:92,  pt:'Carteira Cidadã',      en:'Citizen Wallet',         doc:'carteira'},
+  {sec:24,b:116, pt:'doze palavras',        en:'twelve words',           doc:'palavras'},
+  {sec:25,b:114, pt:'pedra de Yap',         en:'Yap stone',              doc:'yap'},
+  {sec:26,b:40,  pt:'papelão',              en:'cardboard',              doc:'feira'},
+  {sec:27,b:14,  pt:'Hashrate',             en:'Hashrate',               doc:'hashrate'}
+];
+
+const imvRGB = s => { s = (s||'').trim(); let m = s.match(/^#([0-9a-f]{6})$/i);
+  if (m) return [0,2,4].map(i => parseInt(m[1].slice(i,i+2),16));
+  m = s.match(/(\d+)\D+(\d+)\D+(\d+)/); return m ? [+m[1],+m[2],+m[3]] : [128,128,128]; };
+const imvHex = c => '#' + c.map(v => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const imvMix = (a, b, t) => a.map((v,i) => v + (b[i]-v)*t);
+const imvLum = c => { const f = v => { v /= 255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
+function imvCurve(kf, b){
+  if (!kf || b < kf[0][0] || b > kf[kf.length-1][0]) return 0;
+  for (let i = 1; i < kf.length; i++){
+    const [b0,v0] = kf[i-1], [b1,v1] = kf[i];
+    if (b <= b1) return b1 === b0 ? v1 : v0 + (v1-v0)*(b-b0)/(b1-b0);
+  }
+  return 0;
+}
+function imvArc(sec){
+  for (let i = 1; i < IMV_ARC.length; i++){
+    const [s0,c0] = IMV_ARC[i-1], [s1,c1] = IMV_ARC[i];
+    if (sec <= s1) return imvMix(imvRGB(c0), imvRGB(c1), (sec-s0)/(s1-s0));
+  }
+  return imvRGB(IMV_ARC[IMV_ARC.length-1][1]);
+}
+function imvVisible(){
+  const out = [], a = R.page, z = R.page + R.n - 1; let span = null;
+  for (const p of flow.querySelectorAll('p[data-b]')){
+    const rs = p.getClientRects(); if (!rs.length) continue;
+    const p0 = pageOfRect(rs[0]); if (p0 > z) break;
+    if (p0 >= a) out.push(+p.dataset.b);
+    else if (pageOfRect(rs[rs.length-1]) >= a) span = +p.dataset.b;
+  }
+  if (span !== null) out.unshift(span);
+  return out;
+}
+/* ao montar o capítulo: letra vermelha e palavras-link */
+function imvSection(){
+  if (!IMV.on) return;
+  const fx = IMV_FX[R.sec];
+  if (fx && fx.red) flow.querySelectorAll('p[data-b]').forEach(p => {
+    const v = imvCurve(fx.red, +p.dataset.b);
+    if (v > 0){ p.dataset.rv = v.toFixed(2); p.style.color = `color-mix(in srgb, var(--blood) ${Math.round(18 + v*72)}%, var(--ink))`; }
+  });
+  IMV_LINKS.filter(l => l.sec === R.sec).forEach(l => {
+    const p = flow.querySelector(`p[data-b="${l.b}"]`), phrase = l[R.ed]; if (!p || !phrase) return;
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())){
+      const i = n.nodeValue.indexOf(phrase); if (i < 0) continue;
+      const r = n.splitText(i); r.splitText(phrase.length);
+      const s = document.createElement('span');
+      s.className = 'imvl'; s.dataset.doc = l.doc; s.tabIndex = 0;
+      s.setAttribute('role','button'); s.setAttribute('aria-haspopup','dialog');
+      r.replaceWith(s); s.appendChild(r); break;
+    }
+  });
+}
+/* a cada página: cores, escuridão, lanterna, câmera, flash */
+const IMV_VARS = ['--r-bg','--r-ui','--paper','--ink','--soft','--edge','--blood'];
+function imvUpdate(){
+  const rd = $('#reader');
+  IMV_VARS.forEach(v => rd.style.removeProperty(v));
+  if (!IMV.on || !R.dims){ rd.classList.remove('imv'); book.classList.remove('lant','rec'); return; }
+  rd.classList.add('imv');
+  if (IMV.sec !== R.sec){ IMV.fired.clear(); IMV.sec = R.sec; }
+  const cs = getComputedStyle(rd);
+  let paper = imvRGB(cs.getPropertyValue('--paper')), ink = imvRGB(cs.getPropertyValue('--ink'));
+  const darkTheme = imvLum(paper) < .2;
+  const mood = IMV_MOOD[R.sec];
+  let bg = mood ? imvRGB(mood.bg) : imvArc(R.sec);
+  if (mood) paper = imvMix(paper, imvRGB(mood.t), darkTheme ? mood.a*.3 : mood.a);
+  const fx = IMV_FX[R.sec] || {}, vis = (fx.dark || fx.lant || fx.rec || fx.flash) ? imvVisible() : [];
+  const d = fx.dark && vis.length ? vis.reduce((s,b) => s + imvCurve(fx.dark, b), 0) / vis.length : 0;
+  if (d > 0){
+    bg = imvMix(bg, [0,0,0], d*.8);
+    if (darkTheme) ink = imvMix(ink, [118,118,118], d*.55);
+    else {
+      paper = imvMix(paper, [10,10,12], d < .5 ? d*.5 : .6 + (d-.5)*.8);
+      if (d >= .5) ink = imvMix([232,226,214], [150,146,140], Math.max(0, (d-.5)*.6));
+    }
+  }
+  const pl = imvLum(paper);
+  rd.style.setProperty('--r-bg', imvHex(bg));
+  rd.style.setProperty('--r-ui', imvLum(bg) < .3 ? '#ece6da' : '#1d1a15');
+  rd.style.setProperty('--paper', imvHex(paper));
+  rd.style.setProperty('--ink', imvHex(ink));
+  rd.style.setProperty('--soft', imvHex(imvMix(ink, paper, .42)));
+  rd.style.setProperty('--edge', imvHex(imvMix(ink, paper, .84)));
+  rd.style.setProperty('--blood', pl > .3 ? '#a8141d' : '#ff5a5a');
+  const lant = !!(fx.lant && vis.some(b => b >= fx.lant[0] && b <= fx.lant[1]));
+  book.classList.toggle('lant', lant);
+  if (lant){
+    book.style.setProperty('--lr', Math.round(Math.max(150, Math.min(260, book.clientWidth*.3)))+'px');
+    if (!IMV.lantHint){ IMV.lantHint = true; toast(UI[R.ed].imvLant); }
+  }
+  book.classList.toggle('rec', !!(fx.rec && vis.some(b => b >= fx.rec[0] && b <= fx.rec[1])));
+  if (fx.flash && !reduced.matches) for (const [b, kind] of Object.entries(fx.flash)){
+    if (IMV.fired.has(+b) || !vis.includes(+b)) continue;
+    IMV.fired.add(+b);
+    const f = $('#imv-flash'); f.className = 'imv-flash'; void f.offsetWidth; f.className = 'imv-flash ' + kind;
+  }
+}
+function imvBtn(){ $('#btn-imv').setAttribute('aria-pressed', String(IMV.on)); }
+$('#btn-imv').addEventListener('click', () => {
+  IMV.on = !IMV.on; store.set('imv', IMV.on); imvBtn();
+  toast(UI[R.ed || lang][IMV.on ? 'imvOn' : 'imvOff']);
+  if (R.dims && books[R.ed]) relayout(true); else imvUpdate();
+});
+imvBtn();
+stage.addEventListener('pointermove', imvLight);
+stage.addEventListener('pointerdown', imvLight);
+function imvLight(e){
+  if (!book.classList.contains('lant')) return;
+  const r = book.getBoundingClientRect();
+  book.style.setProperty('--lx', Math.round(e.clientX - r.left)+'px');
+  book.style.setProperty('--ly', Math.round(e.clientY - r.top)+'px');
+}
+
+/* documentos */
+const imvT = (pt, en) => R.ed === 'en' ? en : pt;
+const IMV_DOCS = {
+  lata: () => ({t: imvT('A lata','The tin'), h: `
+    <svg viewBox="0 0 300 190" role="img" aria-label="${imvT('Lata azul de biscoitos','Blue cookie tin')}">
+      <defs><linearGradient id="lg1" x1="0" x2="1"><stop offset="0" stop-color="#173f86"/><stop offset=".5" stop-color="#2d63c4"/><stop offset="1" stop-color="#16397a"/></linearGradient></defs>
+      <rect x="40" y="58" width="220" height="112" rx="16" fill="url(#lg1)"/>
+      <ellipse cx="150" cy="58" rx="112" ry="22" fill="#2a58b0" stroke="#0f2a5c" stroke-width="3"/>
+      <path d="M190 48q14 6 26 2" stroke="#0f2a5c" stroke-width="3" fill="none"/><path d="M196 54q8 3 15 0" stroke="#5b86d8" stroke-width="2" fill="none"/>
+      <text x="150" y="118" text-anchor="middle" fill="#f6efe0" font-family="Georgia,serif" font-style="italic" font-size="20">${imvT('Biscoitos Amanteigados','Butter Cookies')}</text>
+      <text x="150" y="142" text-anchor="middle" fill="#c9d6f2" font-family="Georgia,serif" font-size="11" letter-spacing="3">${imvT('RECEITA DINAMARQUESA','DANISH RECIPE')}</text>
+    </svg>
+    <div class="note hand" style="margin-top:14px"><span class="q">${imvT('Dentro:','Inside:')}</span><br>
+      ${imvT('R$ 3.800 em notas','R$3,800 in bills')}<br>${imvT('1 promissória — R$ 22.000, assinada pelo pai','1 promissory note — R$22,000, Dad\'s signature')}<br>${imvT('prazo: 120 dias','deadline: 120 days')}</div>
+    <p class="cap">${imvT('Três gerações de mulheres que não confiavam em bancos.','Three generations of women who didn\'t trust banks.')}</p>`}),
+  caderno: () => ({t: imvT('O caderno','The notebook'), h: `
+    <div class="note hand" style="min-height:250px"><span class="q">${imvT('Quanto vale uma hora do seu tempo?','What\'s an hour of your time worth?')}</span><br><br><br><br><br><br><br></div>
+    <p class="cap">${imvT('Um caderno de receitas que nunca vai ter receita.','A recipe book that will never hold a recipe.')}</p>`}),
+  relogio: () => ({t: imvT('Relógio de bolso, aberto','Pocket watch, opened'), h: `
+    <svg viewBox="0 0 320 230" role="img" aria-label="${imvT('Mecanismo de um relógio','A watch movement')}" font-family="var(--ui)" font-size="11" fill="#d9c9a8">
+      <circle cx="160" cy="118" r="98" fill="#1d1a12" stroke="#c9a24a" stroke-width="5"/>
+      <circle cx="122" cy="96" r="38" fill="none" stroke="#c9a24a" stroke-width="7" stroke-dasharray="4 3"/><circle cx="122" cy="96" r="30" fill="#2a2416" stroke="#8a6d2c"/>
+      <path d="M122 96m-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0" fill="none" stroke="#6d5a33" stroke-dasharray="2 4"/>
+      <circle cx="178" cy="78" r="20" fill="none" stroke="#c9a24a" stroke-width="5" stroke-dasharray="3 2"/>
+      <circle cx="200" cy="120" r="14" fill="none" stroke="#c9a24a" stroke-width="4" stroke-dasharray="2.5 2"/>
+      <g class="imv-bal" style="transform-origin:180px 168px"><circle cx="180" cy="168" r="26" fill="none" stroke="#e6c46a" stroke-width="3"/>
+        <path d="M154 168h52M180 142v52" stroke="#e6c46a" stroke-width="2"/></g>
+      <circle cx="160" cy="18" r="9" fill="none" stroke="#c9a24a" stroke-width="4"/>
+      <text x="16" y="60">${imvT('mola real','mainspring')}</text><path d="M66 64l28 14" stroke="#7a6a4a"/>
+      <text x="250" y="60">${imvT('rodas','gear train')}</text><path d="M250 64l-52 10" stroke="#7a6a4a"/>
+      <text x="250" y="200">${imvT('balanço','balance')}</text><path d="M250 196l-42-18" stroke="#7a6a4a"/>
+      <text x="230" y="128">${imvT('escape','escapement')}</text><path d="M228 124l-14-2" stroke="#7a6a4a"/>
+    </svg>
+    <p>${imvT('A mola guarda a força. As rodas a dividem. O escape a solta aos poucos, um tique por vez. O balanço vai e volta sempre no mesmo tempo, e é ele quem diz quanto dura um segundo.','The spring stores the force. The gears divide it. The escapement lets it out a little at a time, one tick at a time. The balance swings back and forth in the same time, always, and it is what decides how long a second lasts.')}</p>
+    <p class="cap">${imvT('Nenhuma peça marca a hora sozinha.','No single part tells the time on its own.')}</p>`}),
+  cbdc: () => ({t: imvT('Moeda digital de banco central','Central bank digital currency'), h: `
+    <p style="margin-top:0">${imvT('Dinheiro emitido pelo banco central só em forma digital. Não é um aplicativo de pagamento que move reais entre bancos: seria o próprio real, registrado num sistema do Estado.','Money issued by the central bank in digital form only. Not a payment app that moves reais between banks: it would be the real itself, recorded in a system run by the state.')}</p>
+    <p>${imvT('Muitos países estudam a ideia. Os defensores falam em eficiência e no fim da lavagem de dinheiro. Os críticos lembram que um dinheiro assim pode ser programado: com prazo para ser gasto, com lugares onde não pode ser usado, com saldo que alguém pode desligar.','Many countries are studying the idea. Supporters talk about efficiency and the end of money laundering. Critics point out that money like that can be programmed: with an expiry date, with places where it can\'t be spent, with a balance someone can switch off.')}</p>
+    <p class="cap">${imvT('Papel não guarda lembrança de onde passou. Um registro guarda.','Paper doesn\'t remember where it has been. A ledger does.')}</p>`}),
+  saquinho: () => ({t: imvT('O saquinho','The baggie'), h: `
+    <svg viewBox="0 0 240 230" role="img" aria-label="${imvT('Saquinho plástico com o desenho de uma porta','Plastic baggie printed with a door')}">
+      <rect x="62" y="34" width="116" height="150" rx="6" fill="rgba(235,240,245,.16)" stroke="rgba(235,240,245,.55)" stroke-width="2"/>
+      <rect x="62" y="46" width="116" height="5" fill="#b33" opacity=".75"/>
+      <path d="M72 176q48-30 96 0z" fill="#f4f4f2" opacity=".92"/>
+      <path d="M104 86v46h32v-46" fill="none" stroke="#0b0b0b" stroke-width="5" stroke-linecap="square"/>
+      <text x="120" y="214" text-anchor="middle" fill="#8f8778" font-family="var(--ui)" font-size="11">${imvT('tamanho real: um selo','actual size: a postage stamp')}</text>
+    </svg>
+    <p class="cap">${imvT('Sem marca, sem nome. Só o desenho.','No brand, no name. Just the drawing.')}</p>`}),
+  iene: () => ({t: imvT('Estação de Shinjuku','Shinjuku Station'), h: `
+    <div class="tick"><span>円 ▼ &nbsp; USD/JPY ▲▲ &nbsp; JGB 10Y ▲ &nbsp; 日経平均 ▼▼ &nbsp; 円 ▼ &nbsp; USD/JPY ▲▲ &nbsp;</span></div>
+    <p class="cap">${imvT('No telão, entre um anúncio de cerveja e outro de seguro de vida. Ninguém lê em voz alta. Todo mundo lê.','On the big screen, between a beer ad and a life-insurance ad. Nobody reads it out loud. Everybody reads it.')}</p>`}),
+  cruzado: () => ({t: imvT('Plano Cruzado, 1986','The Cruzado Plan, 1986'), h: `
+    <div class="notice"><h4>${imvT('TABELA DE PREÇOS','PRICE LIST')}</h4>
+      <p style="font-size:12px;letter-spacing:.1em">${imvT('CONGELADOS POR DECRETO · 28 DE FEVEREIRO DE 1986','FROZEN BY DECREE · FEBRUARY 28, 1986')}</p>
+      <p><b>Cr$ 1.000 = Cz$ 1</b></p></div>
+    <p>${imvT('O governo trocou o cruzeiro pelo cruzado e congelou todos os preços do país. Por alguns meses, deu certo, e gente comum ia ao mercado conferir a tabela. Depois, as mercadorias sumiram das prateleiras, apareceu o ágio, e no fim do ano o congelamento caiu. A inflação voltou mais forte do que antes.','The government swapped the cruzeiro for the cruzado and froze every price in the country. For a few months it worked, and ordinary people went to the market to check the price list. Then goods vanished from the shelves, under-the-counter markups appeared, and by the end of the year the freeze collapsed. Inflation came back stronger than before.')}</p>
+    <p class="cap">${imvT('Quem viveu não esquece.','Nobody who lived through it forgets.')}</p>`}),
+  blockchain: () => ({t: 'Blockchain', h: `
+    <div class="chain" id="imv-chain"></div>
+    <div class="btns"><button type="button" id="imv-tamper">${imvT('Alterar uma transação antiga','Change an old transaction')}</button><button type="button" id="imv-fix" hidden>${imvT('Desfazer','Undo')}</button></div>
+    <p>${imvT('Cada bloco guarda a impressão digital (o hash) do bloco anterior. Mudar uma vírgula num bloco antigo muda a impressão dele, e todos os que vêm depois deixam de conferir. Para enganar a rede, seria preciso refazer tudo, mais depressa que o resto do mundo junto.','Each block carries the fingerprint (the hash) of the block before it. Change one comma in an old block and its fingerprint changes, and every block after it stops matching. To fool the network you would have to redo all of it, faster than the rest of the world combined.')}</p>`,
+    init: el => {
+      const fh = s => { let a = 0x811c9dc5, b = 0x9e3779b9; for (const c of s){ a = Math.imul(a ^ c.charCodeAt(0), 16777619); b = Math.imul(b ^ c.charCodeAt(0), 2246822519); } return ((a>>>0).toString(16).padStart(8,'0') + (b>>>0).toString(16).padStart(8,'0')); };
+      const tx = [imvT('Ana → Beto 0,05','Ana → Ben 0.05'), imvT('Beto → Caio 0,02','Ben → Cal 0.02'), imvT('Caio → Davi 0,01','Cal → Dev 0.01'), imvT('Davi → Ana 0,03','Dev → Ana 0.03')];
+      const orig = tx.map((t,i) => '0000' + fh(i + t).slice(0,8));
+      const draw = bad => {
+        const tt = tx.slice(); if (bad) tt[1] = imvT('Beto → Caio 50,00','Ben → Cal 50.00');
+        el.querySelector('#imv-chain').innerHTML = tt.map((t,i) => {
+          const h = (bad && i === 1) ? fh(i + t).slice(0,12) : orig[i], broken = bad && i >= 1;
+          return (i ? `<span class="lnk${bad && i >= 2 ? ' bad' : ''}" aria-hidden="true">${bad && i >= 2 ? '✗' : '⟶'}</span>` : '') +
+            `<div class="blk${broken ? ' bad' : ''}"><b>#${840101 + i}</b>${imvT('anterior','prev')}: ${i ? orig[i-1].slice(0,7) : '0000000'}…<br>${t}<br>hash: ${h.slice(0,7)}…<br>${broken ? (i === 1 ? imvT('alterado','altered') : imvT('não confere','no match')) : 'ok'}</div>`;
+        }).join('');
+        el.querySelector('#imv-tamper').hidden = bad; el.querySelector('#imv-fix').hidden = !bad;
+      };
+      el.querySelector('#imv-tamper').onclick = () => draw(true);
+      el.querySelector('#imv-fix').onclick = () => draw(false);
+      draw(false);
+    }}),
+  ouro: () => ({t: imvT('Ordem Executiva 6102','Executive Order 6102'), h: `
+    <div class="notice"><h4>${imvT('ESTADOS UNIDOS · 5 DE ABRIL DE 1933','UNITED STATES · APRIL 5, 1933')}</h4>
+      <p>${imvT('Todo o ouro em moedas, barras e certificados guardado por particulares deve ser entregue ao banco central até 1º de maio de 1933.','All gold coin, gold bullion and gold certificates held by private citizens must be delivered to the Federal Reserve by May 1, 1933.')}</p>
+      <p><b>${imvT('Pagamento: US$ 20,67 por onça.','Payment: $20.67 per ounce.')}</b></p>
+      <p style="font-size:12px">${imvT('Pena: multa de até US$ 10.000, até dez anos de prisão, ou as duas coisas.','Penalty: a fine of up to $10,000, up to ten years in prison, or both.')}</p></div>
+    <p>${imvT('Em janeiro de 1934, o mesmo governo passou a avaliar o ouro em US$ 35 a onça.','In January 1934, the same government revalued gold at $35 an ounce.')}</p>
+    <p class="cap">${imvT('Documento histórico, resumido.','Historical document, summarized.')}</p>`}),
+  carteira: () => ({t: imvT('Carteira Cidadã','Citizen Wallet'), h: `
+    <div class="card"><div><b>${imvT('CARTEIRA CIDADÃ','CITIZEN WALLET')}</b><br><small>${imvT('REAL DIGITAL · GOVERNO FEDERAL','DIGITAL REAL · FEDERAL GOVERNMENT')}</small></div>
+      <div class="chip"></div><div style="display:flex;justify-content:space-between;align-items:end"><small>${imvT('SALDO DISPONÍVEL','AVAILABLE BALANCE')}<br>R$ •••••</small>
+      <svg width="46" height="46" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z"/><path fill="#0b4f8a" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"/></svg></div></div>
+    <div class="sticker">${imvT('ESTABELECIMENTO CREDENCIADO','PARTICIPATING MERCHANT')}</div>
+    <p class="cap">${imvT('Aceita aqui.','Accepted here.')}</p>`}),
+  palavras: () => ({t: imvT('Doze palavras','Twelve words'), h: `
+    <div class="words hand">${Array.from({length:12}, (_,i) => `<span>${i+1}.<i></i></span>`).join('')}</div>
+    <p>${imvT('Doze palavras comuns, tiradas de uma lista de 2.048. Elas não guardam as moedas: elas são a chave. Quem tem as palavras, tem tudo. Quem perde as palavras, perde tudo. Não existe "esqueci minha senha", nem banco para ligar.','Twelve ordinary words, drawn from a list of 2,048. They don\'t hold the coins: they are the key. Whoever has the words has everything. Whoever loses the words loses everything. There is no "forgot my password," and no bank to call.')}</p>
+    <p class="cap">${imvT('Escritas à mão. Nunca numa foto.','Written by hand. Never in a photo.')}</p>`}),
+  yap: () => ({t: imvT('As pedras de Yap','The stones of Yap'), h: `
+    <svg viewBox="0 0 300 200" role="img" aria-label="${imvT('Uma pedra rai, redonda e furada, ao lado de uma pessoa','A round rai stone with a hole, next to a person')}">
+      <defs><radialGradient id="yg" cx=".4" cy=".35"><stop offset="0" stop-color="#d8d0bf"/><stop offset="1" stop-color="#8d8370"/></radialGradient></defs>
+      <rect x="0" y="176" width="300" height="24" fill="#2f3b23"/>
+      <circle cx="130" cy="98" r="80" fill="url(#yg)"/><circle cx="130" cy="98" r="16" fill="#16140f"/>
+      <g stroke="#e8e0cf" stroke-width="4" stroke-linecap="round" fill="none"><circle cx="246" cy="112" r="9"/><path d="M246 121v30M246 151l-10 25M246 151l10 25M246 130l-12 14M246 130l12 14"/></g>
+      <path d="M50 190h160" stroke="#a89c80"/><text x="130" y="198" text-anchor="middle" fill="#cfc6b2" font-family="var(--ui)" font-size="10">${imvT('até ~3,6 m','up to ~3.6 m')}</text>
+    </svg>
+    <p>${imvT('Na ilha de Yap, na Micronésia, o dinheiro grande era de pedra: discos chamados rai, talhados em Palau, a uns 400 km, e trazidos de canoa. Quase nunca saíam do lugar. Quando uma pedra mudava de dono, ninguém a carregava: a ilha inteira passava a lembrar de quem ela era.','On the island of Yap, in Micronesia, big money was made of stone: discs called rai, quarried on Palau, some 400 km away, and brought back by canoe. They hardly ever moved. When a stone changed hands, nobody carried it anywhere: the whole island simply remembered whose it was now.')}</p>
+    <p class="cap">${imvT('Conta-se que uma delas afundou no mar e continuou valendo.','The story goes that one sank to the bottom of the sea and kept its value.')}</p>`}),
+  feira: () => ({t: imvT('O papelão','The cardboard'), h: `
+    <div class="board hand"><span class="qr" aria-hidden="true"></span>${imvT('PÃO FRANCÊS — 4 POR R$ 30 (PAPEL)<br>OU 1 KG DE FEIJÃO<br>OU 2 OVOS<br>OU PELO QR CODE','ROLLS — 4 FOR R$30 (CASH)<br>OR 2 LBS OF BEANS<br>OR 2 EGGS<br>OR BY QR CODE')}</div>
+    <p class="cap" style="margin-top:22px">${imvT('Ninguém autorizou. Todo mundo entendeu.','Nobody authorized it. Everybody understood it.')}</p>`}),
+  hashrate: () => ({t: 'Hashrate', h: `
+    <p style="margin-top:0">${imvT('Tentativas feitas pela rede desde que você abriu este cartão:','Guesses made by the network since you opened this card:')}</p>
+    <div class="ctr" id="imv-ctr" aria-live="off">0</div>
+    <p>${imvT('Todas as máquinas da rede, juntas, chutando números para fechar o próximo bloco, centenas de quintilhões de vezes por segundo. Quanto mais chutes, mais caro fica enganar a rede. É esse número que a protege.','Every machine on the network, together, guessing numbers to close the next block, hundreds of quintillions of times a second. The more guesses, the more expensive it is to fool the network. That number is what protects it.')}</p>`,
+    init: el => {
+      const t0 = performance.now(), out = el.querySelector('#imv-ctr'), per = 650000000000000000000n; // ~6,5 × 10²⁰ por segundo
+      const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, R.ed === 'en' ? ',' : '.');
+      const tick = () => { out.textContent = fmt(BigInt(Math.round(performance.now() - t0)) * per / 1000n); };
+      tick(); IMV.timer = setInterval(tick, reduced.matches ? 1000 : 60);
+    }})
+};
+function imvOpen(key){
+  const mk = IMV_DOCS[key]; if (!mk) return;
+  const d = mk(), dlg = $('#imv-doc');
+  $('#imv-doc-t').textContent = d.t;
+  const b = $('#imv-doc-b'); b.innerHTML = d.h;
+  if (reduced.matches) b.querySelectorAll('.imv-bal').forEach(g => g.classList.add('still'));
+  if (d.init) d.init(b);
+  $('#imv-doc-x').setAttribute('aria-label', UI[R.ed].imvClose);
+  dlg.showModal();
+}
+$('#imv-doc').addEventListener('close', () => { clearInterval(IMV.timer); IMV.timer = null; $('#imv-doc-b').innerHTML = ''; });
+$('#imv-doc-x').addEventListener('click', () => $('#imv-doc').close());
+$('#imv-doc').addEventListener('click', e => { if (e.target === $('#imv-doc')) $('#imv-doc').close(); });
+flow.addEventListener('click', e => { const l = e.target.closest('.imvl'); if (!l) return; const s = getSelection(); if (s && !s.isCollapsed) return; e.preventDefault(); imvOpen(l.dataset.doc); });
+flow.addEventListener('keydown', e => { const l = e.target.closest?.('.imvl'); if (l && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); imvOpen(l.dataset.doc); } });
 
 applyPrefs();
 applyUI();
