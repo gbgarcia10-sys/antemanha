@@ -158,3 +158,7 @@ Com a leitura imersiva ligada, o capítulo 24b vira uma tela de terminal: fundo 
 Tocar no texto (ou apertar Enter) pula a digitação da página. O que já foi digitado não se repete. Quem pediu menos movimento no aparelho vê o texto pronto.
 
 A velocidade geral fica em `IMV_RATE` (0,7 = 30% mais devagar que a primeira versão). O ritmo por parágrafo fica em `IMV_SPD` e as hesitações em `IMV_HESIT`, no fim do `index.html`.
+
+### Tema Terminal
+
+O tema "Terminal" (em Texto e tema) agora tem o visual do capítulo do hashrate: fundo preto esverdeado com linhas finas, letra verde de máquina com um leve brilho e destaques em âmbar. Dá para ler o livro inteiro assim. A digitação animada só acontece com a leitura imersiva ligada. Nesse caso o livro todo vai sendo digitado, com erros corrigidos de vez em quando. O ritmo especial (rápido, lento, hesitações) é só do capítulo 24b. No tema Terminal a leitura imersiva não troca as cores por capítulo, mas mantém as cenas (escuro, letra vermelha, lanterna, flash) e os documentos.
