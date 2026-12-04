@@ -146,3 +146,15 @@ Onde ver:
 
 - **Aba "Documentos" no Sumário do leitor:** mostra só os documentos dos capítulos que a pessoa já alcançou.
 - **Galeria completa:** antemanha.pages.dev/?docs=pt (ou ?docs=en). Os botões estão no painel do autor, em "Documentos da leitura imersiva".
+
+### O capítulo do hashrate (24b) como terminal
+
+Com a leitura imersiva ligada, o capítulo 24b vira uma tela de terminal: fundo preto, letra verde de máquina de escrever e um cursor piscando. O texto vai sendo digitado:
+
+- **Ritmo:** é mais rápido nas partes técnicas e mais lento nas frases curtas e nas mensagens do celular. "TRABALHANDO" sai letra por letra.
+- **Erros:** de vez em quando troca ou erra uma letra e corrige.
+- **Hesitação:** na mensagem que Edu não manda, escreve "Quem é?", apaga, espera e escreve de novo.
+
+Tocar no texto (ou apertar Enter) pula a digitação da página. O que já foi digitado não se repete. Quem pediu menos movimento no aparelho vê o texto pronto.
+
+O ritmo por parágrafo fica em `IMV_SPD` e as hesitações em `IMV_HESIT`, no fim do `index.html`.
