@@ -357,6 +357,11 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 #reader.fs .bar,#reader.fs .foot-bar,#reader.fs .nav,#reader.fs #settings{display:none!important}
 #reader.fs{grid-template-rows:0 minmax(0,1fr) 0}
 #reader.fs .stage{grid-row:2}
+.panel .phead{position:sticky;top:-16px;margin:-16px -16px 4px;padding:10px 8px 8px 16px;display:flex;align-items:center;gap:8px;background:var(--paper);border-bottom:1px solid var(--edge);z-index:1}
+.panel .phead b{flex:1;font:600 15px var(--ui)}
+.panel .phead button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.panel .phead button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.panel .phead svg{width:22px;height:22px}
 .panel h3{font:600 13px/1.2 var(--ui);margin:14px 0 8px;color:var(--soft)}
 .panel h3:first-child{margin-top:0}
 .fsrow{display:flex;align-items:center;gap:8px}
@@ -786,6 +791,7 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
   </header>
 
   <div class="panel" id="settings" hidden role="region" data-i18n-aria="settings" aria-label="Texto e tema">
+    <div class="phead"><b data-i18n="settings">Texto e tema</b><button type="button" id="set-x" data-i18n-aria="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <h3 data-i18n="fontSize">Tamanho do texto</h3>
     <div class="fsrow">
       <button type="button" id="fs-dn" data-i18n-aria="smaller" aria-label="Diminuir texto"><span aria-hidden="true">A−</span></button>
@@ -1470,7 +1476,11 @@ $$('[data-anim]').forEach(b => b.addEventListener('click', () => { anim = b.data
 function setFs(v){ fs = Math.max(14, Math.min(28, v)); store.set('fs', fs); applyPrefs(); relayout(true); }
 $('#fs-dn').addEventListener('click', () => setFs(fs-1));
 $('#fs-up').addEventListener('click', () => setFs(fs+1));
-$('#btn-set').addEventListener('click', () => { const p = $('#settings'), open = p.hidden; p.hidden = !open; $('#btn-set').setAttribute('aria-expanded', String(open)); if (open) p.querySelector('button').focus(); });
+$('#btn-set').addEventListener('click', () => { const p = $('#settings'), open = p.hidden; p.hidden = !open; $('#btn-set').setAttribute('aria-expanded', String(open)); if (open) p.querySelector('h3 + * button, .seg button, .themes button')?.focus(); });
+function closeSettings(focus){ const p = $('#settings'); if (p.hidden) return; p.hidden = true; $('#btn-set').setAttribute('aria-expanded','false'); if (focus) $('#btn-set').focus(); }
+$('#set-x').addEventListener('click', () => closeSettings(true));
+// tocar fora do painel (na página) também fecha
+document.addEventListener('pointerdown', e => { if (!$('#settings').hidden && !e.target.closest('#settings, #btn-set')) closeSettings(false); });
 document.addEventListener('click', e => { const p = $('#settings'); if (!p.hidden && !p.contains(e.target) && !$('#btn-set').contains(e.target)){ p.hidden = true; $('#btn-set').setAttribute('aria-expanded','false'); } });
 
 /* ---------- idioma ---------- */
