@@ -2406,7 +2406,7 @@ $('#imv-gal-x').addEventListener('click', () => $('#imv-gal').close());
    O texto vai sendo digitado. A velocidade muda com a cena (mais rápido nas partes técnicas,
    devagar nas frases curtas), às vezes erra uma letra e corrige. Toque no texto para pular. */
 const IMV_TERM = 27;
-const IMV_RATE = 1;   // velocidade geral da digitação (1 = original; 0.7 = 30% mais devagar)
+const IMV_RATE = 0.7;   // velocidade geral da digitação (1 = original; 0.7 = 30% mais devagar)
 const IMV_SPD = [[0,.8],[1,1],[5,.45],[6,1.1],[10,.4],[12,1],[14,1.8],[16,1],[19,1.7],[22,.5],[23,.6],[24,1.2],[25,.4],[27,1],[28,1.9],[30,.9],[31,1.6],[32,.45],[33,1.2],[34,.45],[35,1.9],[37,1],[38,.5],[40,1],[44,1.8],[45,1.4],[46,.6],[47,.5],[48,.4],[49,1],[52,1],[53,.3],[54,.6],[56,.55],[57,.6],[58,1.3],[62,.6],[64,.4],[65,1],[66,.35],[67,.7],[69,1],[72,.18],[73,1],[76,.45],[77,.8]];
 const IMV_HESIT = {56: {pt:'Quem é?', en:'Who is it?'}};   // escreve, apaga, pensa, escreve de novo
 IMV.typed = new Set(); IMV.tw = 0; IMV.twHint = false;
