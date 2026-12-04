@@ -346,6 +346,10 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 .fonts button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .fonts small{display:block;font:12px/1.2 var(--ui);color:var(--soft);margin-top:2px}
 .fnote{font:12.5px/1.4 var(--ui);color:var(--soft);margin:6px 0 0}
+.fsbtn .fs-out,#reader.fs .fsbtn .fs-in,.fsrow .fs-out,#reader.fs .fsrow .fs-in{display:none}#reader.fs .fsbtn .fs-out,#reader.fs .fsrow .fs-out{display:inline}
+.fsrow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 14px var(--ui);cursor:pointer}.fsrow svg{width:20px;height:20px}
+.fsnote{font:13px/1.5 var(--ui);color:var(--soft);margin:0}
+@media (max-width:600px){#btn-fs{display:none}}
 .panel h3{font:600 13px/1.2 var(--ui);margin:14px 0 8px;color:var(--soft)}
 .panel h3:first-child{margin-top:0}
 .fsrow{display:flex;align-items:center;gap:8px}
@@ -768,6 +772,10 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
       <button type="button" data-lang="pt" aria-pressed="true" lang="pt"><span>PT</span></button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en"><span>EN</span></button>
     </div>
+    <button class="ibtn fsbtn" type="button" id="btn-fs" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      <span class="sr" data-i18n="fullscreen">Tela cheia</span>
+    </button>
     <button class="ibtn" type="button" id="btn-set" aria-expanded="false" aria-controls="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19l5-14h2l5 14M6.5 13h7"/><path d="M17 19l2.5-7 2.5 7M17.8 17h3.4"/></svg>
       <span class="sr" data-i18n="settings">Texto e tema</span>
@@ -804,6 +812,9 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
       <button type="button" data-anim="flip" aria-pressed="true"><span data-i18n="aFlip">Virar</span></button>
       <button type="button" data-anim="fade" aria-pressed="false"><span data-i18n="aFade">Simples</span></button>
     </div>
+    <h3 data-i18n="fullscreen">Tela cheia</h3>
+    <button type="button" class="fsrow" id="set-fs" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span id="set-fs-t" data-i18n="fsOn">Ler em tela cheia</span></button>
+    <p class="fsnote" id="fs-note" hidden data-i18n="fsIos"></p>
   </div>
 
   <div class="stage" id="stage">
@@ -906,7 +917,7 @@ const UI = {
     highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
     marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
     bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
-    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras em azul, como links, abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", scrub:"Página do capítulo", imvSkip:"Toque no texto para pular a digitação.", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras em azul, como links, abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", scrub:"Página do capítulo", fullscreen:"Tela cheia", fsOn:"Ler em tela cheia", fsOff:"Sair da tela cheia", fsIos:"No iPhone, o navegador não deixa sites ocuparem a tela toda. Para ler sem as barras do Safari: toque em Compartilhar e depois em Adicionar à Tela de Início. O livro abre como um aplicativo.", imvSkip:"Toque no texto para pular a digitação.", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -942,7 +953,7 @@ const UI = {
     highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
     marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
     bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
-    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words in blue, like links, open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", scrub:"Page in chapter", imvSkip:"Tap the text to skip the typing.", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words in blue, like links, open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", scrub:"Page in chapter", fullscreen:"Full screen", fsOn:"Read in full screen", fsOff:"Exit full screen", fsIos:"On iPhone, the browser doesn't let websites take over the whole screen. To read without Safari's bars: tap Share, then Add to Home Screen. The book opens like an app.", imvSkip:"Tap the text to skip the typing.", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -2567,6 +2578,33 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.c
   sc.addEventListener('pointerup', end);
   sc.addEventListener('blur', () => { num.hidden = true; });
   sc.addEventListener('keydown', e => e.stopPropagation());
+}
+
+/* ---------- tela cheia ---------- */
+{
+  const de = document.documentElement;
+  const can = !!(de.requestFullscreen || de.webkitRequestFullscreen) && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const sync = () => { const on = isFs(); $('#reader').classList.toggle('fs', on);
+    ['#btn-fs','#set-fs'].forEach(q => $(q).setAttribute('aria-pressed', String(on)));
+    const t = UI[R.ed || lang]; $('#set-fs-t').textContent = on ? t.fsOff : t.fsOn;
+    $('#btn-fs').setAttribute('aria-label', on ? t.fsOff : t.fsOn); };
+  const toggle = async () => {
+    try {
+      if (isFs()) await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+      else { const r = de.requestFullscreen ? de.requestFullscreen({navigationUI:'hide'}) : de.webkitRequestFullscreen(); await r;
+             try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch(e){} }
+    } catch(e){}
+  };
+  if (can){ $('#btn-fs').hidden = false; $('#set-fs').hidden = false; }
+  else if (!standalone) $('#fs-note').hidden = false;
+  $('#btn-fs').addEventListener('click', toggle);
+  $('#set-fs').addEventListener('click', toggle);
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  document.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && can && !$('#reader').hidden && !e.target.closest('input,textarea,select,dialog,[contenteditable]') && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); toggle(); } });
+  sync();
 }
 
 applyPrefs();

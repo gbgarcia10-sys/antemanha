@@ -166,3 +166,7 @@ O tema "Terminal" (em Texto e tema) agora tem o visual do capítulo do hashrate:
 ## Barra do capítulo (passar páginas arrastando)
 
 A barra no rodapé do leitor mostra o quanto do capítulo já passou. Arrastando a bolinha, as páginas passam. Um balão mostra o número da página, a bolinha pulsa a cada página e o celular dá uma vibração curta (no Android; o iPhone não deixa sites vibrarem). Também funciona com as setas do teclado quando a barra está selecionada. As páginas que passam enquanto se arrasta não contam como lidas no painel: só a página onde a pessoa solta.
+
+## Tela cheia
+
+O botão de tela cheia fica no topo do leitor (em telas grandes) e em "Texto e tema" > Tela cheia (em todas). No computador, a tecla F também liga e desliga. No Android e no computador o livro ocupa a tela toda. O iPhone não deixa sites fazerem isso: lá aparece uma explicação de como adicionar o site à Tela de Início, para ele abrir como aplicativo, sem as barras do Safari.
