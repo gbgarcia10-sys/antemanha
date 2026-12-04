@@ -169,4 +169,8 @@ A barra no rodapé do leitor mostra o quanto do capítulo já passou. Arrastando
 
 ## Tela cheia
 
-O botão de tela cheia fica no topo do leitor (em telas grandes) e em "Texto e tema" > Tela cheia (em todas). No computador, a tecla F também liga e desliga. No Android e no computador o livro ocupa a tela toda. O iPhone não deixa sites fazerem isso: lá aparece uma explicação de como adicionar o site à Tela de Início, para ele abrir como aplicativo, sem as barras do Safari.
+Um botão redondo e flutuante, com quatro cantinhos, fica no canto de baixo, à direita, da página. Ele também está em "Texto e tema" > Tela cheia, e no computador a tecla F liga e desliga.
+
+Na tela cheia some tudo: o topo, o rodapé, as setas e as opções. A página ocupa a tela inteira e o botão fica quase transparente, só para sair. Para passar a página: deslizar o dedo, tocar na borda direita ou esquerda da tela, ou usar as setas do teclado. Esc também sai.
+
+No Android e no computador, as barras do navegador também somem. No iPhone as opções do livro somem, mas as barras do Safari ficam. Para tirar essas também, é preciso adicionar o site à Tela de Início, e o painel explica como.

@@ -349,7 +349,14 @@ dialog#search::backdrop{background:rgba(0,0,0,.45)}
 .fsbtn .fs-out,#reader.fs .fsbtn .fs-in,.fsrow .fs-out,#reader.fs .fsrow .fs-in{display:none}#reader.fs .fsbtn .fs-out,#reader.fs .fsrow .fs-out{display:inline}
 .fsrow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 14px var(--ui);cursor:pointer}.fsrow svg{width:20px;height:20px}
 .fsnote{font:13px/1.5 var(--ui);color:var(--soft);margin:0}
-@media (max-width:600px){#btn-fs{display:none}}
+#btn-fs{position:absolute;right:14px;bottom:12px;z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--r-ui) 25%,transparent);background:color-mix(in srgb,var(--r-bg) 78%,transparent);color:var(--r-ui);display:grid;place-items:center;cursor:pointer;opacity:.6;transition:opacity .25s;backdrop-filter:blur(4px)}
+#btn-fs svg{width:22px;height:22px}
+#btn-fs:hover,#btn-fs:focus-visible{opacity:1}
+#reader.fs #btn-fs{opacity:.28}
+#reader.fs #btn-fs:hover,#reader.fs #btn-fs:focus-visible{opacity:1}
+#reader.fs .bar,#reader.fs .foot-bar,#reader.fs .nav,#reader.fs #settings{display:none!important}
+#reader.fs{grid-template-rows:0 minmax(0,1fr) 0}
+#reader.fs .stage{grid-row:2}
 .panel h3{font:600 13px/1.2 var(--ui);margin:14px 0 8px;color:var(--soft)}
 .panel h3:first-child{margin-top:0}
 .fsrow{display:flex;align-items:center;gap:8px}
@@ -772,10 +779,6 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
       <button type="button" data-lang="pt" aria-pressed="true" lang="pt"><span>PT</span></button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en"><span>EN</span></button>
     </div>
-    <button class="ibtn fsbtn" type="button" id="btn-fs" aria-pressed="false" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
-      <span class="sr" data-i18n="fullscreen">Tela cheia</span>
-    </button>
     <button class="ibtn" type="button" id="btn-set" aria-expanded="false" aria-controls="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19l5-14h2l5 14M6.5 13h7"/><path d="M17 19l2.5-7 2.5 7M17.8 17h3.4"/></svg>
       <span class="sr" data-i18n="settings">Texto e tema</span>
@@ -824,6 +827,7 @@ dialog#imv-gal::backdrop{background:rgba(0,0,0,.6)}
       <div class="vp" id="vp"><div class="flow" id="flow" role="document" tabindex="-1"></div></div>
       <div class="imv-veil" aria-hidden="true"></div><div class="imv-flash" id="imv-flash" aria-hidden="true"></div>
     </div>
+    <button class="fab fsbtn" type="button" id="btn-fs" aria-pressed="false" data-i18n-aria="fsOn" aria-label="Ler em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
     <div class="loading" id="loading" data-i18n="loading">Carregando…</div>
     <div class="ttsbar" id="tts-bar" hidden role="region" data-i18n-aria="listen" aria-label="Ouvir o livro">
       <button type="button" class="tb" id="tts-play" data-i18n-aria="pause" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="tts-ico" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button>
@@ -917,7 +921,7 @@ const UI = {
     highlight:"Destacar", bookmark:"Marcar esta página", unbookmark:"Tirar a marca desta página", marks:"Marcações",
     marksEmpty:"Nenhuma marcação ainda. Toque no marcador no alto para guardar a página, ou selecione um trecho e escolha Destacar.",
     bmAdded:"Página marcada. Ela aparece em Sumário › Marcações.", bmRemoved:"Marca removida.", hlAdded:"Trecho destacado. Ele aparece em Sumário › Marcações.",
-    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras em azul, como links, abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", scrub:"Página do capítulo", fullscreen:"Tela cheia", fsOn:"Ler em tela cheia", fsOff:"Sair da tela cheia", fsIos:"No iPhone, o navegador não deixa sites ocuparem a tela toda. Para ler sem as barras do Safari: toque em Compartilhar e depois em Adicionar à Tela de Início. O livro abre como um aplicativo.", imvSkip:"Toque no texto para pular a digitação.", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
+    hlBad:"Selecione um trecho do texto do capítulo.", del:"Apagar", bmLabel:"Página marcada", moveMark:"Passar a marca para a outra página", bmAdded2:"Página marcada. Toque na fita para passá-la à outra página.", imv:"Leitura imersiva", imvOn:"Leitura imersiva ligada: a luz e as cores mudam com a história, e as palavras em azul, como links, abrem documentos.", imvOff:"Leitura imersiva desligada.", imvLant:"Está escuro. Mova o mouse ou toque na página para enxergar.", imvClose:"Fechar", scrub:"Página do capítulo", fullscreen:"Tela cheia", fsOn:"Ler em tela cheia", fsOff:"Sair da tela cheia", fsIos:"No iPhone, a tela cheia esconde as opções do livro, mas as barras do Safari continuam. Para sumir com elas também: toque em Compartilhar e depois em Adicionar à Tela de Início. O livro abre como um aplicativo.", imvSkip:"Toque no texto para pular a digitação.", docs:"Documentos", docsEmpty:"Com a leitura imersiva ligada, algumas palavras do texto viram documentos: cartões, recibos, um aplicativo, uma carta. Eles aparecem aqui conforme você avança no livro.", hlLabel:"Destaque",
     page:(a,b)=>`página ${a} de ${b}`, pages:(a,b,c)=>`páginas ${a}–${b} de ${c}`, read:p=>`${p}% do livro`, cont:"Continuar leitura", err:"Não foi possível carregar o livro. Tente recarregar a página."},
   en: {contents:"Contents", contentsLede:"Four parts. Pick where to start, or carry on where you left off.", loading:"Loading…",
     fiction:"This is a work of fiction. Names, characters, institutions, laws and events are products of the author's imagination or are used fictitiously.",
@@ -953,7 +957,7 @@ const UI = {
     highlight:"Highlight", bookmark:"Bookmark this page", unbookmark:"Remove this bookmark", marks:"Bookmarks",
     marksEmpty:"No bookmarks yet. Tap the bookmark at the top to save the page, or select a passage and choose Highlight.",
     bmAdded:"Page bookmarked. Find it under Contents › Bookmarks.", bmRemoved:"Bookmark removed.", hlAdded:"Passage highlighted. Find it under Contents › Bookmarks.",
-    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words in blue, like links, open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", scrub:"Page in chapter", fullscreen:"Full screen", fsOn:"Read in full screen", fsOff:"Exit full screen", fsIos:"On iPhone, the browser doesn't let websites take over the whole screen. To read without Safari's bars: tap Share, then Add to Home Screen. The book opens like an app.", imvSkip:"Tap the text to skip the typing.", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
+    hlBad:"Select a passage from the chapter text.", del:"Delete", bmLabel:"Bookmark", moveMark:"Move the bookmark to the other page", bmAdded2:"Page bookmarked. Tap the ribbon to move it to the other page.", imv:"Immersive reading", imvOn:"Immersive reading on: light and colour shift with the story, and words in blue, like links, open documents.", imvOff:"Immersive reading off.", imvLant:"It's dark. Move the mouse or tap the page to see.", imvClose:"Close", scrub:"Page in chapter", fullscreen:"Full screen", fsOn:"Read in full screen", fsOff:"Exit full screen", fsIos:"On iPhone, full screen hides the book's controls, but Safari's bars stay. To hide them too: tap Share, then Add to Home Screen. The book opens like an app.", imvSkip:"Tap the text to skip the typing.", docs:"Documents", docsEmpty:"With immersive reading on, some words in the text become documents: cards, receipts, an app, a letter. They show up here as you move through the book.", hlLabel:"Highlight",
     page:(a,b)=>`page ${a} of ${b}`, pages:(a,b,c)=>`pages ${a}–${b} of ${c}`, read:p=>`${p}% of the book`, cont:"Continue reading", err:"The book could not be loaded. Try reloading the page."}
 };
 
@@ -1125,9 +1129,10 @@ function measure(){
   const spread = layout === 'one' ? false : layout === 'two' ? canTwo : autoSpread;
   $('#layout-note').hidden = !(layout === 'two' && !canTwo);
   const n = spread ? 2 : 1;
-  const outerX = compact ? 10 : (W < 700 ? 8 : 64), outerY = compact ? 4 : (W < 700 ? 6 : 18);
-  const sw = Math.floor(Math.min((W - 2*outerX)/n, spread ? 600 : 680));
-  const sh = Math.floor(Math.min(H - 2*outerY, sw*1.62));
+  const full = $('#reader').classList.contains('fs');   // tela cheia: a página ocupa a tela toda
+  const outerX = full ? (W < 700 ? 0 : 20) : compact ? 10 : (W < 700 ? 8 : 64), outerY = full ? (W < 700 ? 0 : 10) : compact ? 4 : (W < 700 ? 6 : 18);
+  const sw = Math.floor(Math.min((W - 2*outerX)/n, full ? (spread ? 900 : 1000) : (spread ? 600 : 680)));
+  const sh = Math.floor(full ? H - 2*outerY : Math.min(H - 2*outerY, sw*1.62));
   const m = Math.round(Math.max(compact ? 16 : 18, Math.min(52, sw*(compact ? 0.06 : 0.085))));
   const mt = compact ? 20 : Math.round(Math.max(34, sh*0.07)), mb = compact ? 24 : Math.round(Math.max(38, sh*0.075));
   const pw = sw - 2*m;
@@ -2580,30 +2585,48 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.c
   sc.addEventListener('keydown', e => e.stopPropagation());
 }
 
-/* ---------- tela cheia ---------- */
+/* ---------- tela cheia (botão flutuante) ----------
+   Some tudo: topo, rodapé, setas e opções. O texto ocupa a tela inteira.
+   Onde o navegador deixa (Android, computador), também esconde as barras do navegador.
+   Para passar a página: deslizar, tocar nas bordas da tela ou as setas do teclado. */
 {
   const de = document.documentElement;
   const can = !!(de.requestFullscreen || de.webkitRequestFullscreen) && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-  const sync = () => { const on = isFs(); $('#reader').classList.toggle('fs', on);
-    ['#btn-fs','#set-fs'].forEach(q => $(q).setAttribute('aria-pressed', String(on)));
-    const t = UI[R.ed || lang]; $('#set-fs-t').textContent = on ? t.fsOff : t.fsOn;
-    $('#btn-fs').setAttribute('aria-label', on ? t.fsOff : t.fsOn); };
-  const toggle = async () => {
+  const on = () => $('#reader').classList.contains('fs');
+  const sync = () => { const v = on(), t = UI[R.ed || lang];
+    ['#btn-fs','#set-fs'].forEach(q => $(q).setAttribute('aria-pressed', String(v)));
+    $('#set-fs-t').textContent = v ? t.fsOff : t.fsOn;
+    $('#btn-fs').setAttribute('aria-label', v ? t.fsOff : t.fsOn); };
+  const set = async v => {
+    $('#reader').classList.toggle('fs', v);
+    if (v){ $('#settings').hidden = true; $('#btn-set').setAttribute('aria-expanded','false'); }
+    sync();
     try {
-      if (isFs()) await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
-      else { const r = de.requestFullscreen ? de.requestFullscreen({navigationUI:'hide'}) : de.webkitRequestFullscreen(); await r;
-             try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch(e){} }
+      if (v && can && !isFs()){ const r = de.requestFullscreen ? de.requestFullscreen({navigationUI:'hide'}) : de.webkitRequestFullscreen(); await r; }
+      if (!v && isFs()) await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
     } catch(e){}
   };
-  if (can){ $('#btn-fs').hidden = false; $('#set-fs').hidden = false; }
-  else if (!standalone) $('#fs-note').hidden = false;
-  $('#btn-fs').addEventListener('click', toggle);
-  $('#set-fs').addEventListener('click', toggle);
-  document.addEventListener('fullscreenchange', sync);
-  document.addEventListener('webkitfullscreenchange', sync);
-  document.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && can && !$('#reader').hidden && !e.target.closest('input,textarea,select,dialog,[contenteditable]') && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); toggle(); } });
+  $('#set-fs').hidden = false;
+  if (!can && !standalone) $('#fs-note').hidden = false;
+  $('#btn-fs').addEventListener('click', e => { e.stopPropagation(); set(!on()); });
+  $('#set-fs').addEventListener('click', () => set(!on()));
+  const fsch = () => { if (!isFs() && on() && can) set(false); };   // saiu pelo navegador (Esc, gesto): sai do modo também
+  document.addEventListener('fullscreenchange', fsch);
+  document.addEventListener('webkitfullscreenchange', fsch);
+  document.addEventListener('keydown', e => {
+    if ($('#reader').hidden || e.target.closest('input,textarea,select,dialog,[contenteditable]') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'f' || e.key === 'F'){ e.preventDefault(); set(!on()); }
+    else if (e.key === 'Escape' && on() && !isFs()) set(false);
+  });
+  // tocar nas bordas passa a página (só na tela cheia, onde as setas somem)
+  stage.addEventListener('click', e => {
+    if (!on() || e.target.closest('a,button,input,select,.imvl,.rib,.ttsbar')) return;
+    const sel = getSelection(); if (sel && !sel.isCollapsed) return;
+    const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (x < .3) prev(); else if (x > .7) next();
+  });
   sync();
 }
 
